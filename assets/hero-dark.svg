@@ -171,13 +171,13 @@
     <!-- Card 1 -->
     <rect x="0" y="0" width="166" height="86" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
     <text x="16" y="22" class="mono" font-size="10" font-weight="600" fill="#64748b">REPOSITORIES</text>
-    <text x="16" y="51" class="sans" font-size="25" font-weight="800" fill="#38bdf8">42+</text>
+    <text x="16" y="51" class="sans" font-size="25" font-weight="800" fill="#38bdf8">35+</text>
     <text x="16" y="72" class="mono" font-size="10.5" fill="#94a3b8">Public &amp; Client</text>
 
     <!-- Card 2 -->
     <rect x="180" y="0" width="166" height="86" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
     <text x="196" y="22" class="mono" font-size="10" font-weight="600" fill="#64748b">ANNUAL COMMITS</text>
-    <text x="196" y="51" class="sans" font-size="25" font-weight="800" fill="#22c55e">360+</text>
+    <text x="196" y="51" class="sans" font-size="25" font-weight="800" fill="#22c55e">381+</text>
     <text x="196" y="72" class="mono" font-size="10.5" fill="#94a3b8">Live Commit Pulse</text>
 
     <!-- Card 3 -->

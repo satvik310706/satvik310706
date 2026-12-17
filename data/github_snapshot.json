@@ -1,37 +1,54 @@
 {
-  "source": "bootstrap_audit",
-  "fetched_at": "2026-12-17T09:00:00Z",
-  "total_repos": 42,
-  "total_contributions": 360,
+  "source": "graphql",
+  "fetched_at": "2026-12-17T09:13:21.052999+00:00",
+  "total_repos": 35,
+  "total_contributions": 381,
   "weekly_commits": [
-    4,
-    8,
-    12,
-    6,
     15,
-    22,
-    18,
-    10,
-    14,
-    28,
-    34,
-    25,
-    18,
-    22,
-    31,
-    19,
+    11,
     12,
-    24,
-    38,
-    29,
-    26,
-    35,
-    42,
-    30,
+    32,
+    5,
+    1,
+    8,
+    0,
+    1,
+    4,
+    3,
+    0,
+    2,
+    10,
+    11,
+    18,
     27,
-    33
+    6,
+    52,
+    2,
+    20,
+    1,
+    2,
+    0,
+    40,
+    1
   ],
   "repos": [
+    {
+      "name": "satvik310706",
+      "description": "",
+      "url": "https://github.com/satvik310706/satvik310706",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 1,
+      "forks": 0,
+      "created_at": "2026-03-21T10:27:48Z",
+      "pushed_at": "2026-12-17T09:13:00Z",
+      "primary_lang": "Python",
+      "languages": {
+        "Python": 79936
+      },
+      "topics": []
+    },
     {
       "name": "Prompt-wars",
       "description": "",
@@ -50,40 +67,6 @@
         "JavaScript": 5585,
         "Dockerfile": 659,
         "HTML": 634
-      },
-      "topics": []
-    },
-    {
-      "name": "whatsapp-automation",
-      "description": "",
-      "url": "https://github.com/satvik310706/whatsapp-automation",
-      "homepage": "",
-      "fork": false,
-      "private": false,
-      "stars": 4,
-      "forks": 0,
-      "created_at": "2026-05-13T20:56:35Z",
-      "pushed_at": "2026-05-14T07:18:09Z",
-      "primary_lang": "Python",
-      "languages": {
-        "Python": 70712
-      },
-      "topics": []
-    },
-    {
-      "name": "asterline-assistant",
-      "description": "",
-      "url": "https://github.com/satvik310706/asterline-assistant",
-      "homepage": "",
-      "fork": false,
-      "private": false,
-      "stars": 4,
-      "forks": 0,
-      "created_at": "2026-10-27T19:12:18Z",
-      "pushed_at": "2026-10-28T17:40:32Z",
-      "primary_lang": "Python",
-      "languages": {
-        "Python": 382380
       },
       "topics": []
     },
@@ -107,6 +90,84 @@
       "topics": []
     },
     {
+      "name": "git-assignment",
+      "description": "",
+      "url": "https://github.com/satvik310706/git-assignment",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 2,
+      "forks": 0,
+      "created_at": "2026-11-14T05:02:07Z",
+      "pushed_at": "2026-11-14T05:06:28Z",
+      "primary_lang": "HTML",
+      "languages": {
+        "HTML": 456
+      },
+      "topics": []
+    },
+    {
+      "name": "asterline-assistant",
+      "description": "",
+      "url": "https://github.com/satvik310706/asterline-assistant",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 4,
+      "forks": 0,
+      "created_at": "2026-10-27T19:12:18Z",
+      "pushed_at": "2026-10-28T17:40:32Z",
+      "primary_lang": "Python",
+      "languages": {
+        "Python": 382380
+      },
+      "topics": []
+    },
+    {
+      "name": "RepoBlueprint-AI",
+      "description": "",
+      "url": "https://github.com/satvik310706/RepoBlueprint-AI",
+      "homepage": "https://repo-blueprint-ai.vercel.app",
+      "fork": false,
+      "private": false,
+      "stars": 4,
+      "forks": 1,
+      "created_at": "2026-10-12T09:01:36Z",
+      "pushed_at": "2026-10-25T08:25:19Z",
+      "primary_lang": "JavaScript",
+      "languages": {
+        "JavaScript": 513954,
+        "CSS": 128840,
+        "Dockerfile": 3265,
+        "HTML": 2354,
+        "Shell": 1618,
+        "Batchfile": 1245
+      },
+      "topics": []
+    },
+    {
+      "name": "DoubtQueue",
+      "description": "A beginner-friendly mentor doubt queue application built with PHP and Flutter.",
+      "url": "https://github.com/satvik310706/DoubtQueue",
+      "homepage": "",
+      "fork": true,
+      "private": false,
+      "stars": 3,
+      "forks": 0,
+      "created_at": "2026-10-14T13:33:22Z",
+      "pushed_at": "2026-10-14T15:37:02Z",
+      "primary_lang": "Dart",
+      "languages": {
+        "Dart": 100441,
+        "PHP": 34977,
+        "HTML": 1525,
+        "Swift": 900,
+        "Kotlin": 127,
+        "Objective-C": 38
+      },
+      "topics": []
+    },
+    {
       "name": "TravelPlanner",
       "description": "A simple travel planning application built with React and Flask.",
       "url": "https://github.com/satvik310706/TravelPlanner",
@@ -117,12 +178,38 @@
       "forks": 0,
       "created_at": "2026-10-14T13:35:37Z",
       "pushed_at": "2026-10-14T14:20:01Z",
-      "primary_lang": "",
+      "primary_lang": "JavaScript",
       "languages": {
         "JavaScript": 27698,
         "Python": 25156,
         "HTML": 338,
         "CSS": 23
+      },
+      "topics": []
+    },
+    {
+      "name": "cpython",
+      "description": "The Python programming language",
+      "url": "https://github.com/satvik310706/cpython",
+      "homepage": "https://www.python.org",
+      "fork": true,
+      "private": false,
+      "stars": 2,
+      "forks": 0,
+      "created_at": "2026-10-14T04:55:03Z",
+      "pushed_at": "2026-10-14T03:36:44Z",
+      "primary_lang": "Python",
+      "languages": {
+        "Python": 42642323,
+        "C": 23437494,
+        "M4": 296539,
+        "C++": 273155,
+        "HTML": 187601,
+        "JavaScript": 102375,
+        "Shell": 86501,
+        "CSS": 72442,
+        "Batchfile": 51784,
+        "Makefile": 37670
       },
       "topics": []
     },
@@ -142,6 +229,26 @@
       "topics": []
     },
     {
+      "name": "CityFix",
+      "description": "A simple city problem reporting application built with Spring Boot and JavaScript.",
+      "url": "https://github.com/satvik310706/CityFix",
+      "homepage": "",
+      "fork": true,
+      "private": false,
+      "stars": 2,
+      "forks": 0,
+      "created_at": "2026-10-14T15:44:46Z",
+      "pushed_at": "2026-09-29T10:52:14Z",
+      "primary_lang": "Java",
+      "languages": {
+        "Java": 27548,
+        "HTML": 10033,
+        "JavaScript": 9688,
+        "CSS": 7924
+      },
+      "topics": []
+    },
+    {
       "name": "E-commerce-Nune",
       "description": "",
       "url": "https://github.com/satvik310706/E-commerce-Nune",
@@ -157,6 +264,81 @@
         "TypeScript": 641761,
         "CSS": 5839,
         "JavaScript": 359
+      },
+      "topics": []
+    },
+    {
+      "name": "whatsapp-automation",
+      "description": "",
+      "url": "https://github.com/satvik310706/whatsapp-automation",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 4,
+      "forks": 0,
+      "created_at": "2026-05-13T20:56:35Z",
+      "pushed_at": "2026-05-14T07:18:09Z",
+      "primary_lang": "Python",
+      "languages": {
+        "Python": 70712
+      },
+      "topics": []
+    },
+    {
+      "name": "library-management",
+      "description": "",
+      "url": "https://github.com/satvik310706/library-management",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 1,
+      "forks": 0,
+      "created_at": "2026-05-02T18:27:27Z",
+      "pushed_at": "2026-05-02T18:28:03Z",
+      "primary_lang": "Java",
+      "languages": {
+        "Java": 29509
+      },
+      "topics": []
+    },
+    {
+      "name": "analytics-api",
+      "description": "",
+      "url": "https://github.com/satvik310706/analytics-api",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-03-16T13:02:36Z",
+      "pushed_at": "2026-03-17T04:52:49Z",
+      "primary_lang": "Jupyter Notebook",
+      "languages": {
+        "Jupyter Notebook": 1510,
+        "Dockerfile": 1496,
+        "Python": 1356,
+        "Shell": 181
+      },
+      "topics": []
+    },
+    {
+      "name": "cricket-task",
+      "description": "",
+      "url": "https://github.com/satvik310706/cricket-task",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 1,
+      "forks": 0,
+      "created_at": "2025-08-28T12:00:14Z",
+      "pushed_at": "2025-08-31T13:49:29Z",
+      "primary_lang": "TypeScript",
+      "languages": {
+        "TypeScript": 28580,
+        "CSS": 24027,
+        "HTML": 17736,
+        "Python": 16976,
+        "Dockerfile": 1622
       },
       "topics": []
     },
@@ -186,175 +368,6 @@
         "html",
         "typescript"
       ]
-    },
-    {
-      "name": "cricket-task",
-      "description": "",
-      "url": "https://github.com/satvik310706/cricket-task",
-      "homepage": "",
-      "fork": false,
-      "private": false,
-      "stars": 1,
-      "forks": 0,
-      "created_at": "2025-08-28T12:00:14Z",
-      "pushed_at": "2025-08-31T13:49:29Z",
-      "primary_lang": "TypeScript",
-      "languages": {
-        "TypeScript": 28580,
-        "CSS": 24027,
-        "HTML": 17736,
-        "Python": 16976,
-        "Dockerfile": 1622
-      },
-      "topics": []
-    },
-    {
-      "name": "library-management",
-      "description": "",
-      "url": "https://github.com/satvik310706/library-management",
-      "homepage": "",
-      "fork": false,
-      "private": false,
-      "stars": 1,
-      "forks": 0,
-      "created_at": "2026-05-02T18:27:27Z",
-      "pushed_at": "2026-05-02T18:28:03Z",
-      "primary_lang": "Java",
-      "languages": {
-        "Java": 29509
-      },
-      "topics": []
-    },
-    {
-      "name": "DoubtQueue",
-      "description": "A beginner-friendly mentor doubt queue application built with PHP and Flutter.",
-      "url": "https://github.com/satvik310706/DoubtQueue",
-      "homepage": "",
-      "fork": true,
-      "private": false,
-      "stars": 3,
-      "forks": 0,
-      "created_at": "2026-10-14T13:33:22Z",
-      "pushed_at": "2026-10-14T15:37:02Z",
-      "primary_lang": "",
-      "languages": {
-        "Dart": 100441,
-        "PHP": 34977,
-        "HTML": 1525,
-        "Swift": 900,
-        "Kotlin": 127,
-        "Objective-C": 38
-      },
-      "topics": []
-    },
-    {
-      "name": "RepoBlueprint-AI",
-      "description": "",
-      "url": "https://github.com/satvik310706/RepoBlueprint-AI",
-      "homepage": "https://repo-blueprint-ai.vercel.app",
-      "fork": false,
-      "private": false,
-      "stars": 4,
-      "forks": 0,
-      "created_at": "2026-10-12T09:01:36Z",
-      "pushed_at": "2026-10-25T08:25:19Z",
-      "primary_lang": "JavaScript",
-      "languages": {
-        "JavaScript": 513954,
-        "CSS": 128840,
-        "Dockerfile": 3265,
-        "HTML": 2354,
-        "Shell": 1618,
-        "Batchfile": 1245
-      },
-      "topics": []
-    },
-    {
-      "name": "git-assignment",
-      "description": "",
-      "url": "https://github.com/satvik310706/git-assignment",
-      "homepage": "",
-      "fork": false,
-      "private": false,
-      "stars": 2,
-      "forks": 0,
-      "created_at": "2026-11-14T05:02:07Z",
-      "pushed_at": "2026-11-14T05:06:28Z",
-      "primary_lang": "HTML",
-      "languages": {
-        "HTML": 456
-      },
-      "topics": []
-    },
-    {
-      "name": "CityFix",
-      "description": "A simple city problem reporting application built with Spring Boot and JavaScript.",
-      "url": "https://github.com/satvik310706/CityFix",
-      "homepage": "",
-      "fork": true,
-      "private": false,
-      "stars": 2,
-      "forks": 0,
-      "created_at": "2026-10-14T15:44:46Z",
-      "pushed_at": "2026-09-29T10:52:14Z",
-      "primary_lang": "",
-      "languages": {
-        "Java": 27548,
-        "HTML": 10033,
-        "JavaScript": 9688,
-        "CSS": 7924
-      },
-      "topics": []
-    },
-    {
-      "name": "cpython",
-      "description": "",
-      "url": "https://github.com/satvik310706/cpython",
-      "homepage": "",
-      "fork": true,
-      "private": false,
-      "stars": 0,
-      "forks": 0,
-      "created_at": "",
-      "pushed_at": "",
-      "primary_lang": "",
-      "languages": {},
-      "topics": []
-    },
-    {
-      "name": "satvik310706",
-      "description": "",
-      "url": "https://github.com/satvik310706/satvik310706",
-      "homepage": "",
-      "fork": false,
-      "private": false,
-      "stars": 1,
-      "forks": 0,
-      "created_at": "2026-03-21T10:27:48Z",
-      "pushed_at": "2026-03-21T10:33:14Z",
-      "primary_lang": "",
-      "languages": {},
-      "topics": []
-    },
-    {
-      "name": "analytics-api",
-      "description": "",
-      "url": "https://github.com/satvik310706/analytics-api",
-      "homepage": "",
-      "fork": false,
-      "private": false,
-      "stars": 0,
-      "forks": 0,
-      "created_at": "2026-03-16T13:02:36Z",
-      "pushed_at": "2026-03-17T04:52:49Z",
-      "primary_lang": "Jupyter Notebook",
-      "languages": {
-        "Jupyter Notebook": 1510,
-        "Dockerfile": 1496,
-        "Python": 1356,
-        "Shell": 181
-      },
-      "topics": []
     },
     {
       "name": "amazon-clone-fastapi",
@@ -390,26 +403,6 @@
         "CSS": 28546,
         "HTML": 19750,
         "SCSS": 1089
-      },
-      "topics": []
-    },
-    {
-      "name": "skillspark-ascend-hub",
-      "description": "SkillSpark is a personalized skill-building and career development platform for students and freshers. It helps users track progress, showcase achievements, and grow with real-world challenges and mentor support.",
-      "url": "https://github.com/satvik310706/skillspark-ascend-hub",
-      "homepage": "https://skillspark-ascend-hub.lovable.app/",
-      "fork": false,
-      "private": false,
-      "stars": 1,
-      "forks": 0,
-      "created_at": "2025-04-20T09:57:47Z",
-      "pushed_at": "2025-07-02T16:19:28Z",
-      "primary_lang": "TypeScript",
-      "languages": {
-        "TypeScript": 569350,
-        "CSS": 4904,
-        "HTML": 994,
-        "JavaScript": 869
       },
       "topics": []
     },
@@ -532,6 +525,26 @@
       "pushed_at": "2025-07-11T15:30:52Z",
       "primary_lang": "",
       "languages": {},
+      "topics": []
+    },
+    {
+      "name": "skillspark-ascend-hub",
+      "description": "SkillSpark is a personalized skill-building and career development platform for students and freshers. It helps users track progress, showcase achievements, and grow with real-world challenges and mentor support.",
+      "url": "https://github.com/satvik310706/skillspark-ascend-hub",
+      "homepage": "https://skillspark-ascend-hub.lovable.app/",
+      "fork": false,
+      "private": false,
+      "stars": 1,
+      "forks": 0,
+      "created_at": "2025-04-20T09:57:47Z",
+      "pushed_at": "2025-07-02T16:19:28Z",
+      "primary_lang": "TypeScript",
+      "languages": {
+        "TypeScript": 569350,
+        "CSS": 4904,
+        "HTML": 994,
+        "JavaScript": 869
+      },
       "topics": []
     },
     {

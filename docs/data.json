@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T09:11:12.587362+00:00",
+  "generated_at": "2026-12-17T09:13:21.080466+00:00",
   "profile": {
     "username": "satvik310706",
     "name": "Pedamallu Subramanya Satvik",
@@ -19,8 +19,8 @@
     }
   },
   "metrics": {
-    "total_repos": 42,
-    "total_contributions": 360,
+    "total_repos": 35,
+    "total_contributions": 381,
     "flagship_count": 16
   },
   "flagships": [
@@ -513,14 +513,14 @@
       "color": "#3178c6"
     },
     {
+      "name": "Python",
+      "bytes": 602601,
+      "color": "#3572a5"
+    },
+    {
       "name": "JavaScript",
       "bytes": 541002,
       "color": "#f7df1e"
-    },
-    {
-      "name": "Python",
-      "bytes": 522665,
-      "color": "#3572a5"
     },
     {
       "name": "CSS",
@@ -560,14 +560,14 @@
       "category": "GenAI & Multi-Agent"
     },
     {
-      "name": "whatsapp-automation",
-      "description": "Async FastAPI + Gemini 1.5 Flash + FAISS RAG bot automating WhatsApp chats via Meta Cloud API.",
-      "url": "https://github.com/satvik310706/whatsapp-automation",
-      "homepage": "",
-      "language": "Python",
+      "name": "Punnami-Hotels",
+      "description": "Full-stack hotel reservation system with Prisma ORM, PostgreSQL, PhonePe PG SDK, Cloudinary media, admin approval flows & PWA.",
+      "url": "https://github.com/satvik310706/Punnami-Hotels",
+      "homepage": "https://punnami-hotels-seven.vercel.app",
+      "language": "TypeScript",
       "stars": 4,
-      "pushed_at": "2026-05-14",
-      "category": "GenAI & Multi-Agent"
+      "pushed_at": "2026-11-29",
+      "category": "Full-Stack & SaaS"
     },
     {
       "name": "asterline-assistant",
@@ -580,14 +580,14 @@
       "category": "GenAI & Multi-Agent"
     },
     {
-      "name": "Punnami-Hotels",
-      "description": "Full-stack hotel reservation system with Prisma ORM, PostgreSQL, PhonePe PG SDK, Cloudinary media, admin approval flows & PWA.",
-      "url": "https://github.com/satvik310706/Punnami-Hotels",
-      "homepage": "https://punnami-hotels-seven.vercel.app",
-      "language": "TypeScript",
+      "name": "RepoBlueprint-AI",
+      "description": "Turns whiteboard sketches & 8-language voice into runnable repos via Gemini, Ollama & Mermaid.",
+      "url": "https://github.com/satvik310706/RepoBlueprint-AI",
+      "homepage": "https://repo-blueprint-ai.vercel.app",
+      "language": "JavaScript",
       "stars": 4,
-      "pushed_at": "2026-11-29",
-      "category": "Full-Stack & SaaS"
+      "pushed_at": "2026-10-25",
+      "category": "GenAI & Multi-Agent"
     },
     {
       "name": "E-commerce-Nune",
@@ -600,24 +600,14 @@
       "category": "Full-Stack & SaaS"
     },
     {
-      "name": "employeeDashboard-Angular-",
-      "description": "A employee based dashboard and leave management.",
-      "url": "https://github.com/satvik310706/employeeDashboard-Angular-",
-      "homepage": "https://employees-dashboard-angular.vercel.app/",
-      "language": "CSS",
-      "stars": 2,
-      "pushed_at": "2025-08-30",
-      "category": "Full-Stack & SaaS"
-    },
-    {
-      "name": "cricket-task",
-      "description": "Full-stack cricket analytics platform built with Angular 20, FastAPI, MongoDB & Docker.",
-      "url": "https://github.com/satvik310706/cricket-task",
+      "name": "whatsapp-automation",
+      "description": "Async FastAPI + Gemini 1.5 Flash + FAISS RAG bot automating WhatsApp chats via Meta Cloud API.",
+      "url": "https://github.com/satvik310706/whatsapp-automation",
       "homepage": "",
-      "language": "TypeScript",
-      "stars": 1,
-      "pushed_at": "2025-08-31",
-      "category": "Backend, Java & Systems"
+      "language": "Python",
+      "stars": 4,
+      "pushed_at": "2026-05-14",
+      "category": "GenAI & Multi-Agent"
     },
     {
       "name": "library-management",
@@ -630,16 +620,6 @@
       "category": "Backend, Java & Systems"
     },
     {
-      "name": "RepoBlueprint-AI",
-      "description": "Turns whiteboard sketches & 8-language voice into runnable repos via Gemini, Ollama & Mermaid.",
-      "url": "https://github.com/satvik310706/RepoBlueprint-AI",
-      "homepage": "https://repo-blueprint-ai.vercel.app",
-      "language": "JavaScript",
-      "stars": 4,
-      "pushed_at": "2026-10-25",
-      "category": "GenAI & Multi-Agent"
-    },
-    {
       "name": "analytics-api",
       "description": "FastAPI + TimescaleDB + SQLModel time-series analytics service with Jupyter notebooks & Docker.",
       "url": "https://github.com/satvik310706/analytics-api",
@@ -648,6 +628,26 @@
       "stars": 0,
       "pushed_at": "2026-03-17",
       "category": "Backend, Java & Systems"
+    },
+    {
+      "name": "cricket-task",
+      "description": "Full-stack cricket analytics platform built with Angular 20, FastAPI, MongoDB & Docker.",
+      "url": "https://github.com/satvik310706/cricket-task",
+      "homepage": "",
+      "language": "TypeScript",
+      "stars": 1,
+      "pushed_at": "2025-08-31",
+      "category": "Backend, Java & Systems"
+    },
+    {
+      "name": "employeeDashboard-Angular-",
+      "description": "A employee based dashboard and leave management.",
+      "url": "https://github.com/satvik310706/employeeDashboard-Angular-",
+      "homepage": "https://employees-dashboard-angular.vercel.app/",
+      "language": "CSS",
+      "stars": 2,
+      "pushed_at": "2025-08-30",
+      "category": "Full-Stack & SaaS"
     },
     {
       "name": "amazon-clone-fastapi",
@@ -667,16 +667,6 @@
       "language": "TypeScript",
       "stars": 1,
       "pushed_at": "2025-08-19",
-      "category": "Full-Stack & SaaS"
-    },
-    {
-      "name": "skillspark-ascend-hub",
-      "description": "SkillSpark is a personalized skill-building and career development platform for students and freshers. It helps users track progress, showcase achievements, and grow with real-world challenges and mentor support.",
-      "url": "https://github.com/satvik310706/skillspark-ascend-hub",
-      "homepage": "https://skillspark-ascend-hub.lovable.app/",
-      "language": "TypeScript",
-      "stars": 1,
-      "pushed_at": "2025-07-02",
       "category": "Full-Stack & SaaS"
     },
     {
@@ -718,6 +708,16 @@
       "stars": 0,
       "pushed_at": "2025-07-16",
       "category": "Backend, Java & Systems"
+    },
+    {
+      "name": "skillspark-ascend-hub",
+      "description": "SkillSpark is a personalized skill-building and career development platform for students and freshers. It helps users track progress, showcase achievements, and grow with real-world challenges and mentor support.",
+      "url": "https://github.com/satvik310706/skillspark-ascend-hub",
+      "homepage": "https://skillspark-ascend-hub.lovable.app/",
+      "language": "TypeScript",
+      "stars": 1,
+      "pushed_at": "2025-07-02",
+      "category": "Full-Stack & SaaS"
     },
     {
       "name": "my_portfolio-frontend-only-",

@@ -132,17 +132,17 @@
 <br/>
 
 <details>
-<summary><b>🚀 Explore Full Auto-Synced Project Catalog (42 Repositories + Client &amp; BITS Labs) — Click to Expand</b></summary>
+<summary><b>🚀 Explore Full Auto-Synced Project Catalog (35 Repositories + Client &amp; BITS Labs) — Click to Expand</b></summary>
 
 #### 🧠 GenAI, RAG & Multi-Agent Systems
 - **[Prompt-wars](https://github.com/satvik310706/Prompt-wars)** *(Featured)* — `TypeScript` ⭐ 1 • [Live Demo](https://prompt-wars-jet.vercel.app)  
   _Autonomous disaster supply-chain coordination with 7 AI agents, HITL approval & Leaflet maps (Rank #3/303)._
-- **[whatsapp-automation](https://github.com/satvik310706/whatsapp-automation)** *(Featured)* — `Python` ⭐ 4  
-  _Async FastAPI + Gemini 1.5 Flash + FAISS RAG bot automating WhatsApp chats via Meta Cloud API._
 - **[asterline-assistant](https://github.com/satvik310706/asterline-assistant)** *(Featured)* — `Python` ⭐ 4  
   _Reproducible 7-agent assistant with ChromaDB + BM25 hybrid RAG, LangSmith tracing & verifier gates._
 - **[RepoBlueprint-AI](https://github.com/satvik310706/RepoBlueprint-AI)** *(Featured)* — `JavaScript` ⭐ 4 • [Live Demo](https://repo-blueprint-ai.vercel.app)  
   _Turns whiteboard sketches & 8-language voice into runnable repos via Gemini, Ollama & Mermaid._
+- **[whatsapp-automation](https://github.com/satvik310706/whatsapp-automation)** *(Featured)* — `Python` ⭐ 4  
+  _Async FastAPI + Gemini 1.5 Flash + FAISS RAG bot automating WhatsApp chats via Meta Cloud API._
 
 #### 🌐 Full-Stack SaaS, E-Commerce & Web Platforms
 - **[Punnami-Hotels](https://github.com/satvik310706/Punnami-Hotels)** *(Featured)* — `TypeScript` ⭐ 4 • [Live Demo](https://punnami-hotels-seven.vercel.app)  
@@ -167,12 +167,12 @@
   _A career-focused platform to build resumes, gain insights, and explore personalized growth opportunities._
 
 #### ⚙️ Backend APIs, Java & Core Engineering
-- **[cricket-task](https://github.com/satvik310706/cricket-task)** — `TypeScript` ⭐ 1  
-  _Full-stack cricket analytics platform built with Angular 20, FastAPI, MongoDB & Docker._
 - **[library-management](https://github.com/satvik310706/library-management)** — `Java` ⭐ 1  
   _Java Spring Boot 3.5 Maven backend for library catalog & circulation management._
 - **[analytics-api](https://github.com/satvik310706/analytics-api)** — `Jupyter Notebook`   
   _FastAPI + TimescaleDB + SQLModel time-series analytics service with Jupyter notebooks & Docker._
+- **[cricket-task](https://github.com/satvik310706/cricket-task)** — `TypeScript` ⭐ 1  
+  _Full-stack cricket analytics platform built with Angular 20, FastAPI, MongoDB & Docker._
 - **[fastapi-auth](https://github.com/satvik310706/fastapi-auth)** — `Python`   
   _Production JWT & role-based authentication microservice built with FastAPI._
 - **[FASTAPI](https://github.com/satvik310706/FASTAPI)** — `Python`   
@@ -226,5 +226,5 @@
 </div>
 
 <p align="center">
-  <sub>⚡ Auto-synced &amp; animated via Python 3D SVG Engine + GitHub Actions • Last generated: <code>2026-12-17 09:11 UTC</code> • Tag any new repo with <code>featured</code> to auto-promote it into the Bento Grid.</sub>
+  <sub>⚡ Auto-synced &amp; animated via Python 3D SVG Engine + GitHub Actions • Last generated: <code>2026-12-17 09:13 UTC</code> • Tag any new repo with <code>featured</code> to auto-promote it into the Bento Grid.</sub>
 </p>
