@@ -1,0 +1,681 @@
+{
+  "source": "bootstrap_audit",
+  "fetched_at": "2026-12-17T09:00:00Z",
+  "total_repos": 42,
+  "total_contributions": 360,
+  "weekly_commits": [
+    4,
+    8,
+    12,
+    6,
+    15,
+    22,
+    18,
+    10,
+    14,
+    28,
+    34,
+    25,
+    18,
+    22,
+    31,
+    19,
+    12,
+    24,
+    38,
+    29,
+    26,
+    35,
+    42,
+    30,
+    27,
+    33
+  ],
+  "repos": [
+    {
+      "name": "Prompt-wars",
+      "description": "",
+      "url": "https://github.com/satvik310706/Prompt-wars",
+      "homepage": "https://prompt-wars-jet.vercel.app",
+      "fork": false,
+      "private": false,
+      "stars": 1,
+      "forks": 0,
+      "created_at": "2026-12-08T04:37:51Z",
+      "pushed_at": "2026-12-08T13:15:37Z",
+      "primary_lang": "TypeScript",
+      "languages": {
+        "TypeScript": 490702,
+        "CSS": 101396,
+        "JavaScript": 5585,
+        "Dockerfile": 659,
+        "HTML": 634
+      },
+      "topics": []
+    },
+    {
+      "name": "whatsapp-automation",
+      "description": "",
+      "url": "https://github.com/satvik310706/whatsapp-automation",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 4,
+      "forks": 0,
+      "created_at": "2026-05-13T20:56:35Z",
+      "pushed_at": "2026-05-14T07:18:09Z",
+      "primary_lang": "Python",
+      "languages": {
+        "Python": 70712
+      },
+      "topics": []
+    },
+    {
+      "name": "asterline-assistant",
+      "description": "",
+      "url": "https://github.com/satvik310706/asterline-assistant",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 4,
+      "forks": 0,
+      "created_at": "2026-10-27T19:12:18Z",
+      "pushed_at": "2026-10-28T17:40:32Z",
+      "primary_lang": "Python",
+      "languages": {
+        "Python": 382380
+      },
+      "topics": []
+    },
+    {
+      "name": "Punnami-Hotels",
+      "description": "",
+      "url": "https://github.com/satvik310706/Punnami-Hotels",
+      "homepage": "https://punnami-hotels-seven.vercel.app",
+      "fork": false,
+      "private": false,
+      "stars": 4,
+      "forks": 0,
+      "created_at": "2026-07-02T04:32:40Z",
+      "pushed_at": "2026-11-29T17:15:28Z",
+      "primary_lang": "TypeScript",
+      "languages": {
+        "TypeScript": 1169647,
+        "JavaScript": 10879,
+        "CSS": 7667
+      },
+      "topics": []
+    },
+    {
+      "name": "TravelPlanner",
+      "description": "A simple travel planning application built with React and Flask.",
+      "url": "https://github.com/satvik310706/TravelPlanner",
+      "homepage": "",
+      "fork": true,
+      "private": false,
+      "stars": 3,
+      "forks": 0,
+      "created_at": "2026-10-14T13:35:37Z",
+      "pushed_at": "2026-10-14T14:20:01Z",
+      "primary_lang": "",
+      "languages": {
+        "JavaScript": 27698,
+        "Python": 25156,
+        "HTML": 338,
+        "CSS": 23
+      },
+      "topics": []
+    },
+    {
+      "name": "Hacktoberfest-2026-NIAT-KKH",
+      "description": "A Space for Hackoctoberfest 2026",
+      "url": "https://github.com/satvik310706/Hacktoberfest-2026-NIAT-KKH",
+      "homepage": "",
+      "fork": true,
+      "private": false,
+      "stars": 4,
+      "forks": 0,
+      "created_at": "2026-10-12T05:01:59Z",
+      "pushed_at": "2026-10-12T10:50:25Z",
+      "primary_lang": "",
+      "languages": {},
+      "topics": []
+    },
+    {
+      "name": "E-commerce-Nune",
+      "description": "",
+      "url": "https://github.com/satvik310706/E-commerce-Nune",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 4,
+      "forks": 0,
+      "created_at": "2026-06-15T13:57:37Z",
+      "pushed_at": "2026-06-22T17:43:21Z",
+      "primary_lang": "TypeScript",
+      "languages": {
+        "TypeScript": 641761,
+        "CSS": 5839,
+        "JavaScript": 359
+      },
+      "topics": []
+    },
+    {
+      "name": "employeeDashboard-Angular-",
+      "description": "A employee based dashboard and leave management.",
+      "url": "https://github.com/satvik310706/employeeDashboard-Angular-",
+      "homepage": "https://employees-dashboard-angular.vercel.app/",
+      "fork": false,
+      "private": false,
+      "stars": 2,
+      "forks": 0,
+      "created_at": "2025-07-28T10:32:26Z",
+      "pushed_at": "2025-08-30T06:12:04Z",
+      "primary_lang": "CSS",
+      "languages": {
+        "CSS": 34107,
+        "TypeScript": 29367,
+        "HTML": 23910,
+        "SCSS": 341
+      },
+      "topics": [
+        "angular",
+        "bootstrap",
+        "css",
+        "github",
+        "html",
+        "typescript"
+      ]
+    },
+    {
+      "name": "cricket-task",
+      "description": "",
+      "url": "https://github.com/satvik310706/cricket-task",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 1,
+      "forks": 0,
+      "created_at": "2025-08-28T12:00:14Z",
+      "pushed_at": "2025-08-31T13:49:29Z",
+      "primary_lang": "TypeScript",
+      "languages": {
+        "TypeScript": 28580,
+        "CSS": 24027,
+        "HTML": 17736,
+        "Python": 16976,
+        "Dockerfile": 1622
+      },
+      "topics": []
+    },
+    {
+      "name": "library-management",
+      "description": "",
+      "url": "https://github.com/satvik310706/library-management",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 1,
+      "forks": 0,
+      "created_at": "2026-05-02T18:27:27Z",
+      "pushed_at": "2026-05-02T18:28:03Z",
+      "primary_lang": "Java",
+      "languages": {
+        "Java": 29509
+      },
+      "topics": []
+    },
+    {
+      "name": "DoubtQueue",
+      "description": "A beginner-friendly mentor doubt queue application built with PHP and Flutter.",
+      "url": "https://github.com/satvik310706/DoubtQueue",
+      "homepage": "",
+      "fork": true,
+      "private": false,
+      "stars": 3,
+      "forks": 0,
+      "created_at": "2026-10-14T13:33:22Z",
+      "pushed_at": "2026-10-14T15:37:02Z",
+      "primary_lang": "",
+      "languages": {
+        "Dart": 100441,
+        "PHP": 34977,
+        "HTML": 1525,
+        "Swift": 900,
+        "Kotlin": 127,
+        "Objective-C": 38
+      },
+      "topics": []
+    },
+    {
+      "name": "RepoBlueprint-AI",
+      "description": "",
+      "url": "https://github.com/satvik310706/RepoBlueprint-AI",
+      "homepage": "https://repo-blueprint-ai.vercel.app",
+      "fork": false,
+      "private": false,
+      "stars": 4,
+      "forks": 0,
+      "created_at": "2026-10-12T09:01:36Z",
+      "pushed_at": "2026-10-25T08:25:19Z",
+      "primary_lang": "JavaScript",
+      "languages": {
+        "JavaScript": 513954,
+        "CSS": 128840,
+        "Dockerfile": 3265,
+        "HTML": 2354,
+        "Shell": 1618,
+        "Batchfile": 1245
+      },
+      "topics": []
+    },
+    {
+      "name": "git-assignment",
+      "description": "",
+      "url": "https://github.com/satvik310706/git-assignment",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 2,
+      "forks": 0,
+      "created_at": "2026-11-14T05:02:07Z",
+      "pushed_at": "2026-11-14T05:06:28Z",
+      "primary_lang": "HTML",
+      "languages": {
+        "HTML": 456
+      },
+      "topics": []
+    },
+    {
+      "name": "CityFix",
+      "description": "A simple city problem reporting application built with Spring Boot and JavaScript.",
+      "url": "https://github.com/satvik310706/CityFix",
+      "homepage": "",
+      "fork": true,
+      "private": false,
+      "stars": 2,
+      "forks": 0,
+      "created_at": "2026-10-14T15:44:46Z",
+      "pushed_at": "2026-09-29T10:52:14Z",
+      "primary_lang": "",
+      "languages": {
+        "Java": 27548,
+        "HTML": 10033,
+        "JavaScript": 9688,
+        "CSS": 7924
+      },
+      "topics": []
+    },
+    {
+      "name": "cpython",
+      "description": "",
+      "url": "https://github.com/satvik310706/cpython",
+      "homepage": "",
+      "fork": true,
+      "private": false,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "",
+      "pushed_at": "",
+      "primary_lang": "",
+      "languages": {},
+      "topics": []
+    },
+    {
+      "name": "satvik310706",
+      "description": "",
+      "url": "https://github.com/satvik310706/satvik310706",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 1,
+      "forks": 0,
+      "created_at": "2026-03-21T10:27:48Z",
+      "pushed_at": "2026-03-21T10:33:14Z",
+      "primary_lang": "",
+      "languages": {},
+      "topics": []
+    },
+    {
+      "name": "analytics-api",
+      "description": "",
+      "url": "https://github.com/satvik310706/analytics-api",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-03-16T13:02:36Z",
+      "pushed_at": "2026-03-17T04:52:49Z",
+      "primary_lang": "Jupyter Notebook",
+      "languages": {
+        "Jupyter Notebook": 1510,
+        "Dockerfile": 1496,
+        "Python": 1356,
+        "Shell": 181
+      },
+      "topics": []
+    },
+    {
+      "name": "amazon-clone-fastapi",
+      "description": "",
+      "url": "https://github.com/satvik310706/amazon-clone-fastapi",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 1,
+      "forks": 0,
+      "created_at": "2025-07-28T16:46:21Z",
+      "pushed_at": "2025-08-30T06:06:52Z",
+      "primary_lang": "Python",
+      "languages": {
+        "Python": 26382
+      },
+      "topics": []
+    },
+    {
+      "name": "amazon-clone",
+      "description": "",
+      "url": "https://github.com/satvik310706/amazon-clone",
+      "homepage": "https://amazon-clone-three-rust.vercel.app",
+      "fork": false,
+      "private": false,
+      "stars": 1,
+      "forks": 0,
+      "created_at": "2025-08-18T19:18:59Z",
+      "pushed_at": "2025-08-19T09:02:08Z",
+      "primary_lang": "TypeScript",
+      "languages": {
+        "TypeScript": 51588,
+        "CSS": 28546,
+        "HTML": 19750,
+        "SCSS": 1089
+      },
+      "topics": []
+    },
+    {
+      "name": "skillspark-ascend-hub",
+      "description": "SkillSpark is a personalized skill-building and career development platform for students and freshers. It helps users track progress, showcase achievements, and grow with real-world challenges and mentor support.",
+      "url": "https://github.com/satvik310706/skillspark-ascend-hub",
+      "homepage": "https://skillspark-ascend-hub.lovable.app/",
+      "fork": false,
+      "private": false,
+      "stars": 1,
+      "forks": 0,
+      "created_at": "2025-04-20T09:57:47Z",
+      "pushed_at": "2025-07-02T16:19:28Z",
+      "primary_lang": "TypeScript",
+      "languages": {
+        "TypeScript": 569350,
+        "CSS": 4904,
+        "HTML": 994,
+        "JavaScript": 869
+      },
+      "topics": []
+    },
+    {
+      "name": "fastapi-auth",
+      "description": "",
+      "url": "https://github.com/satvik310706/fastapi-auth",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2025-07-23T15:40:34Z",
+      "pushed_at": "2025-07-23T15:47:41Z",
+      "primary_lang": "Python",
+      "languages": {
+        "Python": 7212
+      },
+      "topics": []
+    },
+    {
+      "name": "FASTAPI",
+      "description": "",
+      "url": "https://github.com/satvik310706/FASTAPI",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2025-07-23T04:19:36Z",
+      "pushed_at": "2025-07-23T04:20:20Z",
+      "primary_lang": "Python",
+      "languages": {
+        "Python": 5916
+      },
+      "topics": []
+    },
+    {
+      "name": "flask-RESTFUL_APIS",
+      "description": "",
+      "url": "https://github.com/satvik310706/flask-RESTFUL_APIS",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2025-07-17T06:11:31Z",
+      "pushed_at": "2025-07-22T09:34:38Z",
+      "primary_lang": "Python",
+      "languages": {
+        "Python": 3910
+      },
+      "topics": []
+    },
+    {
+      "name": "FastAPI-first",
+      "description": "",
+      "url": "https://github.com/satvik310706/FastAPI-first",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2025-07-21T10:35:37Z",
+      "pushed_at": "2025-07-21T10:36:26Z",
+      "primary_lang": "Python",
+      "languages": {
+        "Python": 3699
+      },
+      "topics": []
+    },
+    {
+      "name": "flask-many-to-many",
+      "description": "",
+      "url": "https://github.com/satvik310706/flask-many-to-many",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2025-07-16T08:24:35Z",
+      "pushed_at": "2025-07-16T08:26:45Z",
+      "primary_lang": "CSS",
+      "languages": {
+        "CSS": 4236,
+        "HTML": 3643,
+        "Python": 1648
+      },
+      "topics": []
+    },
+    {
+      "name": "flask-crud",
+      "description": "",
+      "url": "https://github.com/satvik310706/flask-crud",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2025-07-14T09:45:37Z",
+      "pushed_at": "2025-07-14T09:49:19Z",
+      "primary_lang": "HTML",
+      "languages": {
+        "HTML": 4176,
+        "CSS": 4090,
+        "Python": 2474
+      },
+      "topics": []
+    },
+    {
+      "name": "studentslist",
+      "description": "A studentslist which enables users to add and see the list of students",
+      "url": "https://github.com/satvik310706/studentslist",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2025-07-11T12:49:33Z",
+      "pushed_at": "2025-07-11T15:30:52Z",
+      "primary_lang": "",
+      "languages": {},
+      "topics": []
+    },
+    {
+      "name": "my_portfolio-frontend-only-",
+      "description": "My portfolio showcases a collection of innovative web development projects and UI/UX designs, highlighting my skills in HTML, CSS, JavaScript, and Python. It reflects my journey as a passionate Computer Science student committed to building impactful digital experiences.",
+      "url": "https://github.com/satvik310706/my_portfolio-frontend-only-",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2025-06-30T19:02:42Z",
+      "pushed_at": "2025-06-30T19:03:18Z",
+      "primary_lang": "CSS",
+      "languages": {
+        "CSS": 71945,
+        "HTML": 63811,
+        "JavaScript": 6364
+      },
+      "topics": []
+    },
+    {
+      "name": "gov-startup-connect-telangana",
+      "description": "",
+      "url": "https://github.com/satvik310706/gov-startup-connect-telangana",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2025-06-20T11:48:05Z",
+      "pushed_at": "2025-06-20T17:09:43Z",
+      "primary_lang": "TypeScript",
+      "languages": {
+        "TypeScript": 820630,
+        "CSS": 4071,
+        "HTML": 1329,
+        "JavaScript": 869
+      },
+      "topics": []
+    },
+    {
+      "name": "Angular3-Task-Tracker-",
+      "description": "A task tracker application.",
+      "url": "https://github.com/satvik310706/Angular3-Task-Tracker-",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2025-06-06T04:44:06Z",
+      "pushed_at": "2025-06-06T04:48:13Z",
+      "primary_lang": "TypeScript",
+      "languages": {
+        "TypeScript": 3395,
+        "CSS": 2743,
+        "HTML": 1880
+      },
+      "topics": []
+    },
+    {
+      "name": "angular2",
+      "description": "My second angular work",
+      "url": "https://github.com/satvik310706/angular2",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2025-06-04T18:37:30Z",
+      "pushed_at": "2025-06-04T18:40:18Z",
+      "primary_lang": "CSS",
+      "languages": {
+        "CSS": 1481,
+        "HTML": 988,
+        "TypeScript": 967
+      },
+      "topics": []
+    },
+    {
+      "name": "angular1",
+      "description": "My first angular work",
+      "url": "https://github.com/satvik310706/angular1",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2025-06-04T10:04:47Z",
+      "pushed_at": "2025-06-04T10:07:27Z",
+      "primary_lang": "TypeScript",
+      "languages": {
+        "TypeScript": 622,
+        "HTML": 566
+      },
+      "topics": []
+    },
+    {
+      "name": "careermorph",
+      "description": "A career based website with reviews on your resume.",
+      "url": "https://github.com/satvik310706/careermorph",
+      "homepage": "https://careermorph1.niat.tech/",
+      "fork": false,
+      "private": false,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2025-02-22T14:24:33Z",
+      "pushed_at": "2025-05-31T10:23:09Z",
+      "primary_lang": "",
+      "languages": {},
+      "topics": []
+    },
+    {
+      "name": "CareerMorph1",
+      "description": "A career-focused platform to build resumes, gain insights, and explore personalized growth opportunities.",
+      "url": "https://github.com/satvik310706/CareerMorph1",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 1,
+      "forks": 0,
+      "created_at": "2025-04-09T06:51:36Z",
+      "pushed_at": "2025-04-09T06:51:36Z",
+      "primary_lang": "",
+      "languages": {},
+      "topics": []
+    },
+    {
+      "name": "mycodes",
+      "description": "",
+      "url": "https://github.com/satvik310706/mycodes",
+      "homepage": "",
+      "fork": false,
+      "private": false,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2025-02-10T06:05:13Z",
+      "pushed_at": "2025-02-12T08:56:10Z",
+      "primary_lang": "HTML",
+      "languages": {
+        "HTML": 4767,
+        "JavaScript": 2123
+      },
+      "topics": []
+    }
+  ]
+}

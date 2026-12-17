@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 268" width="100%" height="100%">
+  <defs>
+    <linearGradient id="rdBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0b1224"/>
+    </linearGradient>
+    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif; }
+      .sweep {
+        transform-origin: 165px 138px;
+        animation: radarSpin 10s linear infinite;
+      }
+      @keyframes radarSpin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="268" rx="20" fill="url(#rdBg)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Radar Rings & Crosshairs -->
+  <circle cx="165" cy="138" r="94" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+  <circle cx="165" cy="138" r="64" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 4"/>
+  <circle cx="165" cy="138" r="34" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="71" y1="138" x2="259" y2="138" stroke="#1e293b" stroke-width="1"/>
+  <line x1="165" y1="44" x2="165" y2="232" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Rotating Sonar Beam -->
+  <g class="sweep">
+    <path d="M 165 138 L 259 138 A 94 94 0 0 1 231.5 204.5 Z" fill="url(#sweepGrad)"/>
+    <line x1="165" y1="138" x2="259" y2="138" stroke="#38bdf8" stroke-width="1.8"/>
+  </g>
+  <circle cx="165" cy="138" r="4" fill="#38bdf8"/>
+  <circle cx="220.4" cy="176.8" r="4" fill="#38bdf8"/><circle cx="220.4" cy="176.8" r="10" fill="none" stroke="#38bdf8" stroke-width="1.3" opacity="0"><animate attributeName="r" values="4;16;4" dur="10s" begin="1.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.9;0;0" dur="10s" begin="1.0s" repeatCount="indefinite"/></circle><circle cx="146.4" cy="189.2" r="4" fill="#a855f7"/><circle cx="146.4" cy="189.2" r="10" fill="none" stroke="#a855f7" stroke-width="1.3" opacity="0"><animate attributeName="r" values="4;16;4" dur="10s" begin="3.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.9;0;0" dur="10s" begin="3.1s" repeatCount="indefinite"/></circle><circle cx="92.4" cy="118.5" r="4" fill="#22c55e"/><circle cx="92.4" cy="118.5" r="10" fill="none" stroke="#22c55e" stroke-width="1.3" opacity="0"><animate attributeName="r" values="4;16;4" dur="10s" begin="5.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.9;0;0" dur="10s" begin="5.4s" repeatCount="indefinite"/></circle><circle cx="165.0" cy="76.9" r="4" fill="#f59e0b"/><circle cx="165.0" cy="76.9" r="10" fill="none" stroke="#f59e0b" stroke-width="1.3" opacity="0"><animate attributeName="r" values="4;16;4" dur="10s" begin="7.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.9;0;0" dur="10s" begin="7.5s" repeatCount="indefinite"/></circle><circle cx="202.0" cy="112.1" r="4" fill="#ec4899"/><circle cx="202.0" cy="112.1" r="10" fill="none" stroke="#ec4899" stroke-width="1.3" opacity="0"><animate attributeName="r" values="4;16;4" dur="10s" begin="9.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.9;0;0" dur="10s" begin="9.0s" repeatCount="indefinite"/></circle>
+
+  <!-- Right Panel -->
+  <text x="348" y="38" class="sans" font-size="18" font-weight="800" fill="#f8fafc">CURIOSITY RADAR — WHAT I AM EXPLORING NEXT</text>
+  <text x="348" y="56" class="mono" font-size="11" fill="#94a3b8">Continuous student curiosity across AI agents, full-stack systems &amp; cloud architecture</text>
+  <rect x="348" y="68" width="804" height="27" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1"/><circle cx="366" cy="81.5" r="4" fill="#38bdf8"/><text x="380" y="86" class="mono" font-size="12" font-weight="600" fill="#f8fafc">Agentic Workflows (LangGraph &amp; DSPy)</text><text x="1136" y="86" text-anchor="end" class="mono" font-size="10.5" fill="#38bdf8">ACTIVE RESEARCH</text><rect x="348" y="102" width="804" height="27" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1"/><circle cx="366" cy="115.5" r="4" fill="#a855f7"/><text x="380" y="120" class="mono" font-size="12" font-weight="600" fill="#f8fafc">MCP Tool Swarms &amp; Memory</text><text x="1136" y="120" text-anchor="end" class="mono" font-size="10.5" fill="#a855f7">ACTIVE RESEARCH</text><rect x="348" y="136" width="804" height="27" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1"/><circle cx="366" cy="149.5" r="4" fill="#22c55e"/><text x="380" y="154" class="mono" font-size="12" font-weight="600" fill="#f8fafc">LLM Eval &amp; Observability (LangSmith)</text><text x="1136" y="154" text-anchor="end" class="mono" font-size="10.5" fill="#22c55e">ACTIVE RESEARCH</text><rect x="348" y="170" width="804" height="27" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1"/><circle cx="366" cy="183.5" r="4" fill="#f59e0b"/><text x="380" y="188" class="mono" font-size="12" font-weight="600" fill="#f8fafc">Distributed Cloud &amp; gRPC Systems</text><text x="1136" y="188" text-anchor="end" class="mono" font-size="10.5" fill="#f59e0b">ACTIVE RESEARCH</text><rect x="348" y="204" width="804" height="27" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1"/><circle cx="366" cy="217.5" r="4" fill="#ec4899"/><text x="380" y="222" class="mono" font-size="12" font-weight="600" fill="#f8fafc">High-Scale Angular &amp; FastAPI</text><text x="1136" y="222" text-anchor="end" class="mono" font-size="10.5" fill="#ec4899">ACTIVE RESEARCH</text>
+</svg>

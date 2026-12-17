@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedamallu Satvik — Interactive 3D Neural Lab &amp; Portfolio</title>
+  <meta name="description" content="Interactive 3D Neural Universe &amp; Auto-Synced Project Showcase for Pedamallu Subramanya Satvik (BITS Pilani, NIAT) — GenAI, LangGraph, DSPy, Angular, FastAPI &amp; Cloud." />
+  <link rel="icon" href="data:," />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050814;
+      --bg2: #0b1224;
+      --card: rgba(15, 23, 42, 0.78);
+      --border: rgba(56, 189, 248, 0.22);
+      --text: #f8fafc;
+      --subtext: #94a3b8;
+      --cyan: #38bdf8;
+      --violet: #a855f7;
+      --emerald: #22c55e;
+      --amber: #f59e0b;
+    }
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg2: #e0e7ff;
+      --card: rgba(255, 255, 255, 0.86);
+      --border: rgba(2, 132, 199, 0.24);
+      --text: #0f172a;
+      --subtext: #475569;
+      --cyan: #0284c7;
+      --violet: #7c3aed;
+      --emerald: #16a34a;
+      --amber: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: radial-gradient(circle at 20% 10%, var(--bg2), var(--bg) 65%);
+      color: var(--text);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    #cosmos-wrap {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 640px;
+      overflow: hidden;
+    }
+    #cosmos-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    #cosmos-canvas:active { cursor: grabbing; }
+
+    /* Top Nav HUD */
+    .hud-nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1220px, calc(100% - 32px));
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      border-radius: 16px;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 1rem;
+    }
+    .pulse-led {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+      animation: pulseLed 1.8s infinite;
+    }
+    @keyframes pulseLed { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.45; } }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--cyan); background: rgba(56, 189, 248, 0.18); }
+    .btn.primary { background: linear-gradient(135deg, var(--cyan), var(--violet)); border: none; color: #fff; }
+
+    /* Hero Overlay HUD */
+    .hero-hud {
+      position: absolute;
+      left: clamp(20px, 5vw, 68px);
+      bottom: clamp(28px, 7vh, 72px);
+      max-width: 560px;
+      z-index: 15;
+      pointer-events: none;
+    }
+    .hero-hud > * { pointer-events: auto; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      margin-bottom: 14px;
+      backdrop-filter: blur(10px);
+    }
+    .hero-title {
+      font-size: clamp(2rem, 4.4vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--emerald));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+    .hero-sub {
+      color: var(--subtext);
+      font-size: 1rem;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+    .hud-controls {
+      position: absolute;
+      right: clamp(20px, 4vw, 48px);
+      bottom: clamp(28px, 7vh, 72px);
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+    }
+    .speed-bar {
+      display: flex; gap: 6px; padding: 6px; border-radius: 12px;
+      background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(12px);
+    }
+    .speed-btn.active { background: var(--cyan); color: #050814; border-color: transparent; }
+
+    /* Tooltip on 3D Hover */
+    #planet-tooltip {
+      position: fixed;
+      z-index: 50;
+      pointer-events: none;
+      display: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--cyan);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      max-width: 260px;
+    }
+
+    /* Inspector Modal Drawer */
+    #inspector {
+      position: fixed;
+      right: 20px;
+      top: 84px;
+      width: min(380px, calc(100% - 40px));
+      z-index: 45;
+      padding: 20px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--cyan);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      display: none;
+      animation: slideIn 0.25s ease;
+    }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
+
+    /* Sections */
+    .section {
+      width: min(1220px, calc(100% - 32px));
+      margin: 68px auto;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .section-title { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; }
+    .section-sub { color: var(--subtext); font-size: 0.92rem; margin-top: 4px; }
+
+    /* Live Heartbeat Canvas Card */
+    .ecg-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      backdrop-filter: blur(14px);
+    }
+    #ecg-canvas { width: 100%; height: 180px; display: block; border-radius: 12px; }
+
+    /* Filter Tabs & Bento Cards */
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .filter-btn.active { background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #fff; border-color: transparent; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--cyan);
+      box-shadow: 0 18px 40px rgba(56, 189, 248, 0.14);
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .tag {
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    footer {
+      text-align: center;
+      padding: 42px 16px;
+      color: var(--subtext);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 720px) {
+      .hud-controls { display: none; }
+      .nav-links .hide-mobile { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="hud-nav">
+    <div class="brand">
+      <span class="pulse-led"></span>
+      <span>SATVIK <span style="color:var(--cyan)" class="mono">3D_LAB</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="#heartbeat" class="btn hide-mobile">Heartbeat</a>
+      <a href="#timeline" class="btn hide-mobile">Timeline</a>
+      <a href="#projects" class="btn hide-mobile">Projects</a>
+      <a href="#stack" class="btn hide-mobile">GenAI &amp; Stack</a>
+      <button id="theme-toggle" class="btn">Theme</button>
+      <a href="https://github.com/satvik310706" class="btn primary">GitHub Profile</a>
+    </div>
+  </nav>
+
+  <section id="cosmos-wrap">
+    <canvas id="cosmos-canvas"></canvas>
+
+    <div class="hero-hud">
+      <div class="pill mono">
+        <span class="pulse-led"></span>
+        <span>BITS PILANI BSc CS • NIAT • ANGULAR &amp; FASTAPI INTERN</span>
+      </div>
+      <h1 class="hero-title">Pedamallu Satvik</h1>
+      <p class="hero-sub" id="hero-desc">
+        Curious AI &amp; Full-Stack Builder exploring how <strong>LangChain, LangGraph, LangSmith, DSPy</strong>,
+        <strong>Angular + FastAPI</strong>, and cloud architectures turn ideas into living systems.
+        Drag the 3D neural cosmos or click any orbiting project planet to inspect it.
+      </p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="#projects" class="btn primary">Explore All Systems</a>
+        <a href="https://glittery-brioche-9bea1e.netlify.app/" class="btn" target="_blank" rel="noopener">Main Portfolio</a>
+        <a href="https://www.linkedin.com/in/pedamallusubramanyasatvik/" class="btn" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="hud-controls">
+      <div class="pill mono" style="margin-bottom:0;">Drag to orbit • Scroll to zoom • Click planet</div>
+      <div class="speed-bar">
+        <button class="btn speed-btn active" data-speed="0.35">Slow-Mo</button>
+        <button class="btn speed-btn" data-speed="1.0">Normal</button>
+        <button class="btn speed-btn" data-speed="2.4">Warp</button>
+        <button id="reset-cam" class="btn">Reset View</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="planet-tooltip"></div>
+
+  <aside id="inspector">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span id="ins-cat" class="mono" style="font-size:0.75rem; color:var(--cyan); font-weight:700;">PROJECT</span>
+      <button id="ins-close" class="btn" style="padding:3px 9px;">✕</button>
+    </div>
+    <h3 id="ins-title" style="font-size:1.3rem; font-weight:800; margin-bottom:4px;"></h3>
+    <div id="ins-sub" class="mono" style="font-size:0.8rem; color:var(--violet); margin-bottom:10px;"></div>
+    <p id="ins-desc" style="font-size:0.9rem; color:var(--subtext); line-height:1.5; margin-bottom:14px;"></p>
+    <div id="ins-tags" class="tag-row" style="margin-bottom:16px;"></div>
+    <div id="ins-links" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+  </aside>
+
+  <section id="heartbeat" class="section">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Live Coding Heartbeat &amp; Build Velocity</h2>
+        <p class="section-sub mono">Real-time oscilloscope simulation driven by auto-synced GitHub commit telemetry</p>
+      </div>
+      <div class="pill mono" id="metric-pill" style="margin-bottom:0;">42+ Repos • 360+ Commits</div>
+    </div>
+    <div class="ecg-card">
+      <canvas id="ecg-canvas"></canvas>
+    </div>
+  </section>
+
+  <section id="timeline" class="section">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Evolution Timeline</h2>
+        <p class="section-sub">From C++ DSA &amp; BITS Pilani foundations to Angular/FastAPI internship &amp; 7-agent GenAI swarms</p>
+      </div>
+    </div>
+    <div id="timeline-grid" class="timeline-grid"></div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Flagship Systems &amp; Auto-Synced Vault</h2>
+        <p class="section-sub">Includes TSport Tourism, Telangana Boat Tourism, Poornami Hotels, Om Naturals, MyHostel &amp; live GitHub repos</p>
+      </div>
+    </div>
+    <div class="filters" id="filter-bar"></div>
+    <div class="grid" id="project-grid"></div>
+  </section>
+
+  <section id="stack" class="section">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">GenAI, Internship Core &amp; Cloud Matrix</h2>
+        <p class="section-sub">LangChain · LangGraph · LangSmith · DSPy · Angular · FastAPI · Next.js · Flutter · AWS · Docker</p>
+      </div>
+    </div>
+    <div class="grid" id="stack-grid"></div>
+  </section>
+
+  <footer>
+    <p class="mono">Pedamallu Subramanya Satvik • Auto-Synced via GitHub Actions &amp; <code>docs/data.json</code></p>
+  </footer>
+
+  <script type="module">
+    const fallbackData = {
+      metrics: { total_repos: 42, total_contributions: 360, flagship_count: 16 },
+      flagships: [],
+      additionalProjects: [],
+      timeline: [],
+      techUniverse: { genai: [], fullstack: [], cloudAndData: [] },
+      repositories: []
+    };
+
+    let DATA = fallbackData;
+    try {
+      const res = await fetch('./data.json', { cache: 'no-store' });
+      if (res.ok) DATA = await res.json();
+    } catch (e) { console.warn('Using fallback data', e); }
+
+    document.getElementById('metric-pill').textContent =
+      `${DATA.metrics?.total_repos || 42}+ Repos • ${DATA.metrics?.total_contributions || 360}+ Commits • Auto-Synced`;
+
+    // Theme Switcher
+    const root = document.documentElement;
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    // Inspector Drawer
+    const inspector = document.getElementById('inspector');
+    document.getElementById('ins-close').addEventListener('click', () => inspector.style.display = 'none');
+
+    function openInspector(proj) {
+      document.getElementById('ins-cat').textContent = (proj.category || 'PROJECT').toUpperCase();
+      document.getElementById('ins-title').textContent = proj.title;
+      document.getElementById('ins-sub').textContent = proj.subtitle || '';
+      document.getElementById('ins-desc').textContent = proj.description || '';
+      const tagsEl = document.getElementById('ins-tags');
+      tagsEl.innerHTML = (proj.stack || []).map(s => `<span class="tag mono">${s}</span>`).join('');
+      const linksEl = document.getElementById('ins-links');
+      const btns = [];
+      if (proj.url && proj.url !== 'https://github.com/satvik310706' && proj.url !== proj.repoUrl) {
+        btns.push(`<a class="btn primary" href="${proj.url}" target="_blank" rel="noopener">Open Live ↗</a>`);
+      }
+      if (proj.repoUrl) {
+        btns.push(`<a class="btn" href="${proj.repoUrl}" target="_blank" rel="noopener">GitHub Repo</a>`);
+      }
+      linksEl.innerHTML = btns.join('');
+      inspector.style.display = 'block';
+    }
+
+    // Timeline Render
+    const tlGrid = document.getElementById('timeline-grid');
+    (DATA.timeline || []).forEach(item => {
+      const el = document.createElement('div');
+      el.className = 'card';
+      el.style.borderTop = `3px solid ${item.color || '#38bdf8'}`;
+      el.innerHTML = `<div class="mono" style="font-size:0.76rem; color:${item.color || '#38bdf8'}; font-weight:700; margin-bottom:6px;">${item.period}</div>
+        <h3 style="font-size:1.05rem; font-weight:700; margin-bottom:6px;">${item.title}</h3>
+        <p style="font-size:0.85rem; color:var(--subtext); line-height:1.45;">${item.detail}</p>`;
+      tlGrid.appendChild(el);
+    });
+
+    // Projects Grid + Clean 5-Group Filter Tabs
+    const allCards = [
+      ...(DATA.flagships || []),
+      ...(DATA.additionalProjects || []).map(p => ({ ...p, status: 'LOCAL / TEAM', accent: '#818cf8' }))
+    ];
+    function bucketCategory(rawCat) {
+      const c = (rawCat || '').toLowerCase();
+      if (c.includes('genai') || c.includes('agent')) return 'GenAI & Agents';
+      if (c.includes('internship') || c.includes('saas') || c.includes('mobile')) return 'Internship, SaaS & Mobile';
+      if (c.includes('cloud') || c.includes('commerce') || c.includes('automation')) return 'Full-Stack & Cloud';
+      return 'Systems & Academic';
+    }
+    const cats = ['All', 'GenAI & Agents', 'Full-Stack & Cloud', 'Internship, SaaS & Mobile', 'Systems & Academic'];
+    const filterBar = document.getElementById('filter-bar');
+    const projGrid = document.getElementById('project-grid');
+
+    function renderCards(filter) {
+      projGrid.innerHTML = '';
+      const list = filter === 'All' ? allCards : allCards.filter(c => bucketCategory(c.category) === filter);
+      list.forEach(p => {
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.style.cursor = 'pointer';
+        el.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span class="mono" style="font-size:0.72rem; color:${p.accent || '#38bdf8'}; font-weight:700;">${(p.category || '').toUpperCase()}</span>
+            <span class="mono" style="font-size:0.7rem; color:var(--emerald); font-weight:700;">● ${p.status || 'SHIPPED'}</span>
+          </div>
+          <h3 style="font-size:1.18rem; font-weight:800; margin-bottom:4px;">${p.title}</h3>
+          ${p.subtitle ? `<div class="mono" style="font-size:0.78rem; color:var(--subtext); margin-bottom:8px;">${p.subtitle}</div>` : ''}
+          <p style="font-size:0.86rem; color:var(--subtext); line-height:1.5;">${p.description}</p>
+          <div class="tag-row">${(p.stack || []).slice(0, 5).map(t => `<span class="tag mono">${t}</span>`).join('')}</div>`;
+        el.addEventListener('click', () => openInspector(p));
+        projGrid.appendChild(el);
+      });
+    }
+    cats.forEach((c, idx) => {
+      const b = document.createElement('button');
+      b.className = 'btn filter-btn' + (idx === 0 ? ' active' : '');
+      b.textContent = c;
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        renderCards(c);
+      });
+      filterBar.appendChild(b);
+    });
+    renderCards('All');
+
+    // Tech Arsenal Matrix
+    const stackGrid = document.getElementById('stack-grid');
+    [
+      { title: 'GenAI, Agents & Eval', color: '#38bdf8', items: DATA.techUniverse?.genai || [] },
+      { title: 'Full-Stack, Internship & Mobile', color: '#a855f7', items: DATA.techUniverse?.fullstack || [] },
+      { title: 'Cloud, Data & Distributed', color: '#22c55e', items: DATA.techUniverse?.cloudAndData || [] },
+    ].forEach(group => {
+      const el = document.createElement('div');
+      el.className = 'card';
+      el.innerHTML = `<h3 style="font-size:1.1rem; font-weight:800; color:${group.color}; margin-bottom:10px;">${group.title}</h3>
+        <div class="tag-row">${group.items.map(i => `<span class="tag mono">${i}</span>`).join('')}</div>`;
+      stackGrid.appendChild(el);
+    });
+
+    // Live Oscilloscope ECG Canvas
+    const ecgCanvas = document.getElementById('ecg-canvas');
+    const ectx = ecgCanvas.getContext('2d');
+    let ecgPhase = 0;
+    function drawECG() {
+      const dpr = window.devicePixelRatio || 1;
+      const w = ecgCanvas.clientWidth;
+      const h = ecgCanvas.clientHeight;
+      if (ecgCanvas.width !== w * dpr || ecgCanvas.height !== h * dpr) {
+        ecgCanvas.width = w * dpr; ecgCanvas.height = h * dpr;
+      }
+      ectx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ectx.clearRect(0, 0, w, h);
+
+      // Subtle grid
+      ectx.strokeStyle = 'rgba(56, 189, 248, 0.1)';
+      ectx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 40) { ectx.beginPath(); ectx.moveTo(gx, 0); ectx.lineTo(gx, h); ectx.stroke(); }
+      for (let gy = 0; gy < h; gy += 36) { ectx.beginPath(); ectx.moveTo(0, gy); ectx.lineTo(w, gy); ectx.stroke(); }
+
+      const mid = h * 0.56;
+      ectx.beginPath();
+      for (let x = 0; x <= w; x += 2) {
+        const u = ((x + ecgPhase) % 180) / 180;
+        let dy = 0;
+        if (u > 0.18 && u < 0.24) dy = -10 * Math.sin(((u - 0.18) / 0.06) * Math.PI);
+        else if (u >= 0.30 && u < 0.33) dy = 14;
+        else if (u >= 0.33 && u < 0.37) dy = -64 * Math.sin(((u - 0.33) / 0.04) * Math.PI);
+        else if (u >= 0.37 && u < 0.41) dy = 24 * Math.sin(((u - 0.37) / 0.04) * Math.PI);
+        else if (u >= 0.50 && u < 0.60) dy = -14 * Math.sin(((u - 0.50) / 0.10) * Math.PI);
+        const y = mid + dy;
+        if (x === 0) ectx.moveTo(x, y); else ectx.lineTo(x, y);
+      }
+      const grad = ectx.createLinearGradient(0, 0, w, 0);
+      grad.addColorStop(0, '#38bdf8');
+      grad.addColorStop(0.5, '#22c55e');
+      grad.addColorStop(1, '#a855f7');
+      ectx.strokeStyle = grad;
+      ectx.lineWidth = 2.6;
+      ectx.shadowColor = '#22c55e';
+      ectx.shadowBlur = 10;
+      ectx.stroke();
+      ectx.shadowBlur = 0;
+
+      ecgPhase += 1.4;
+      requestAnimationFrame(drawECG);
+    }
+    drawECG();
+
+    // Three.js 3D Neural Cosmos (with resilient 2D fallback)
+    const canvas = document.getElementById('cosmos-canvas');
+    let speedMult = 0.35;
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        speedMult = parseFloat(btn.dataset.speed);
+      });
+    });
+
+    async function init3DCosmos() {
+      try {
+        const THREE = await import('three');
+        const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(48, canvas.clientWidth / canvas.clientHeight, 0.1, 200);
+        camera.position.set(0, 4.5, 16.5);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.minDistance = 7;
+        controls.maxDistance = 30;
+
+        document.getElementById('reset-cam').addEventListener('click', () => {
+          camera.position.set(0, 4.5, 16.5);
+          controls.target.set(0, 0, 0);
+        });
+
+        // Starfield
+        const starGeo = new THREE.BufferGeometry();
+        const starCount = 1400;
+        const pos = new Float32Array(starCount * 3);
+        for (let i = 0; i < starCount * 3; i++) pos[i] = (Math.random() - 0.5) * 90;
+        starGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x7dd3fc, size: 0.14, transparent: true, opacity: 0.75 }));
+        scene.add(stars);
+
+        // Central Neural Geodesic Core
+        const coreGroup = new THREE.Group();
+        const outerCore = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(2.1, 1),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.72 })
+        );
+        const innerCore = new THREE.Mesh(
+          new THREE.OctahedronGeometry(1.15, 0),
+          new THREE.MeshBasicMaterial({ color: 0xa855f7, wireframe: true, transparent: true, opacity: 0.85 })
+        );
+        coreGroup.add(outerCore, innerCore);
+        scene.add(coreGroup);
+
+        // Orbiting Project Planets
+        const planetMeshes = [];
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+        const tooltip = document.getElementById('planet-tooltip');
+        const list = (DATA.flagships || []).length ? DATA.flagships : [{ title: 'Satvik Neural Lab', subtitle: 'AI & Full-Stack', category: 'Core', description: 'Explore Satvik projects', stack: ['LangGraph', 'Angular', 'FastAPI'], accent: '#38bdf8' }];
+
+        list.forEach((proj, idx) => {
+          const ringRadius = 4.6 + (idx % 3) * 2.15;
+          const tiltX = ((idx % 3) - 1) * 0.24;
+          const tiltZ = ((idx % 2) ? 0.16 : -0.16);
+          const orbitGroup = new THREE.Group();
+          orbitGroup.rotation.set(tiltX, 0, tiltZ);
+
+          const ringGeo = new THREE.RingGeometry(ringRadius - 0.015, ringRadius + 0.015, 96);
+          ringGeo.rotateX(Math.PI / 2);
+          orbitGroup.add(new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: proj.accent || '#38bdf8', side: THREE.DoubleSide, transparent: true, opacity: 0.22 })));
+
+          const planet = new THREE.Mesh(
+            new THREE.SphereGeometry(0.42, 24, 24),
+            new THREE.MeshBasicMaterial({ color: proj.accent || '#38bdf8' })
+          );
+          const halo = new THREE.Mesh(
+            new THREE.SphereGeometry(0.58, 16, 16),
+            new THREE.MeshBasicMaterial({ color: proj.accent || '#38bdf8', wireframe: true, transparent: true, opacity: 0.35 })
+          );
+          planet.add(halo);
+          planet.userData = { proj, ringRadius, angle: (idx / list.length) * Math.PI * 2, speed: 0.28 / (1 + (idx % 3) * 0.35) };
+          orbitGroup.add(planet);
+          scene.add(orbitGroup);
+          planetMeshes.push(planet);
+        });
+
+        canvas.addEventListener('pointermove', e => {
+          const rect = canvas.getBoundingClientRect();
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointer, camera);
+          const hits = raycaster.intersectObjects(planetMeshes, false);
+          if (hits.length) {
+            const p = hits[0].object.userData.proj;
+            tooltip.style.display = 'block';
+            tooltip.style.left = `${e.clientX + 14}px`;
+            tooltip.style.top = `${e.clientY + 14}px`;
+            tooltip.innerHTML = `<div class="mono" style="font-size:0.7rem;color:${p.accent || '#38bdf8'}">${p.category || ''}</div><div style="font-weight:700">${p.title}</div><div style="font-size:0.78rem;color:var(--subtext)">Click to inspect</div>`;
+            canvas.style.cursor = 'pointer';
+          } else {
+            tooltip.style.display = 'none';
+            canvas.style.cursor = 'grab';
+          }
+        });
+
+        canvas.addEventListener('click', e => {
+          const rect = canvas.getBoundingClientRect();
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointer, camera);
+          const hits = raycaster.intersectObjects(planetMeshes, false);
+          if (hits.length) openInspector(hits[0].object.userData.proj);
+        });
+
+        window.addEventListener('resize', () => {
+          camera.aspect = canvas.clientWidth / canvas.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+        });
+
+        let last = performance.now();
+        function animate(now) {
+          const dt = Math.min(0.05, (now - last) / 1000);
+          last = now;
+          outerCore.rotation.y += dt * 0.45 * speedMult;
+          outerCore.rotation.x += dt * 0.20 * speedMult;
+          innerCore.rotation.y -= dt * 0.7 * speedMult;
+          stars.rotation.y += dt * 0.04 * speedMult;
+          planetMeshes.forEach(pm => {
+            pm.userData.angle += dt * pm.userData.speed * speedMult;
+            pm.position.set(
+              Math.cos(pm.userData.angle) * pm.userData.ringRadius,
+              Math.sin(pm.userData.angle * 2) * 0.25,
+              Math.sin(pm.userData.angle) * pm.userData.ringRadius
+            );
+            pm.rotation.y += dt * 0.8;
+          });
+          controls.update();
+          renderer.render(scene, camera);
+          requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+      } catch (err) {
+        console.warn('3D WebGL fallback engaged:', err);
+        init2DNeuralFallback();
+      }
+    }
+
+    function init2DNeuralFallback() {
+      const ctx = canvas.getContext('2d');
+      const phi = (1 + Math.sqrt(5)) / 2;
+      const rawV = [[-1,phi,0],[1,phi,0],[-1,-phi,0],[1,-phi,0],[0,-1,phi],[0,1,phi],[0,-1,-phi],[0,1,-phi],[phi,0,-1],[phi,0,1],[-phi,0,-1],[-phi,0,1]].map(v => {
+        const n = Math.hypot(...v); return [v[0]/n, v[1]/n, v[2]/n];
+      });
+      const edges = [];
+      for (let i = 0; i < rawV.length; i++) for (let j = i + 1; j < rawV.length; j++) {
+        const d = Math.hypot(rawV[i][0]-rawV[j][0], rawV[i][1]-rawV[j][1], rawV[i][2]-rawV[j][2]);
+        if (d > 0.95 && d < 1.15) edges.push([i, j]);
+      }
+      const list = (DATA.flagships || []).length ? DATA.flagships : [];
+      const stars = Array.from({ length: 160 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.8 + 0.4, s: Math.random() * 0.6 + 0.2 }));
+      let rotY = 0, rotX = 0.42, drag = false, lastX = 0, lastY = 0;
+      canvas.addEventListener('pointerdown', e => { drag = true; lastX = e.clientX; lastY = e.clientY; });
+      window.addEventListener('pointerup', () => drag = false);
+      canvas.addEventListener('pointermove', e => { if (!drag) return; rotY += (e.clientX - lastX) * 0.008; rotX += (e.clientY - lastY) * 0.008; lastX = e.clientX; lastY = e.clientY; });
+      let t = 0;
+      function draw() {
+        const dpr = window.devicePixelRatio || 1;
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        stars.forEach(s => { ctx.fillStyle = 'rgba(125,211,252,0.45)'; ctx.beginPath(); ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2); ctx.fill(); });
+        const cx = w * 0.62, cy = h * 0.46, sc = Math.min(w, h) * 0.16;
+        if (!drag) rotY += 0.012 * speedMult;
+        t += 0.016 * speedMult;
+        const proj = rawV.map(([x, y, z]) => {
+          const y1 = y * Math.cos(rotX) - z * Math.sin(rotX), z1 = y * Math.sin(rotX) + z * Math.cos(rotX);
+          const x2 = x * Math.cos(rotY) + z1 * Math.sin(rotY), z2 = -x * Math.sin(rotY) + z1 * Math.cos(rotY);
+          const f = 3.8 / (3.8 - z2);
+          return [cx + x2 * sc * f, cy + y1 * sc * f, z2];
+        });
+        edges.forEach(([a, b]) => {
+          ctx.strokeStyle = 'rgba(56,189,248,0.65)'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(proj[a][0], proj[a][1]); ctx.lineTo(proj[b][0], proj[b][1]); ctx.stroke();
+        });
+        list.forEach((p, idx) => {
+          const rx = sc * (1.7 + (idx % 3) * 0.55), ry = rx * 0.42;
+          const ang = t * (0.45 / (1 + (idx % 3) * 0.3)) + (idx / list.length) * Math.PI * 2;
+          const px = cx + Math.cos(ang) * rx, py = cy + Math.sin(ang) * ry;
+          ctx.fillStyle = p.accent || '#38bdf8'; ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+    init3DCosmos();
+  </script>
+</body>
+</html>

@@ -1,0 +1,773 @@
+{
+  "generated_at": "2026-12-17T09:11:12.587362+00:00",
+  "profile": {
+    "username": "satvik310706",
+    "name": "Pedamallu Subramanya Satvik",
+    "displayName": "Pedamallu Satvik",
+    "tagline": "BSc CS @ BITS Pilani \u2022 Full-Stack Intern (Angular & FastAPI) \u2022 GenAI & Multi-Agent Architect",
+    "location": "Hyderabad, India",
+    "education": "BSc Computer Science @ BITS Pilani \u2022 NIAT",
+    "internship": "Full-Stack Developer Intern \u2014 Angular & FastAPI",
+    "bioManifesto": "Always curious about how AI agents reason, how distributed backends scale, and how interfaces come alive.",
+    "socials": {
+      "github": "https://github.com/satvik310706",
+      "linkedin": "https://www.linkedin.com/in/pedamallusubramanyasatvik/",
+      "portfolio": "https://glittery-brioche-9bea1e.netlify.app/",
+      "showcase3d": "https://satvik310706.github.io/satvik310706/",
+      "email": "mailto:satvikramanujam@gmail.com",
+      "instagram": "https://www.instagram.com/sath_vik__18/profilecard/?igsh=cHFkbTYyYW5iaHF3"
+    }
+  },
+  "metrics": {
+    "total_repos": 42,
+    "total_contributions": 360,
+    "flagship_count": 16
+  },
+  "flagships": [
+    {
+      "id": "aegis-swarm",
+      "repoName": "Prompt-wars",
+      "title": "AEGIS-Swarm",
+      "subtitle": "7-Agent Emergency Logistics Swarm",
+      "description": "Autonomous disaster supply-chain coordination with 7 AI agents, HITL approval & Leaflet maps (Rank #3/303).",
+      "category": "GenAI & Agents",
+      "status": "LIVE",
+      "statusColor": "emerald",
+      "url": "https://prompt-wars-jet.vercel.app",
+      "repoUrl": "https://github.com/satvik310706/Prompt-wars",
+      "stack": [
+        "TypeScript",
+        "React",
+        "Gemini AI",
+        "Express",
+        "PostgreSQL",
+        "Firebase"
+      ],
+      "accent": "#38bdf8",
+      "year": "2026-12",
+      "sparkline": [
+        20,
+        35,
+        28,
+        55,
+        48,
+        72,
+        68,
+        95,
+        88,
+        100
+      ]
+    },
+    {
+      "id": "tsport-tourism",
+      "repoName": null,
+      "title": "TSport Tourism",
+      "subtitle": "Papikondalu Boat & Tour Commerce",
+      "description": "Production tourism booking engine with Agent/Admin CMS, Razorpay payments, Cloudflare R2 tickets, WeasyPrint PDFs & Redis queues.",
+      "category": "Full-Stack & Cloud",
+      "status": "LIVE",
+      "statusColor": "emerald",
+      "url": "https://tsboattourism.org",
+      "repoUrl": null,
+      "stack": [
+        "Next.js 16",
+        "FastAPI",
+        "Neon Postgres",
+        "Redis",
+        "Razorpay",
+        "Cloudflare R2"
+      ],
+      "accent": "#22d3ee",
+      "year": "2026-05",
+      "sparkline": [
+        25,
+        45,
+        62,
+        58,
+        75,
+        82,
+        78,
+        90,
+        94,
+        96
+      ]
+    },
+    {
+      "id": "telangana-boat-tourism",
+      "repoName": null,
+      "title": "Telangana Boat Tourism",
+      "subtitle": "Statewide Multilingual Boat Platform",
+      "description": "Next.js + FastAPI boat booking platform with Telugu/English i18n, PDF ticketing & dynamic pricing.",
+      "category": "Full-Stack & Cloud",
+      "status": "LIVE",
+      "statusColor": "emerald",
+      "url": "https://tstelanganatourism.com",
+      "repoUrl": null,
+      "stack": [
+        "Next.js 16",
+        "FastAPI",
+        "PostgreSQL",
+        "Upstash Redis",
+        "Razorpay",
+        "Telugu i18n"
+      ],
+      "accent": "#06b6d4",
+      "year": "2026-11",
+      "sparkline": [
+        30,
+        42,
+        50,
+        68,
+        64,
+        79,
+        85,
+        82,
+        91,
+        95
+      ]
+    },
+    {
+      "id": "poornami-hotels",
+      "repoName": "Punnami-Hotels",
+      "title": "Poornami Hotels",
+      "subtitle": "Hospitality & PhonePe Booking Suite",
+      "description": "Full-stack hotel reservation system with Prisma ORM, PostgreSQL, PhonePe PG SDK, Cloudinary media, admin approval flows & PWA.",
+      "category": "Full-Stack & SaaS",
+      "status": "LIVE",
+      "statusColor": "emerald",
+      "url": "https://punnami-hotels-seven.vercel.app",
+      "repoUrl": "https://github.com/satvik310706/Punnami-Hotels",
+      "stack": [
+        "Next.js 16",
+        "TypeScript",
+        "Prisma",
+        "PostgreSQL",
+        "PhonePe PG",
+        "Framer Motion"
+      ],
+      "accent": "#a855f7",
+      "year": "2026-11",
+      "sparkline": [
+        18,
+        38,
+        44,
+        52,
+        70,
+        66,
+        80,
+        88,
+        92,
+        94
+      ]
+    },
+    {
+      "id": "myhostel-suite",
+      "repoName": null,
+      "title": "MyHostel SaaS Suite",
+      "subtitle": "Angular + FastAPI + Flutter Ecosystem",
+      "description": "Multi-tenant hostel SaaS: Angular 21 web portal, Async FastAPI + MongoDB API & Flutter mobile app.",
+      "category": "Internship Stack & SaaS",
+      "status": "PRODUCTION",
+      "statusColor": "violet",
+      "url": "https://github.com/satvik310706",
+      "repoUrl": null,
+      "stack": [
+        "Angular 21",
+        "FastAPI",
+        "Flutter",
+        "MongoDB",
+        "Redis",
+        "Razorpay"
+      ],
+      "accent": "#c084fc",
+      "year": "2026-05",
+      "sparkline": [
+        22,
+        48,
+        60,
+        74,
+        68,
+        86,
+        92,
+        85,
+        90,
+        97
+      ]
+    },
+    {
+      "id": "asterline-assistant",
+      "repoName": "asterline-assistant",
+      "title": "Asterline Research AI",
+      "subtitle": "7-Agent LangGraph & Verifier Engine",
+      "description": "Reproducible 7-agent assistant with ChromaDB + BM25 hybrid RAG, LangSmith tracing & verifier gates.",
+      "category": "GenAI & Agents",
+      "status": "SHIPPED",
+      "statusColor": "cyan",
+      "url": "https://github.com/satvik310706/asterline-assistant",
+      "repoUrl": "https://github.com/satvik310706/asterline-assistant",
+      "stack": [
+        "Python",
+        "LangGraph",
+        "LangSmith",
+        "ChromaDB",
+        "BM25",
+        "Gemini"
+      ],
+      "accent": "#818cf8",
+      "year": "2026-10",
+      "sparkline": [
+        28,
+        34,
+        52,
+        60,
+        71,
+        69,
+        84,
+        89,
+        93,
+        96
+      ]
+    },
+    {
+      "id": "repoblueprint-ai",
+      "repoName": "RepoBlueprint-AI",
+      "title": "RepoBlueprint AI",
+      "subtitle": "Sketch & Voice-to-Repo Co-Founder",
+      "description": "Turns whiteboard sketches & 8-language voice into runnable repos via Gemini, Ollama & Mermaid.",
+      "category": "GenAI & Agents",
+      "status": "LIVE",
+      "statusColor": "emerald",
+      "url": "https://repo-blueprint-ai.vercel.app",
+      "repoUrl": "https://github.com/satvik310706/RepoBlueprint-AI",
+      "stack": [
+        "React 19",
+        "JavaScript",
+        "Gemini AI",
+        "Ollama",
+        "Mermaid",
+        "Docker"
+      ],
+      "accent": "#34d399",
+      "year": "2026-10",
+      "sparkline": [
+        15,
+        32,
+        48,
+        56,
+        63,
+        78,
+        84,
+        81,
+        90,
+        95
+      ]
+    },
+    {
+      "id": "om-naturals",
+      "repoName": "E-commerce-Nune",
+      "title": "Om Naturals",
+      "subtitle": "Cold-Pressed Oil E-Commerce Store",
+      "description": "D2C storefront for natural cold-pressed oils with NextAuth, Prisma catalog, cart & PhonePe pay.",
+      "category": "Full-Stack & E-Commerce",
+      "status": "SHIPPED",
+      "statusColor": "amber",
+      "url": "https://github.com/satvik310706/E-commerce-Nune",
+      "repoUrl": "https://github.com/satvik310706/E-commerce-Nune",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Prisma",
+        "PostgreSQL",
+        "NextAuth",
+        "PhonePe PG"
+      ],
+      "accent": "#f59e0b",
+      "year": "2026-06",
+      "sparkline": [
+        19,
+        29,
+        44,
+        58,
+        62,
+        74,
+        79,
+        86,
+        84,
+        91
+      ]
+    },
+    {
+      "id": "whatsapp-ai-rag",
+      "repoName": "whatsapp-automation",
+      "title": "WhatsApp AI Assistant",
+      "subtitle": "Gemini + FAISS RAG Cloud Bot",
+      "description": "Async FastAPI + Gemini 1.5 Flash + FAISS RAG bot automating WhatsApp chats via Meta Cloud API.",
+      "category": "GenAI & Agents",
+      "status": "SHIPPED",
+      "statusColor": "cyan",
+      "url": "https://github.com/satvik310706/whatsapp-automation",
+      "repoUrl": "https://github.com/satvik310706/whatsapp-automation",
+      "stack": [
+        "FastAPI",
+        "Gemini 1.5",
+        "FAISS RAG",
+        "Meta Cloud API",
+        "MongoDB"
+      ],
+      "accent": "#2dd4bf",
+      "year": "2026-05",
+      "sparkline": [
+        24,
+        38,
+        49,
+        61,
+        66,
+        73,
+        82,
+        85,
+        88,
+        92
+      ]
+    },
+    {
+      "id": "angular-fastapi-showcase",
+      "repoName": "employeeDashboard-Angular-",
+      "title": "Enterprise Angular + FastAPI",
+      "subtitle": "Internship Stack & Cloud Microservices",
+      "description": "Employee dashboard, cricket analytics & REST/gRPC backends using Angular, FastAPI, Celery & Docker.",
+      "category": "Internship Stack",
+      "status": "LIVE",
+      "statusColor": "emerald",
+      "url": "https://employees-dashboard-angular.vercel.app/",
+      "repoUrl": "https://github.com/satvik310706/employeeDashboard-Angular-",
+      "stack": [
+        "Angular",
+        "FastAPI",
+        "TypeScript",
+        "Docker",
+        "Celery",
+        "gRPC"
+      ],
+      "accent": "#f43f5e",
+      "year": "2025-08",
+      "sparkline": [
+        20,
+        30,
+        42,
+        55,
+        65,
+        70,
+        77,
+        83,
+        89,
+        93
+      ]
+    }
+  ],
+  "additionalProjects": [
+    {
+      "title": "Bonalu Kitchen",
+      "category": "Full-Stack & Mobile",
+      "description": "Luxury South Indian restaurant React + Framer Motion web app paired with a Flutter mobile companion.",
+      "stack": [
+        "React",
+        "Tailwind CSS",
+        "Framer Motion",
+        "Flutter"
+      ]
+    },
+    {
+      "title": "AP EAPCET Extractor & Predictor",
+      "category": "Full-Stack & Automation",
+      "description": "Automated Playwright exam result scraper with Node.js backend and animated React/Vite rank predictor.",
+      "stack": [
+        "Node.js",
+        "Playwright",
+        "React",
+        "Vite",
+        "Framer Motion"
+      ]
+    },
+    {
+      "title": "Distributed Banking gRPC",
+      "category": "Systems & Academic",
+      "description": "Thread-safe distributed banking RPC services built with Protocol Buffers and Python gRPC.",
+      "stack": [
+        "Python",
+        "gRPC",
+        "Protobuf"
+      ]
+    },
+    {
+      "title": "Campus Notice Board (Android)",
+      "category": "Mobile & Cloud",
+      "description": "Native Android app built in Java with ViewBinding, Firebase Realtime/Notifications & network monitors.",
+      "stack": [
+        "Java",
+        "Android SDK",
+        "Firebase"
+      ]
+    },
+    {
+      "title": "Multi-Model DB Engineering",
+      "category": "Data & Systems",
+      "description": "Polyglot persistence engine spanning MongoDB, Neo4j Cypher graph queries & AWS DynamoDB.",
+      "stack": [
+        "MongoDB",
+        "Neo4j",
+        "DynamoDB",
+        "Python"
+      ]
+    },
+    {
+      "title": "DFA Lexical Analyzer",
+      "category": "CS Foundations",
+      "description": "Table-driven deterministic finite automaton lexer supporting identifiers, operators & hex literals.",
+      "stack": [
+        "Python",
+        "Compilers",
+        "DFA"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "period": "2024",
+      "title": "BITS Pilani & NIAT",
+      "detail": "BSc CS Foundation \u2022 C++ DSA & Python",
+      "color": "#38bdf8"
+    },
+    {
+      "period": "H1 2025",
+      "title": "Hackathons & Angular",
+      "detail": "CareerMorph, SkillSpark, GovStartup",
+      "color": "#22d3ee"
+    },
+    {
+      "period": "H2 2025",
+      "title": "Internship: Angular & FastAPI",
+      "detail": "Production APIs, Auth, Docker & Cloud",
+      "color": "#a855f7"
+    },
+    {
+      "period": "H1 2026",
+      "title": "SaaS & Client Platforms",
+      "detail": "TSport, MyHostel, Om Naturals, RAG",
+      "color": "#f59e0b"
+    },
+    {
+      "period": "H2 2026",
+      "title": "GenAI Swarms & Scale",
+      "detail": "Poornami, TSBoat, DSPy, AEGIS #3/303",
+      "color": "#22c55e"
+    }
+  ],
+  "techUniverse": {
+    "genai": [
+      "LangChain",
+      "LangGraph",
+      "LangSmith",
+      "DSPy",
+      "CrewAI",
+      "Google Gemini",
+      "FAISS",
+      "ChromaDB",
+      "MCP Protocol",
+      "DeepEval",
+      "Unsloth / PyTorch",
+      "Ollama"
+    ],
+    "fullstack": [
+      "Angular 21",
+      "FastAPI",
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Python",
+      "Spring Boot",
+      "Flutter / Dart",
+      "Node / Express",
+      "Java",
+      "C++ (DSA)",
+      "Tailwind / GSAP"
+    ],
+    "cloudAndData": [
+      "AWS",
+      "Docker",
+      "Vercel",
+      "Render",
+      "Cloudflare R2",
+      "Netlify",
+      "GitHub Actions",
+      "PostgreSQL / Prisma",
+      "MongoDB",
+      "Upstash Redis",
+      "Neo4j / DynamoDB",
+      "gRPC / Protobuf"
+    ]
+  },
+  "languages": [
+    {
+      "name": "TypeScript",
+      "bytes": 3806609,
+      "color": "#3178c6"
+    },
+    {
+      "name": "JavaScript",
+      "bytes": 541002,
+      "color": "#f7df1e"
+    },
+    {
+      "name": "Python",
+      "bytes": 522665,
+      "color": "#3572a5"
+    },
+    {
+      "name": "CSS",
+      "bytes": 423892,
+      "color": "#a855f7"
+    },
+    {
+      "name": "HTML",
+      "bytes": 146994,
+      "color": "#e34c26"
+    },
+    {
+      "name": "Java",
+      "bytes": 29509,
+      "color": "#f97316"
+    },
+    {
+      "name": "Dockerfile",
+      "bytes": 7042,
+      "color": "#38bdf8"
+    },
+    {
+      "name": "Shell",
+      "bytes": 1799,
+      "color": "#22c55e"
+    }
+  ],
+  "repositories": [
+    {
+      "name": "Prompt-wars",
+      "description": "Autonomous disaster supply-chain coordination with 7 AI agents, HITL approval & Leaflet maps (Rank #3/303).",
+      "url": "https://github.com/satvik310706/Prompt-wars",
+      "homepage": "https://prompt-wars-jet.vercel.app",
+      "language": "TypeScript",
+      "stars": 1,
+      "pushed_at": "2026-12-08",
+      "category": "GenAI & Multi-Agent"
+    },
+    {
+      "name": "whatsapp-automation",
+      "description": "Async FastAPI + Gemini 1.5 Flash + FAISS RAG bot automating WhatsApp chats via Meta Cloud API.",
+      "url": "https://github.com/satvik310706/whatsapp-automation",
+      "homepage": "",
+      "language": "Python",
+      "stars": 4,
+      "pushed_at": "2026-05-14",
+      "category": "GenAI & Multi-Agent"
+    },
+    {
+      "name": "asterline-assistant",
+      "description": "Reproducible 7-agent assistant with ChromaDB + BM25 hybrid RAG, LangSmith tracing & verifier gates.",
+      "url": "https://github.com/satvik310706/asterline-assistant",
+      "homepage": "",
+      "language": "Python",
+      "stars": 4,
+      "pushed_at": "2026-10-28",
+      "category": "GenAI & Multi-Agent"
+    },
+    {
+      "name": "Punnami-Hotels",
+      "description": "Full-stack hotel reservation system with Prisma ORM, PostgreSQL, PhonePe PG SDK, Cloudinary media, admin approval flows & PWA.",
+      "url": "https://github.com/satvik310706/Punnami-Hotels",
+      "homepage": "https://punnami-hotels-seven.vercel.app",
+      "language": "TypeScript",
+      "stars": 4,
+      "pushed_at": "2026-11-29",
+      "category": "Full-Stack & SaaS"
+    },
+    {
+      "name": "E-commerce-Nune",
+      "description": "D2C storefront for natural cold-pressed oils with NextAuth, Prisma catalog, cart & PhonePe pay.",
+      "url": "https://github.com/satvik310706/E-commerce-Nune",
+      "homepage": "",
+      "language": "TypeScript",
+      "stars": 4,
+      "pushed_at": "2026-06-22",
+      "category": "Full-Stack & SaaS"
+    },
+    {
+      "name": "employeeDashboard-Angular-",
+      "description": "A employee based dashboard and leave management.",
+      "url": "https://github.com/satvik310706/employeeDashboard-Angular-",
+      "homepage": "https://employees-dashboard-angular.vercel.app/",
+      "language": "CSS",
+      "stars": 2,
+      "pushed_at": "2025-08-30",
+      "category": "Full-Stack & SaaS"
+    },
+    {
+      "name": "cricket-task",
+      "description": "Full-stack cricket analytics platform built with Angular 20, FastAPI, MongoDB & Docker.",
+      "url": "https://github.com/satvik310706/cricket-task",
+      "homepage": "",
+      "language": "TypeScript",
+      "stars": 1,
+      "pushed_at": "2025-08-31",
+      "category": "Backend, Java & Systems"
+    },
+    {
+      "name": "library-management",
+      "description": "Java Spring Boot 3.5 Maven backend for library catalog & circulation management.",
+      "url": "https://github.com/satvik310706/library-management",
+      "homepage": "",
+      "language": "Java",
+      "stars": 1,
+      "pushed_at": "2026-05-02",
+      "category": "Backend, Java & Systems"
+    },
+    {
+      "name": "RepoBlueprint-AI",
+      "description": "Turns whiteboard sketches & 8-language voice into runnable repos via Gemini, Ollama & Mermaid.",
+      "url": "https://github.com/satvik310706/RepoBlueprint-AI",
+      "homepage": "https://repo-blueprint-ai.vercel.app",
+      "language": "JavaScript",
+      "stars": 4,
+      "pushed_at": "2026-10-25",
+      "category": "GenAI & Multi-Agent"
+    },
+    {
+      "name": "analytics-api",
+      "description": "FastAPI + TimescaleDB + SQLModel time-series analytics service with Jupyter notebooks & Docker.",
+      "url": "https://github.com/satvik310706/analytics-api",
+      "homepage": "",
+      "language": "Jupyter Notebook",
+      "stars": 0,
+      "pushed_at": "2026-03-17",
+      "category": "Backend, Java & Systems"
+    },
+    {
+      "name": "amazon-clone-fastapi",
+      "description": "Async FastAPI + Celery distributed e-commerce backend engine.",
+      "url": "https://github.com/satvik310706/amazon-clone-fastapi",
+      "homepage": "",
+      "language": "Python",
+      "stars": 1,
+      "pushed_at": "2025-08-30",
+      "category": "Full-Stack & SaaS"
+    },
+    {
+      "name": "amazon-clone",
+      "description": "Angular 20 responsive e-commerce storefront clone deployed on Vercel.",
+      "url": "https://github.com/satvik310706/amazon-clone",
+      "homepage": "https://amazon-clone-three-rust.vercel.app",
+      "language": "TypeScript",
+      "stars": 1,
+      "pushed_at": "2025-08-19",
+      "category": "Full-Stack & SaaS"
+    },
+    {
+      "name": "skillspark-ascend-hub",
+      "description": "SkillSpark is a personalized skill-building and career development platform for students and freshers. It helps users track progress, showcase achievements, and grow with real-world challenges and mentor support.",
+      "url": "https://github.com/satvik310706/skillspark-ascend-hub",
+      "homepage": "https://skillspark-ascend-hub.lovable.app/",
+      "language": "TypeScript",
+      "stars": 1,
+      "pushed_at": "2025-07-02",
+      "category": "Full-Stack & SaaS"
+    },
+    {
+      "name": "fastapi-auth",
+      "description": "Production JWT & role-based authentication microservice built with FastAPI.",
+      "url": "https://github.com/satvik310706/fastapi-auth",
+      "homepage": "",
+      "language": "Python",
+      "stars": 0,
+      "pushed_at": "2025-07-23",
+      "category": "Backend, Java & Systems"
+    },
+    {
+      "name": "FASTAPI",
+      "description": "FastAPI backend engineering playground with async routes & Pydantic validation.",
+      "url": "https://github.com/satvik310706/FASTAPI",
+      "homepage": "",
+      "language": "Python",
+      "stars": 0,
+      "pushed_at": "2025-07-23",
+      "category": "Backend, Java & Systems"
+    },
+    {
+      "name": "flask-RESTFUL_APIS",
+      "description": "RESTful API service built with Flask & SQLAlchemy.",
+      "url": "https://github.com/satvik310706/flask-RESTFUL_APIS",
+      "homepage": "",
+      "language": "Python",
+      "stars": 0,
+      "pushed_at": "2025-07-22",
+      "category": "Backend, Java & Systems"
+    },
+    {
+      "name": "flask-many-to-many",
+      "description": "Relational many-to-many SQL schema & web interface in Flask.",
+      "url": "https://github.com/satvik310706/flask-many-to-many",
+      "homepage": "",
+      "language": "CSS",
+      "stars": 0,
+      "pushed_at": "2025-07-16",
+      "category": "Backend, Java & Systems"
+    },
+    {
+      "name": "my_portfolio-frontend-only-",
+      "description": "My portfolio showcases a collection of innovative web development projects and UI/UX designs, highlighting my skills in HTML, CSS, JavaScript, and Python. It reflects my journey as a passionate Computer Science student committed to building impactful digital experiences.",
+      "url": "https://github.com/satvik310706/my_portfolio-frontend-only-",
+      "homepage": "",
+      "language": "CSS",
+      "stars": 0,
+      "pushed_at": "2025-06-30",
+      "category": "Full-Stack & SaaS"
+    },
+    {
+      "name": "gov-startup-connect-telangana",
+      "description": "Civic-tech platform connecting Telangana startups with government schemes & mentorship.",
+      "url": "https://github.com/satvik310706/gov-startup-connect-telangana",
+      "homepage": "",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushed_at": "2025-06-20",
+      "category": "Full-Stack & SaaS"
+    },
+    {
+      "name": "Angular3-Task-Tracker-",
+      "description": "A task tracker application.",
+      "url": "https://github.com/satvik310706/Angular3-Task-Tracker-",
+      "homepage": "",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushed_at": "2025-06-06",
+      "category": "Backend, Java & Systems"
+    },
+    {
+      "name": "careermorph",
+      "description": "A career based website with reviews on your resume.",
+      "url": "https://github.com/satvik310706/careermorph",
+      "homepage": "https://careermorph1.niat.tech/",
+      "language": "Code",
+      "stars": 0,
+      "pushed_at": "2025-05-31",
+      "category": "Full-Stack & SaaS"
+    },
+    {
+      "name": "CareerMorph1",
+      "description": "A career-focused platform to build resumes, gain insights, and explore personalized growth opportunities.",
+      "url": "https://github.com/satvik310706/CareerMorph1",
+      "homepage": "",
+      "language": "Code",
+      "stars": 1,
+      "pushed_at": "2025-04-09",
+      "category": "Full-Stack & SaaS"
+    }
+  ]
+}

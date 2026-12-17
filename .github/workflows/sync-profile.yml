@@ -1,0 +1,56 @@
+name: Sync Animated Profile & Auto-Append Projects
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "projects.config.json"
+      - "scripts/generate_profile.py"
+
+permissions:
+  contents: write
+
+jobs:
+  build-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate 3D, Heartbeat, Timeline & Project SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_METRICS_TOKEN: ${{ secrets.GH_METRICS_TOKEN }}
+        run: python scripts/generate_profile.py
+
+      - name: Generate Contribution Snake SVGs
+        continue-on-error: true
+        uses: Platane/snk@v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake.svg
+            dist/github-snake-dark.svg?palette=github-dark
+
+      - name: Generate 3D Isometric Contribution Skyline
+        continue-on-error: true
+        uses: yoshi389111/github-profile-3d-contrib@v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      - name: Commit and push updated profile assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/ data/ docs/data.json dist/ profile-3d-contrib/
+          git diff --cached --quiet || (git commit -m "chore(profile): auto-sync animated SVGs & projects [skip ci]" && git push)

@@ -1,21 +1,230 @@
-# 💫 About Me:
-🔭 I’m currently working on improving skills in AI and Web Development<br>👯 I’m looking to collaborate on different ideas and projects<br>🤝 I’m looking for help with web development and ai engineering<br>🌱 I’m currently learning ML and AI<br>💬 Ask me about anything.<br>
+<div align="center">
 
+<!-- HERO 3D NEURAL PRISM BANNER -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
+  <img src="./assets/hero-dark.svg" alt="Pedamallu Satvik - 3D Neural Prism Hero Banner" width="100%">
+</picture>
 
-## 🌐 Socials:
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/https://www.linkedin.com/in/pedamallusubramanyasatvik/) 
+<br/>
 
-# 💻 Tech Stack:
-![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![PowerShell](https://img.shields.io/badge/PowerShell-%235391FE.svg?style=for-the-badge&logo=powershell&logoColor=white) ![Windows Terminal](https://img.shields.io/badge/Windows%20Terminal-%234D4D4D.svg?style=for-the-badge&logo=windows-terminal&logoColor=white) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![Angular](https://img.shields.io/badge/angular-%23DD0031.svg?style=for-the-badge&logo=angular&logoColor=white) ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white) ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white) ![Render](https://img.shields.io/badge/Render-%46E3B7.svg?style=for-the-badge&logo=render&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white) ![Angular](https://img.shields.io/badge/angular-%23DD0031.svg?style=for-the-badge&logo=angular&logoColor=white) ![Flask](https://img.shields.io/badge/flask-%23000.svg?style=for-the-badge&logo=flask&logoColor=white) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) ![NPM](https://img.shields.io/badge/NPM-%23CB3837.svg?style=for-the-badge&logo=npm&logoColor=white) ![Gunicorn](https://img.shields.io/badge/gunicorn-%298729.svg?style=for-the-badge&logo=gunicorn&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![Adobe](https://img.shields.io/badge/adobe-%23FF0000.svg?style=for-the-badge&logo=adobe&logoColor=white) ![Canva](https://img.shields.io/badge/Canva-%2300C4CC.svg?style=for-the-badge&logo=Canva&logoColor=white) ![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![GitLab CI](https://img.shields.io/badge/gitlab%20CI-%23181717.svg?style=for-the-badge&logo=gitlab&logoColor=white) ![GitLab](https://img.shields.io/badge/gitlab-%23181717.svg?style=for-the-badge&logo=gitlab&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white) ![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white) ![Swagger](https://img.shields.io/badge/-Swagger-%23Clojure?style=for-the-badge&logo=swagger&logoColor=white)
-# 📊 GitHub Stats:
-![](https://github-readme-stats.vercel.app/api?username=satvik310706&theme=dark&hide_border=false&include_all_commits=false&count_private=false)<br/>
-![](https://nirzak-streak-stats.vercel.app/?user=satvik310706&theme=dark&hide_border=false)<br/>
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=satvik310706&theme=dark&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
+<!-- ACTION COMMAND BAR -->
+<a href="https://satvik310706.github.io/satvik310706/">
+  <img src="https://img.shields.io/badge/Launch%20Interactive%203D%20Showcase-%E2%9A%A1%20Three.js%20Cosmos-38bdf8?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Interactive 3D Showcase"/>
+</a>
+<a href="https://glittery-brioche-9bea1e.netlify.app/">
+  <img src="https://img.shields.io/badge/Portfolio-glittery--brioche-a855f7?style=for-the-badge&logo=netlify&logoColor=white" alt="Portfolio"/>
+</a>
+<a href="https://www.linkedin.com/in/pedamallusubramanyasatvik/">
+  <img src="https://img.shields.io/badge/LinkedIn-Pedamallu%20Satvik-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
+</a>
+<a href="mailto:satvikramanujam@gmail.com">
+  <img src="https://img.shields.io/badge/Email-satvikramanujam%40gmail.com-22c55e?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
+</a>
+<a href="https://www.instagram.com/sath_vik__18/profilecard/?igsh=cHFkbTYyYW5iaHF3">
+  <img src="https://img.shields.io/badge/Instagram-%40sath__vik____18-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/>
+</a>
 
-## 🏆 GitHub Trophies
-![](https://github-profile-trophy.vercel.app/?username=satvik310706&theme=transparent&no-frame=false&no-bg=true&margin-w=4)
+</div>
 
-### ✍️ Random Dev Quote
-![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical)
+---
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+### 💡 About Me — Curious Student & Systems Builder
+
+> **"Always curious to understand how AI agents think, how backends scale under real traffic, and how interfaces feel alive."**
+
+- 🎓 **BSc Computer Science @ BITS Pilani** (`2024 – Present`) & Full-Stack Engineering @ **NIAT**, Hyderabad
+- 💼 **Full-Stack Developer Intern — Angular & FastAPI** — shipped production dashboards, auth systems, async APIs & real-world client commerce platforms
+- 🧠 **GenAI & Agentic AI Engineer** — building multi-agent workflows & evaluation pipelines with **LangChain, LangGraph, LangSmith, DSPy, CrewAI, FAISS, ChromaDB, MCP, Gemini & Ollama**
+- ☁️ **Full-Stack, Mobile & Cloud** — architecting end-to-end systems across **Angular, Next.js 16, React 19, FastAPI, Spring Boot, Flutter, PostgreSQL/Prisma, MongoDB, Redis, AWS, Docker, Vercel, Render & Cloudflare R2**
+
+---
+
+### ❤️ Coding Heartbeat & Velocity Telemetry
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/heartbeat-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/heartbeat-light.svg">
+  <img src="./assets/heartbeat-dark.svg" alt="Coding Heartbeat ECG &amp; Commit Velocity" width="100%">
+</picture>
+</div>
+
+---
+
+### 🧊 3D Isometric Contribution Skyline & Live Commit Snake
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-view.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-green-animate.svg">
+  <img src="./assets/heartbeat-dark.svg" alt="3D Isometric Contribution Graph" width="100%">
+</picture>
+<br/><br/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./dist/github-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./dist/github-snake.svg">
+  <img src="./dist/github-snake-dark.svg" alt="GitHub Contribution Snake" width="100%">
+</picture>
+</div>
+
+---
+
+### ⏳ Journey Timeline — From First Code to 7-Agent AI Swarms
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/timeline-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/timeline-light.svg">
+  <img src="./assets/timeline-dark.svg" alt="Slow-Motion Engineering Journey Timeline" width="100%">
+</picture>
+</div>
+
+---
+
+### 🪐 3D Orbiting Tech Constellation & Language Telemetry
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-universe-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/tech-universe-light.svg">
+  <img src="./assets/tech-universe-dark.svg" alt="3D Orbiting Tech Stack Constellation" width="100%">
+</picture>
+<br/><br/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/lang-bars-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/lang-bars-light.svg">
+  <img src="./assets/lang-bars-dark.svg" alt="Language Telemetry &amp; Multi-Runtime Breakdown" width="100%">
+</picture>
+</div>
+
+---
+
+### 🚀 Flagship Systems & Production Builds *(Click Any Card to Explore)*
+
+<!-- AUTO-PROJECTS:START -->
+<div align="center">
+<table>
+<tr>
+<td align="center" width="50%"><a href="https://prompt-wars-jet.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/card-aegis-swarm-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/card-aegis-swarm-light.svg"><img src="./assets/cards/card-aegis-swarm-dark.svg" alt="AEGIS-Swarm" width="430"></picture></a></td>
+<td align="center" width="50%"><a href="https://tsboattourism.org"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/card-tsport-tourism-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/card-tsport-tourism-light.svg"><img src="./assets/cards/card-tsport-tourism-dark.svg" alt="TSport Tourism" width="430"></picture></a></td>
+</tr>
+<tr>
+<td align="center" width="50%"><a href="https://tstelanganatourism.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/card-telangana-boat-tourism-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/card-telangana-boat-tourism-light.svg"><img src="./assets/cards/card-telangana-boat-tourism-dark.svg" alt="Telangana Boat Tourism" width="430"></picture></a></td>
+<td align="center" width="50%"><a href="https://punnami-hotels-seven.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/card-poornami-hotels-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/card-poornami-hotels-light.svg"><img src="./assets/cards/card-poornami-hotels-dark.svg" alt="Poornami Hotels" width="430"></picture></a></td>
+</tr>
+<tr>
+<td align="center" width="50%"><a href="https://github.com/satvik310706"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/card-myhostel-suite-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/card-myhostel-suite-light.svg"><img src="./assets/cards/card-myhostel-suite-dark.svg" alt="MyHostel SaaS Suite" width="430"></picture></a></td>
+<td align="center" width="50%"><a href="https://github.com/satvik310706/asterline-assistant"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/card-asterline-assistant-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/card-asterline-assistant-light.svg"><img src="./assets/cards/card-asterline-assistant-dark.svg" alt="Asterline Research AI" width="430"></picture></a></td>
+</tr>
+<tr>
+<td align="center" width="50%"><a href="https://repo-blueprint-ai.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/card-repoblueprint-ai-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/card-repoblueprint-ai-light.svg"><img src="./assets/cards/card-repoblueprint-ai-dark.svg" alt="RepoBlueprint AI" width="430"></picture></a></td>
+<td align="center" width="50%"><a href="https://github.com/satvik310706/E-commerce-Nune"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/card-om-naturals-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/card-om-naturals-light.svg"><img src="./assets/cards/card-om-naturals-dark.svg" alt="Om Naturals" width="430"></picture></a></td>
+</tr>
+<tr>
+<td align="center" width="50%"><a href="https://github.com/satvik310706/whatsapp-automation"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/card-whatsapp-ai-rag-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/card-whatsapp-ai-rag-light.svg"><img src="./assets/cards/card-whatsapp-ai-rag-dark.svg" alt="WhatsApp AI Assistant" width="430"></picture></a></td>
+<td align="center" width="50%"><a href="https://employees-dashboard-angular.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/card-angular-fastapi-showcase-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/card-angular-fastapi-showcase-light.svg"><img src="./assets/cards/card-angular-fastapi-showcase-dark.svg" alt="Enterprise Angular + FastAPI" width="430"></picture></a></td>
+</tr>
+</table>
+</div>
+
+<br/>
+
+<details>
+<summary><b>🚀 Explore Full Auto-Synced Project Catalog (42 Repositories + Client &amp; BITS Labs) — Click to Expand</b></summary>
+
+#### 🧠 GenAI, RAG & Multi-Agent Systems
+- **[Prompt-wars](https://github.com/satvik310706/Prompt-wars)** *(Featured)* — `TypeScript` ⭐ 1 • [Live Demo](https://prompt-wars-jet.vercel.app)  
+  _Autonomous disaster supply-chain coordination with 7 AI agents, HITL approval & Leaflet maps (Rank #3/303)._
+- **[whatsapp-automation](https://github.com/satvik310706/whatsapp-automation)** *(Featured)* — `Python` ⭐ 4  
+  _Async FastAPI + Gemini 1.5 Flash + FAISS RAG bot automating WhatsApp chats via Meta Cloud API._
+- **[asterline-assistant](https://github.com/satvik310706/asterline-assistant)** *(Featured)* — `Python` ⭐ 4  
+  _Reproducible 7-agent assistant with ChromaDB + BM25 hybrid RAG, LangSmith tracing & verifier gates._
+- **[RepoBlueprint-AI](https://github.com/satvik310706/RepoBlueprint-AI)** *(Featured)* — `JavaScript` ⭐ 4 • [Live Demo](https://repo-blueprint-ai.vercel.app)  
+  _Turns whiteboard sketches & 8-language voice into runnable repos via Gemini, Ollama & Mermaid._
+
+#### 🌐 Full-Stack SaaS, E-Commerce & Web Platforms
+- **[Punnami-Hotels](https://github.com/satvik310706/Punnami-Hotels)** *(Featured)* — `TypeScript` ⭐ 4 • [Live Demo](https://punnami-hotels-seven.vercel.app)  
+  _Full-stack hotel reservation system with Prisma ORM, PostgreSQL, PhonePe PG SDK, Cloudinary media, admin approval flows & PWA._
+- **[E-commerce-Nune](https://github.com/satvik310706/E-commerce-Nune)** *(Featured)* — `TypeScript` ⭐ 4  
+  _D2C storefront for natural cold-pressed oils with NextAuth, Prisma catalog, cart & PhonePe pay._
+- **[employeeDashboard-Angular-](https://github.com/satvik310706/employeeDashboard-Angular-)** *(Featured)* — `CSS` ⭐ 2 • [Live Demo](https://employees-dashboard-angular.vercel.app/)  
+  _A employee based dashboard and leave management._
+- **[amazon-clone-fastapi](https://github.com/satvik310706/amazon-clone-fastapi)** — `Python` ⭐ 1  
+  _Async FastAPI + Celery distributed e-commerce backend engine._
+- **[amazon-clone](https://github.com/satvik310706/amazon-clone)** — `TypeScript` ⭐ 1 • [Live Demo](https://amazon-clone-three-rust.vercel.app)  
+  _Angular 20 responsive e-commerce storefront clone deployed on Vercel._
+- **[skillspark-ascend-hub](https://github.com/satvik310706/skillspark-ascend-hub)** — `TypeScript` ⭐ 1 • [Live Demo](https://skillspark-ascend-hub.lovable.app/)  
+  _SkillSpark is a personalized skill-building and career development platform for students and freshers. It helps users track progress, showcase achievements, and grow with real-world challenges and mentor support._
+- **[my_portfolio-frontend-only-](https://github.com/satvik310706/my_portfolio-frontend-only-)** — `CSS`   
+  _My portfolio showcases a collection of innovative web development projects and UI/UX designs, highlighting my skills in HTML, CSS, JavaScript, and Python. It reflects my journey as a passionate Computer Science student committed to building impactful digital experiences._
+- **[gov-startup-connect-telangana](https://github.com/satvik310706/gov-startup-connect-telangana)** — `TypeScript`   
+  _Civic-tech platform connecting Telangana startups with government schemes & mentorship._
+- **[careermorph](https://github.com/satvik310706/careermorph)** — `Multi`  • [Live Demo](https://careermorph1.niat.tech/)  
+  _A career based website with reviews on your resume._
+- **[CareerMorph1](https://github.com/satvik310706/CareerMorph1)** — `Multi` ⭐ 1  
+  _A career-focused platform to build resumes, gain insights, and explore personalized growth opportunities._
+
+#### ⚙️ Backend APIs, Java & Core Engineering
+- **[cricket-task](https://github.com/satvik310706/cricket-task)** — `TypeScript` ⭐ 1  
+  _Full-stack cricket analytics platform built with Angular 20, FastAPI, MongoDB & Docker._
+- **[library-management](https://github.com/satvik310706/library-management)** — `Java` ⭐ 1  
+  _Java Spring Boot 3.5 Maven backend for library catalog & circulation management._
+- **[analytics-api](https://github.com/satvik310706/analytics-api)** — `Jupyter Notebook`   
+  _FastAPI + TimescaleDB + SQLModel time-series analytics service with Jupyter notebooks & Docker._
+- **[fastapi-auth](https://github.com/satvik310706/fastapi-auth)** — `Python`   
+  _Production JWT & role-based authentication microservice built with FastAPI._
+- **[FASTAPI](https://github.com/satvik310706/FASTAPI)** — `Python`   
+  _FastAPI backend engineering playground with async routes & Pydantic validation._
+- **[flask-RESTFUL_APIS](https://github.com/satvik310706/flask-RESTFUL_APIS)** — `Python`   
+  _RESTful API service built with Flask & SQLAlchemy._
+- **[flask-many-to-many](https://github.com/satvik310706/flask-many-to-many)** — `CSS`   
+  _Relational many-to-many SQL schema & web interface in Flask._
+- **[Angular3-Task-Tracker-](https://github.com/satvik310706/Angular3-Task-Tracker-)** — `TypeScript`   
+  _A task tracker application._
+
+#### 🛠️ Production Client, Mobile & Academic Systems
+- **TSport Tourism** (`Full-Stack & Cloud`) — `Next.js 16`, `FastAPI`, `Neon Postgres`, `Redis`, `Razorpay`, `Cloudflare R2` • [Live Platform](https://tsboattourism.org)  
+  _Production tourism booking engine with Agent/Admin CMS, Razorpay payments, Cloudflare R2 tickets, WeasyPrint PDFs & Redis queues._
+- **Telangana Boat Tourism** (`Full-Stack & Cloud`) — `Next.js 16`, `FastAPI`, `PostgreSQL`, `Upstash Redis`, `Razorpay`, `Telugu i18n` • [Live Platform](https://tstelanganatourism.com)  
+  _Next.js + FastAPI boat booking platform with Telugu/English i18n, PDF ticketing & dynamic pricing._
+- **MyHostel SaaS Suite** (`Internship Stack & SaaS`) — `Angular 21`, `FastAPI`, `Flutter`, `MongoDB`, `Redis`, `Razorpay`  
+  _Multi-tenant hostel SaaS: Angular 21 web portal, Async FastAPI + MongoDB API & Flutter mobile app._
+- **Bonalu Kitchen** (`Full-Stack & Mobile`) — `React`, `Tailwind CSS`, `Framer Motion`, `Flutter`  
+  _Luxury South Indian restaurant React + Framer Motion web app paired with a Flutter mobile companion._
+- **AP EAPCET Extractor & Predictor** (`Full-Stack & Automation`) — `Node.js`, `Playwright`, `React`, `Vite`, `Framer Motion`  
+  _Automated Playwright exam result scraper with Node.js backend and animated React/Vite rank predictor._
+- **Distributed Banking gRPC** (`Systems & Academic`) — `Python`, `gRPC`, `Protobuf`  
+  _Thread-safe distributed banking RPC services built with Protocol Buffers and Python gRPC._
+- **Campus Notice Board (Android)** (`Mobile & Cloud`) — `Java`, `Android SDK`, `Firebase`  
+  _Native Android app built in Java with ViewBinding, Firebase Realtime/Notifications & network monitors._
+- **Multi-Model DB Engineering** (`Data & Systems`) — `MongoDB`, `Neo4j`, `DynamoDB`, `Python`  
+  _Polyglot persistence engine spanning MongoDB, Neo4j Cypher graph queries & AWS DynamoDB._
+- **DFA Lexical Analyzer** (`CS Foundations`) — `Python`, `Compilers`, `DFA`  
+  _Table-driven deterministic finite automaton lexer supporting identifiers, operators & hex literals._
+
+</details>
+<!-- AUTO-PROJECTS:END -->
+
+---
+
+### 📡 Curiosity Radar — Always Learning Next
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/radar-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/radar-light.svg">
+  <img src="./assets/radar-dark.svg" alt="Always Curious Radar" width="100%">
+</picture>
+<br/><br/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg">
+  <img src="./assets/footer-dark.svg" alt="Animated Neural Wave Footer" width="100%">
+</picture>
+</div>
+
+<p align="center">
+  <sub>⚡ Auto-synced &amp; animated via Python 3D SVG Engine + GitHub Actions • Last generated: <code>2026-12-17 09:11 UTC</code> • Tag any new repo with <code>featured</code> to auto-promote it into the Bento Grid.</sub>
+</p>
