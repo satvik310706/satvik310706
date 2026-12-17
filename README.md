@@ -1,17 +1,22 @@
 <div align="center">
 
-<!-- HERO 3D NEURAL PRISM BANNER -->
+<!-- INTERACTIVE ORANGE BLACK HOLE HERO BANNER -->
+<a href="https://satvik310706.github.io/satvik310706/#blackhole">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-  <img src="./assets/hero-dark.svg" alt="Pedamallu Satvik - 3D Neural Prism Hero Banner" width="100%">
+  <img src="./assets/hero-dark.svg" alt="Pedamallu Satvik - Orange-Lit Black Hole Interactive Hero" width="100%">
 </picture>
+</a>
 
 <br/>
 
 <!-- ACTION COMMAND BAR -->
 <a href="https://satvik310706.github.io/satvik310706/">
-  <img src="https://img.shields.io/badge/Launch%20Interactive%203D%20Showcase-%E2%9A%A1%20Three.js%20Cosmos-38bdf8?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Interactive 3D Showcase"/>
+  <img src="https://img.shields.io/badge/Interactive%20Black%20Hole%20%26%20Snake%20Lab-%F0%9F%94%A5%20Launch%203D%20Arena-f97316?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Interactive 3D Lab"/>
+</a>
+<a href="https://satvik310706.github.io/satvik310706/#snake">
+  <img src="https://img.shields.io/badge/Play%20Contribution%20Snake-%F0%9F%8E%AE%20Arrow%20Keys-22c55e?style=for-the-badge" alt="Play Snake"/>
 </a>
 <a href="https://glittery-brioche-9bea1e.netlify.app/">
   <img src="https://img.shields.io/badge/Portfolio-glittery--brioche-a855f7?style=for-the-badge&logo=netlify&logoColor=white" alt="Portfolio"/>
@@ -20,7 +25,7 @@
   <img src="https://img.shields.io/badge/LinkedIn-Pedamallu%20Satvik-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
 </a>
 <a href="mailto:satvikramanujam@gmail.com">
-  <img src="https://img.shields.io/badge/Email-satvikramanujam%40gmail.com-22c55e?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
+  <img src="https://img.shields.io/badge/Email-satvikramanujam%40gmail.com-38bdf8?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
 </a>
 <a href="https://www.instagram.com/sath_vik__18/profilecard/?igsh=cHFkbTYyYW5iaHF3">
   <img src="https://img.shields.io/badge/Instagram-%40sath__vik____18-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/>
@@ -41,32 +46,46 @@
 
 ---
 
-### ❤️ Coding Heartbeat & Velocity Telemetry
+### ❤️ Synchronized 1-2-3 Coding Heartbeat (`TypeScript ↔ Python ↔ GenAI`)
 
 <div align="center">
+<a href="https://satvik310706.github.io/satvik310706/#heartbeat">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/heartbeat-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/heartbeat-light.svg">
-  <img src="./assets/heartbeat-dark.svg" alt="Coding Heartbeat ECG &amp; Commit Velocity" width="100%">
+  <img src="./assets/heartbeat-dark.svg" alt="1-2-3 Intersecting Coding Heartbeat ECG" width="100%">
 </picture>
+</a>
+<br/>
+<sub><i>Click above to open the live interactive 1-2-3 oscilloscope &amp; toggle language channels →</i></sub>
 </div>
 
 ---
 
-### 🧊 3D Isometric Contribution Skyline & Live Commit Snake
+### 🧊 Interactive 3D Isometric Contribution Skyline & Playable Snake Arena
 
 <div align="center">
+<a href="https://satvik310706.github.io/satvik310706/#skyline">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-view.svg">
   <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-green-animate.svg">
-  <img src="./assets/heartbeat-dark.svg" alt="3D Isometric Contribution Graph" width="100%">
+  <img src="./profile-3d-contrib/profile-night-view.svg" alt="3D Isometric Contribution Graph" width="100%">
 </picture>
+</a>
+<br/>
+<sub><i>🧊 Distinct colors: TypeScript (Cyan) vs Python (Emerald) • <a href="https://satvik310706.github.io/satvik310706/#skyline"><b>Click to hover every 3D pillar &amp; inspect daily commit counts →</b></a></i></sub>
+
 <br/><br/>
+
+<a href="https://satvik310706.github.io/satvik310706/#snake">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./dist/github-snake-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./dist/github-snake.svg">
   <img src="./dist/github-snake-dark.svg" alt="GitHub Contribution Snake" width="100%">
 </picture>
+</a>
+<br/>
+<sub><i>🎮 <a href="https://satvik310706.github.io/satvik310706/#snake"><b>Click to play the Interactive Arrow-Key Snake Game on my real commit graph →</b></a></i></sub>
 </div>
 
 ---
@@ -74,11 +93,13 @@
 ### ⏳ Journey Timeline — From First Code to 7-Agent AI Swarms
 
 <div align="center">
+<a href="https://satvik310706.github.io/satvik310706/#timeline">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/timeline-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/timeline-light.svg">
   <img src="./assets/timeline-dark.svg" alt="Slow-Motion Engineering Journey Timeline" width="100%">
 </picture>
+</a>
 </div>
 
 ---
@@ -86,17 +107,21 @@
 ### 🪐 3D Orbiting Tech Constellation & Language Telemetry
 
 <div align="center">
+<a href="https://satvik310706.github.io/satvik310706/#stack">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-universe-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/tech-universe-light.svg">
   <img src="./assets/tech-universe-dark.svg" alt="3D Orbiting Tech Stack Constellation" width="100%">
 </picture>
+</a>
 <br/><br/>
+<a href="https://satvik310706.github.io/satvik310706/#skyline">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/lang-bars-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/lang-bars-light.svg">
-  <img src="./assets/lang-bars-dark.svg" alt="Language Telemetry &amp; Multi-Runtime Breakdown" width="100%">
+  <img src="./assets/lang-bars-dark.svg" alt="Language Telemetry &amp;amp; Multi-Runtime Breakdown" width="100%">
 </picture>
+</a>
 </div>
 
 ---
@@ -226,5 +251,5 @@
 </div>
 
 <p align="center">
-  <sub>⚡ Auto-synced &amp; animated via Python 3D SVG Engine + GitHub Actions • Last generated: <code>2026-12-17 09:13 UTC</code> • Tag any new repo with <code>featured</code> to auto-promote it into the Bento Grid.</sub>
+  <sub>⚡ Auto-synced &amp; animated via Orange Black Hole 3D Engine + GitHub Actions • Last generated: <code>2026-12-17 09:26 UTC</code> • Tag any new repo with <code>featured</code> to auto-promote it.</sub>
 </p>

@@ -48,6 +48,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GH_METRICS_TOKEN || secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
 
+      - name: Enforce Distinct Python vs TypeScript Colors in 3D Skyline
+        run: python scripts/generate_profile.py --postprocess-only
+
       - name: Commit and push updated profile assets
         run: |
           git config user.name "github-actions[bot]"

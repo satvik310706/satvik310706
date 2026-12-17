@@ -28,7 +28,6 @@
   <rect x="1" y="1" width="428" height="218" rx="15" fill="none" stroke="#1e293b" stroke-width="1.3"/>
   <rect x="16" y="1" width="140" height="3" rx="1.5" fill="#22d3ee"/>
 
-  <!-- Category & Status -->
   <rect x="18" y="16" width="136" height="21" rx="10.5" fill="#162036" stroke="#22d3ee" stroke-width="0.9" stroke-opacity="0.65"/>
   <text x="86.4" y="30" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#22d3ee">FULL-STACK &amp; CLOUD</text>
 
@@ -38,16 +37,13 @@
   </circle>
   <text x="341" y="30" class="mono" font-size="9.5" font-weight="700" fill="#f8fafc">LIVE</text>
 
-  <!-- Title & Subtitle -->
   <text x="18" y="64" class="sans" font-size="20.5" font-weight="800" fill="#f8fafc">TSport Tourism</text>
   <text x="18" y="84" class="mono" font-size="11.5" font-weight="600" fill="#22d3ee">Papikondalu Boat &amp; Tour Commerce</text>
 
-  <!-- Description (3 clean lines, zero truncation) -->
   <text x="18" y="110" class="sans" font-size="12" fill="#94a3b8">Production tourism booking engine with Agent/Admin CMS,</text>
   <text x="18" y="128" class="sans" font-size="12" fill="#94a3b8">Razorpay payments, Cloudflare R2 tickets,</text>
   <text x="18" y="146" class="sans" font-size="12" fill="#94a3b8">WeasyPrint PDFs &amp; Redis queues.</text>
 
-  <!-- Mini Animated Activity Sparkline -->
   <path d="M 324.0 166.0 L 333.3 158.7 L 342.7 152.5 L 352.0 153.9 L 361.3 147.7 L 370.7 145.1 L 380.0 146.6 L 389.3 142.2 L 398.7 140.7 L 408.0 140.0" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="160" stroke-dashoffset="0">
     <animate attributeName="stroke-dashoffset" values="160;0" dur="3.5s" begin="0.9s" repeatCount="indefinite"/>
   </path>
@@ -55,6 +51,5 @@
     <animate attributeName="r" values="2.5;4.5;2.5" dur="2s" repeatCount="indefinite"/>
   </circle>
 
-  <!-- Tech Stack Pills -->
   <rect x="18" y="182" width="81" height="21" rx="6" fill="#162036" stroke="#1e293b" stroke-width="1"/><text x="58.5" y="196" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#e2e8f0">Next.js 16</text><rect x="105" y="182" width="61" height="21" rx="6" fill="#162036" stroke="#1e293b" stroke-width="1"/><text x="135.5" y="196" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#e2e8f0">FastAPI</text><rect x="172" y="182" width="100" height="21" rx="6" fill="#162036" stroke="#1e293b" stroke-width="1"/><text x="222.0" y="196" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#e2e8f0">Neon Postgres</text><rect x="278" y="182" width="48" height="21" rx="6" fill="#162036" stroke="#1e293b" stroke-width="1"/><text x="302.0" y="196" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#e2e8f0">Redis</text>
 </svg>

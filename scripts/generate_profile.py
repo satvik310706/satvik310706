@@ -3,10 +3,13 @@
 Satvik GitHub Profile Generator (100% Python Standard Library)
 -------------------------------------------------------------
 Fetches live GitHub repository & contribution data (GraphQL when authenticated,
-REST + local snapshot fallback), merges with projects.config.json, generates
-3D-projected, slow-motion, heartbeat, timeline, orbital & bento SVG assets
-for both Dark and Light GitHub themes, updates README.md between markers, and
-writes docs/data.json for the companion Three.js interactive 3D showcase.
+REST + public calendar + local snapshot fallback), merges with projects.config.json,
+generates Orange-Lit Black Hole 3D, synchronized 1-2-3 intersecting Heartbeat ECG,
+slow-motion Timeline, 3D Orbiting Tech Constellation, Language Telemetry & Clickable
+Project Bento SVGs for Dark and Light GitHub themes, post-processes 3D Skyline
+colors so Python & TypeScript are completely distinct, updates README.md, and
+writes docs/data.json (including 365-day daily commit counts for the interactive
+Playable Snake & Interactive 3D Isometric Skyline).
 """
 
 from __future__ import annotations
@@ -52,10 +55,11 @@ THEMES: dict[str, dict[str, str]] = {
         "indigo": "#818cf8",
         "emerald": "#22c55e",
         "amber": "#f59e0b",
+        "orange": "#f97316",
         "rose": "#f43f5e",
         "pillBg": "#162036",
         "pillText": "#e2e8f0",
-        "coreText": "#ffffff",
+        "void": "#010205",
     },
     "light": {
         "bg1": "#f8fafc",
@@ -75,26 +79,28 @@ THEMES: dict[str, dict[str, str]] = {
         "indigo": "#4f46e5",
         "emerald": "#16a34a",
         "amber": "#d97706",
+        "orange": "#ea580c",
         "rose": "#e11d48",
         "pillBg": "#e2e8f0",
         "pillText": "#1e293b",
-        "coreText": "#0f172a",
+        "void": "#070912",
     },
 }
 
+# Distinct high-contrast colors: TypeScript (Cyan-Blue) vs Python (Emerald-Green) vs JavaScript (Yellow)
 LANG_COLORS: dict[str, str] = {
-    "TypeScript": "#3178c6",
-    "JavaScript": "#f7df1e",
-    "Python": "#3572a5",
+    "TypeScript": "#38bdf8",
+    "Python": "#22c55e",
+    "JavaScript": "#facc15",
     "CSS": "#a855f7",
-    "HTML": "#e34c26",
+    "HTML": "#f43f5e",
     "Java": "#f97316",
-    "Dart": "#00b4ab",
-    "C++": "#f43f5e",
-    "Dockerfile": "#38bdf8",
-    "Shell": "#22c55e",
-    "Jupyter Notebook": "#f59e0b",
-    "SCSS": "#ec4899",
+    "Dart": "#2dd4bf",
+    "C++": "#ec4899",
+    "Dockerfile": "#06b6d4",
+    "Shell": "#84cc16",
+    "Jupyter Notebook": "#fb923c",
+    "SCSS": "#f472b6",
 }
 
 
@@ -110,6 +116,36 @@ def http_json(url: str, headers: dict[str, str] | None = None, payload: dict | N
     req = urllib.request.Request(url, data=data_bytes, headers=hdrs, method="POST" if payload else "GET")
     with urllib.request.urlopen(req, timeout=20) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+def fetch_public_daily_calendar(username: str) -> list[dict[str, Any]]:
+    try:
+        req = urllib.request.Request(
+            f"https://github.com/users/{username}/contributions",
+            headers={"User-Agent": "satvik310706-profile-engine"},
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            page_html = resp.read().decode("utf-8", errors="ignore")
+        cells = re.findall(
+            r'data-date="(\d{4}-\d{2}-\d{2})"\s+id="(contribution-day-component-(\d+)-(\d+))"\s+data-level="(\d)"',
+            page_html,
+        )
+        tips = dict(re.findall(r'for="(contribution-day-component-[^"]+)"[^>]*>(\d+|No) contributions?', page_html))
+        days = []
+        for date_str, cid, weekday, week_idx, lvl in cells:
+            raw_c = tips.get(cid, "0")
+            cnt = 0 if raw_c == "No" else int(raw_c)
+            days.append({
+                "date": date_str,
+                "week": int(week_idx),
+                "day": int(weekday),
+                "level": int(lvl),
+                "count": cnt,
+            })
+        return sorted(days, key=lambda d: (d["week"], d["day"]))
+    except Exception as exc:
+        print(f"[warn] public daily calendar fetch failed: {exc}")
+        return []
 
 
 def fetch_github_graphql(username: str, token: str) -> dict[str, Any] | None:
@@ -148,6 +184,8 @@ def fetch_github_graphql(username: str, token: str) -> dict[str, Any] | None:
             weeks {
               contributionDays {
                 contributionCount
+                contributionLevel
+                weekday
                 date
               }
             }
@@ -156,6 +194,13 @@ def fetch_github_graphql(username: str, token: str) -> dict[str, Any] | None:
       }
     }
     """
+    lvl_map = {
+        "NONE": 0,
+        "FIRST_QUARTILE": 1,
+        "SECOND_QUARTILE": 2,
+        "THIRD_QUARTILE": 3,
+        "FOURTH_QUARTILE": 4,
+    }
     try:
         res = http_json(
             "https://api.github.com/graphql",
@@ -186,13 +231,28 @@ def fetch_github_graphql(username: str, token: str) -> dict[str, Any] | None:
                 "topics": topics,
             })
         cal = user["contributionsCollection"]["contributionCalendar"]
-        weeks = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in cal["weeks"]]
+        weeks = []
+        daily = []
+        for w_idx, w in enumerate(cal["weeks"]):
+            w_sum = 0
+            for d in w["contributionDays"]:
+                cnt = int(d["contributionCount"])
+                w_sum += cnt
+                daily.append({
+                    "date": d["date"],
+                    "week": w_idx,
+                    "day": int(d.get("weekday") or 0),
+                    "level": lvl_map.get(d.get("contributionLevel", "NONE"), 0 if cnt == 0 else min(4, 1 + cnt // 4)),
+                    "count": cnt,
+                })
+            weeks.append(w_sum)
         return {
             "source": "graphql",
             "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(),
             "total_repos": int(user["repositories"]["totalCount"]),
             "total_contributions": int(cal["totalContributions"]),
-            "weekly_commits": weeks[-26:] if weeks else [],
+            "weekly_commits": weeks[-52:] if weeks else [],
+            "daily_contributions": daily,
             "repos": repos,
         }
     except Exception as exc:
@@ -230,12 +290,19 @@ def fetch_github_rest(username: str, token: str | None) -> dict[str, Any] | None
                 "languages": langs,
                 "topics": r.get("topics") or [],
             })
+        daily = fetch_public_daily_calendar(username)
+        total_contrib = sum(d["count"] for d in daily) if daily else 381
+        weeks_map: dict[int, int] = {}
+        for d in daily:
+            weeks_map[d["week"]] = weeks_map.get(d["week"], 0) + d["count"]
+        weekly = [weeks_map[k] for k in sorted(weeks_map)] if weeks_map else []
         return {
             "source": "rest",
             "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(),
             "total_repos": max(int(user.get("public_repos") or len(repos)), len(repos)),
-            "total_contributions": 360,
-            "weekly_commits": [4, 7, 11, 6, 15, 22, 18, 9, 14, 28, 34, 25, 17, 21, 31, 19, 12, 24, 38, 29, 26, 35, 42, 30, 27, 33],
+            "total_contributions": total_contrib,
+            "weekly_commits": weekly,
+            "daily_contributions": daily,
             "repos": repos,
         }
     except Exception as exc:
@@ -254,7 +321,6 @@ def load_github_data(username: str, offline: bool = False) -> dict[str, Any]:
                 return gql
         rest = fetch_github_rest(username, token)
         if rest:
-            # Merge richer language bytes from existing snapshot if REST didn't have token
             if SNAPSHOT_PATH.exists():
                 old = json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
                 old_map = {r["name"]: r for r in old.get("repos", [])}
@@ -263,157 +329,135 @@ def load_github_data(username: str, offline: bool = False) -> dict[str, Any]:
                         r["languages"] = old_map[r["name"]]["languages"]
                 if old.get("total_repos", 0) > rest["total_repos"]:
                     rest["total_repos"] = old["total_repos"]
-                if old.get("total_contributions", 0) > rest["total_contributions"]:
-                    rest["total_contributions"] = old["total_contributions"]
-                if old.get("weekly_commits"):
-                    rest["weekly_commits"] = old["weekly_commits"]
+                if not rest.get("daily_contributions") and old.get("daily_contributions"):
+                    rest["daily_contributions"] = old["daily_contributions"]
             DATA_DIR.mkdir(parents=True, exist_ok=True)
             SNAPSHOT_PATH.write_text(json.dumps(rest, indent=2), encoding="utf-8")
             return rest
 
     if SNAPSHOT_PATH.exists():
-        return json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
+        snap = json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
+        if not snap.get("daily_contributions") and not offline:
+            daily = fetch_public_daily_calendar(username)
+            if daily:
+                snap["daily_contributions"] = daily
+                SNAPSHOT_PATH.write_text(json.dumps(snap, indent=2), encoding="utf-8")
+        return snap
     raise RuntimeError("No GitHub data available and no local snapshot found.")
 
 
 # ---------------------------------------------------------------------------
-# 3D Math Utilities (Perspective Projection for Genuine 3D SVG Keyframes)
+# Hero: Gargantua Orange-Lit Black Hole Consuming Technologies
 # ---------------------------------------------------------------------------
-def build_icosahedron() -> tuple[list[tuple[float, float, float]], list[tuple[int, int]]]:
-    phi = (1 + math.sqrt(5)) / 2.0
-    raw = [
-        (-1, phi, 0), (1, phi, 0), (-1, -phi, 0), (1, -phi, 0),
-        (0, -1, phi), (0, 1, phi), (0, -1, -phi), (0, 1, -phi),
-        (phi, 0, -1), (phi, 0, 1), (-phi, 0, -1), (-phi, 0, 1),
+def build_blackhole_elements(cx: float, cy: float, t: dict[str, str]) -> str:
+    # Spiraling tech nodes pulled inward from r=178 -> r=42 into the orange event horizon
+    tech_stream = [
+        ("TypeScript", "#38bdf8", 0.0, 12.0),
+        ("Python", "#22c55e", 1.5, 12.5),
+        ("JavaScript", "#facc15", 3.0, 11.8),
+        ("LangGraph", "#fb923c", 4.5, 13.0),
+        ("Angular", "#f43f5e", 6.0, 12.2),
+        ("FastAPI", "#2dd4bf", 7.5, 12.8),
+        ("DSPy", "#a855f7", 9.0, 12.4),
+        ("Next.js", "#fbbf24", 10.5, 11.9),
+        ("Docker", "#38bdf8", 2.2, 13.4),
+        ("AWS", "#f97316", 5.2, 13.1),
     ]
-    verts = []
-    for x, y, z in raw:
-        n = math.sqrt(x * x + y * y + z * z)
-        verts.append((x / n, y / n, z / n))
-    edges: list[tuple[int, int]] = []
-    for i in range(len(verts)):
-        for j in range(i + 1, len(verts)):
-            d = math.dist(verts[i], verts[j])
-            if 0.95 < d < 1.15:
-                edges.append((i, j))
-    return verts, edges
+
+    spiral_nodes = []
+    for label, col, begin_offset, dur in tech_stream:
+        steps = 28
+        pts = []
+        scales = []
+        ops = []
+        start_ang = (begin_offset * 1.1)
+        for i in range(steps + 1):
+            u = i / steps
+            r = 178.0 * (1.0 - 0.77 * (u ** 0.85))
+            ang = start_ang + u * 2.35 * math.pi * 2.0
+            sx = math.cos(ang) * r
+            sy = math.sin(ang) * r * 0.56  # tilted perspective spiral
+            pts.append(f"{sx:.1f},{sy:.1f}")
+            sc = max(0.22, 1.0 - 0.78 * (u ** 1.3))
+            scales.append(f"{sc:.2f}")
+            op = min(1.0, u * 5.0) * (1.0 - max(0.0, (u - 0.74) / 0.26))
+            ops.append(f"{op:.2f}")
+        path_d = "M " + " L ".join(pts)
+        pw = max(56, len(label) * 6.2 + 14)
+        key_times = ";".join(f"{k/steps:.3f}" for k in range(steps + 1))
+
+        spiral_nodes.append(f'''
+      <g opacity="0">
+        <animateMotion dur="{dur}s" begin="-{begin_offset:.1f}s" repeatCount="indefinite" path="{path_d}"/>
+        <animate attributeName="opacity" values="{";".join(ops)}" keyTimes="{key_times}" dur="{dur}s" begin="-{begin_offset:.1f}s" repeatCount="indefinite"/>
+        <g>
+          <animateTransform attributeName="transform" type="scale" values="{";".join(scales)}" keyTimes="{key_times}" dur="{dur}s" begin="-{begin_offset:.1f}s" repeatCount="indefinite"/>
+          <rect x="{-pw/2:.1f}" y="-10" width="{pw:.1f}" height="20" rx="10" fill="{t['card']}" stroke="{col}" stroke-width="1.2"/>
+          <circle cx="{-pw/2 + 8:.1f}" cy="0" r="2.5" fill="{col}"/>
+          <text x="4" y="3.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="{t['text']}">{esc(label)}</text>
+        </g>
+      </g>''')
+
+    return f'''
+  <!-- Black Hole Ambient Orange Lensing Halo -->
+  <circle cx="{cx}" cy="{cy}" r="195" fill="url(#bhOuterGlow)"/>
+
+  <g transform="translate({cx} {cy})">
+    <!-- Back Upper Gravitational Lensing Arc (light bent above black hole) -->
+    <path d="M -98 2 A 98 86 0 0 1 98 2" fill="none" stroke="url(#orangeRing)" stroke-width="11" stroke-linecap="round" opacity="0.82" filter="url(#orangeBlur)">
+      <animate attributeName="stroke-width" values="9.5;13;9.5" dur="5s" repeatCount="indefinite"/>
+    </path>
+    <path d="M -78 2 A 78 68 0 0 1 78 2" fill="none" stroke="#ffedd5" stroke-width="2.6" opacity="0.72"/>
+
+    <!-- Back Half of Swirling Accretion Disk -->
+    <g transform="rotate(-14)">
+      <ellipse cx="0" cy="0" rx="172" ry="44" fill="none" stroke="#ea580c" stroke-width="14" stroke-opacity="0.32" filter="url(#orangeBlur)"/>
+      <ellipse cx="0" cy="0" rx="150" ry="37" fill="none" stroke="#f97316" stroke-width="6" stroke-dasharray="28 14 12 10" opacity="0.85">
+        <animate attributeName="stroke-dashoffset" from="0" to="-256" dur="8s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="0" cy="0" rx="122" ry="29" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-dasharray="18 10" opacity="0.9">
+        <animate attributeName="stroke-dashoffset" from="0" to="-224" dur="5.5s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+
+    <!-- Lower Gravitational Lens Halo -->
+    <path d="M -84 4 A 84 62 0 0 0 84 4" fill="none" stroke="#f97316" stroke-width="6" opacity="0.55" filter="url(#orangeBlur)"/>
+
+    <!-- Event Horizon (Pure Void Core + Blazing Photon Ring) -->
+    <circle cx="0" cy="0" r="49" fill="none" stroke="#ffedd5" stroke-width="3.2" filter="url(#orangeBlur)" opacity="0.95">
+      <animate attributeName="r" values="48;51;48" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="46" fill="{t['void']}" stroke="#fb923c" stroke-width="1.8"/>
+
+    <!-- Front Foreground Accretion Disk Arc (wraps across lower front of Event Horizon) -->
+    <g transform="rotate(-14)">
+      <path d="M -166 0 A 166 42 0 0 0 166 0" fill="none" stroke="#f97316" stroke-width="8" stroke-linecap="round" opacity="0.88" filter="url(#orangeBlur)"/>
+      <path d="M -142 0 A 142 34 0 0 0 142 0" fill="none" stroke="#fed7aa" stroke-width="2.8" stroke-dasharray="40 16" opacity="0.92">
+        <animate attributeName="stroke-dashoffset" from="0" to="-224" dur="6s" repeatCount="indefinite"/>
+      </path>
+    </g>
+
+    <!-- Consumed Technologies Spiraling into Event Horizon -->
+    {''.join(spiral_nodes)}
+  </g>'''
 
 
-def build_octahedron() -> tuple[list[tuple[float, float, float]], list[tuple[int, int]]]:
-    s = 0.54
-    verts = [(s, 0, 0), (-s, 0, 0), (0, s, 0), (0, -s, 0), (0, 0, s), (0, 0, -s)]
-    edges = [
-        (0, 2), (0, 3), (0, 4), (0, 5),
-        (1, 2), (1, 3), (1, 4), (1, 5),
-        (2, 4), (4, 3), (3, 5), (5, 2),
-    ]
-    return verts, edges
-
-
-def rot_xyz(x: float, y: float, z: float, ax: float, ay: float, az: float) -> tuple[float, float, float]:
-    # X rotation
-    cx, sx = math.cos(ax), math.sin(ax)
-    y, z = y * cx - z * sx, y * sx + z * cx
-    # Y rotation
-    cy, sy = math.cos(ay), math.sin(ay)
-    x, z = x * cy + z * sy, -x * sy + z * cy
-    # Z rotation
-    cz, sz = math.cos(az), math.sin(az)
-    x, y = x * cz - y * sz, x * sz + y * cz
-    return x, y, z
-
-
-def project_3d(x: float, y: float, z: float, cx: float, cy: float, scale: float, focal: float = 3.8) -> tuple[float, float, float]:
-    factor = focal / (focal - z)
-    return cx + x * scale * factor, cy + y * scale * factor, z
-
-
-def generate_3d_polyhedron_svg_elements(cx: float, cy: float, scale: float, theme: dict[str, str], steps: int = 36, dur: str = "18s") -> str:
-    ico_v, ico_e = build_icosahedron()
-    oct_v, oct_e = build_octahedron()
-    angles = [2 * math.pi * k / steps for k in range(steps + 1)]
-
-    def anim_edge_block(verts: list[tuple[float, float, float]], edges: list[tuple[int, int]], color: str, width: float, reverse: bool = False) -> list[str]:
-        lines = []
-        for idx_a, idx_b in edges:
-            x1s, y1s, x2s, y2s, ops = [], [], [], [], []
-            for t in angles:
-                mult = -1 if reverse else 1
-                ax = 0.48 + 0.35 * math.sin(t)
-                ay = mult * t
-                az = 0.25 * math.cos(t)
-                p1 = project_3d(*rot_xyz(*verts[idx_a], ax, ay, az), cx, cy, scale)
-                p2 = project_3d(*rot_xyz(*verts[idx_b], ax, ay, az), cx, cy, scale)
-                z_avg = (p1[2] + p2[2]) * 0.5
-                op = max(0.18, min(0.95, 0.55 + 0.4 * z_avg))
-                x1s.append(f"{p1[0]:.1f}")
-                y1s.append(f"{p1[1]:.1f}")
-                x2s.append(f"{p2[0]:.1f}")
-                y2s.append(f"{p2[1]:.1f}")
-                ops.append(f"{op:.2f}")
-            lines.append(
-                f'<line x1="{x1s[0]}" y1="{y1s[0]}" x2="{x2s[0]}" y2="{y2s[0]}" '
-                f'stroke="{color}" stroke-width="{width}" stroke-linecap="round" stroke-opacity="{ops[0]}">'
-                f'<animate attributeName="x1" values="{";".join(x1s)}" dur="{dur}" repeatCount="indefinite"/>'
-                f'<animate attributeName="y1" values="{";".join(y1s)}" dur="{dur}" repeatCount="indefinite"/>'
-                f'<animate attributeName="x2" values="{";".join(x2s)}" dur="{dur}" repeatCount="indefinite"/>'
-                f'<animate attributeName="y2" values="{";".join(y2s)}" dur="{dur}" repeatCount="indefinite"/>'
-                f'<animate attributeName="stroke-opacity" values="{";".join(ops)}" dur="{dur}" repeatCount="indefinite"/>'
-                f"</line>"
-            )
-        return lines
-
-    def anim_vertex_block(verts: list[tuple[float, float, float]], color: str, base_r: float) -> list[str]:
-        nodes = []
-        for idx in range(len(verts)):
-            cxs, cys, rs, ops = [], [], [], []
-            for t in angles:
-                ax = 0.48 + 0.35 * math.sin(t)
-                ay = t
-                az = 0.25 * math.cos(t)
-                px, py, pz = project_3d(*rot_xyz(*verts[idx], ax, ay, az), cx, cy, scale)
-                cxs.append(f"{px:.1f}")
-                cys.append(f"{py:.1f}")
-                rs.append(f"{max(1.8, base_r + 1.4 * pz):.1f}")
-                ops.append(f"{max(0.25, min(1.0, 0.65 + 0.35 * pz)):.2f}")
-            nodes.append(
-                f'<circle cx="{cxs[0]}" cy="{cys[0]}" r="{rs[0]}" fill="{color}" opacity="{ops[0]}">'
-                f'<animate attributeName="cx" values="{";".join(cxs)}" dur="{dur}" repeatCount="indefinite"/>'
-                f'<animate attributeName="cy" values="{";".join(cys)}" dur="{dur}" repeatCount="indefinite"/>'
-                f'<animate attributeName="r" values="{";".join(rs)}" dur="{dur}" repeatCount="indefinite"/>'
-                f'<animate attributeName="opacity" values="{";".join(ops)}" dur="{dur}" repeatCount="indefinite"/>'
-                f"</circle>"
-            )
-        return nodes
-
-    out = []
-    out.extend(anim_edge_block(oct_v, oct_e, theme["violet"], 1.6, reverse=True))
-    out.extend(anim_edge_block(ico_v, ico_e, theme["cyan"], 1.9, reverse=False))
-    out.extend(anim_vertex_block(ico_v, theme["text"], 3.0))
-    return "\n    ".join(out)
-
-
-# ---------------------------------------------------------------------------
-# SVG Module Generators
-# ---------------------------------------------------------------------------
 def build_hero_svg(t: dict[str, str], profile: dict[str, Any], metrics: dict[str, Any]) -> str:
-    poly3d = generate_3d_polyhedron_svg_elements(975, 195, 102, t, steps=32, dur="18s")
-    # Slow-motion ambient particles
+    blackhole = build_blackhole_elements(972, 195, t)
     particles = []
     rng_points = [
-        (780, 52, 2.2, 22), (835, 330, 1.8, 28), (1120, 70, 2.5, 25), (1145, 315, 2.0, 31),
-        (680, 48, 1.6, 26), (725, 342, 2.1, 20), (885, 42, 1.5, 33), (1070, 348, 2.2, 24),
-        (640, 290, 1.8, 29), (915, 340, 1.7, 27), (1020, 36, 2.3, 21), (1160, 185, 1.9, 26),
+        (760, 52, 2.0, 22), (815, 338, 1.8, 28), (1140, 68, 2.2, 25), (1152, 315, 1.9, 31),
+        (680, 48, 1.6, 26), (725, 342, 2.0, 20), (885, 42, 1.5, 33), (1070, 348, 2.1, 24),
     ]
     for idx, (px, py, pr, pdur) in enumerate(rng_points):
-        dx = 12 if idx % 2 == 0 else -14
-        dy = -10 if idx % 3 == 0 else 12
-        col = t["cyan"] if idx % 2 == 0 else t["violet"]
+        dx = 10 if idx % 2 == 0 else -12
+        dy = -9 if idx % 3 == 0 else 10
+        col = t["orange"] if idx % 2 == 0 else t["amber"]
         particles.append(
             f'<circle cx="{px}" cy="{py}" r="{pr}" fill="{col}" opacity="0.55">'
             f'<animate attributeName="cx" values="{px};{px+dx};{px}" dur="{pdur}s" repeatCount="indefinite"/>'
             f'<animate attributeName="cy" values="{py};{py+dy};{py}" dur="{pdur+3}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="0.25;0.85;0.25" dur="{pdur//2}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0.2;0.85;0.2" dur="{pdur//2}s" repeatCount="indefinite"/>'
             f"</circle>"
         )
 
@@ -430,14 +474,24 @@ def build_hero_svg(t: dict[str, str], profile: dict[str, Any], metrics: dict[str
     </linearGradient>
     <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{t['cyan']}"/>
-      <stop offset="50%" stop-color="{t['violet']}"/>
-      <stop offset="100%" stop-color="{t['teal']}"/>
+      <stop offset="52%" stop-color="{t['orange']}"/>
+      <stop offset="100%" stop-color="{t['amber']}"/>
     </linearGradient>
-    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{t['cyan']}" stop-opacity="0.32"/>
-      <stop offset="55%" stop-color="{t['violet']}" stop-opacity="0.12"/>
+    <linearGradient id="orangeRing" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ea580c"/>
+      <stop offset="50%" stop-color="#ffedd5"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <radialGradient id="bhOuterGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.9"/>
+      <stop offset="28%" stop-color="#f97316" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#ea580c" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="{t['bg1']}" stop-opacity="0"/>
     </radialGradient>
+    <filter id="orangeBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
     <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1" fill="{t['grid']}" opacity="0.55"/>
     </pattern>
@@ -470,8 +524,8 @@ def build_hero_svg(t: dict[str, str], profile: dict[str, Any], metrics: dict[str
       }}
       @keyframes scan {{
         0% {{ transform: translateX(-180px); opacity: 0; }}
-        20% {{ opacity: 0.45; }}
-        80% {{ opacity: 0.45; }}
+        20% {{ opacity: 0.5; }}
+        80% {{ opacity: 0.5; }}
         100% {{ transform: translateX(680px); opacity: 0; }}
       }}
     </style>
@@ -481,44 +535,22 @@ def build_hero_svg(t: dict[str, str], profile: dict[str, Any], metrics: dict[str
   <rect width="1200" height="390" rx="22" fill="url(#dotGrid)" opacity="0.65"/>
   <rect x="1.5" y="1.5" width="1197" height="387" rx="21" fill="none" stroke="{t['border']}" stroke-width="1.5"/>
 
-  <!-- Ambient 3D Core Halo -->
-  <circle cx="975" cy="195" r="185" fill="url(#coreGlow)"/>
   {''.join(particles)}
-
-  <!-- Tilted 3D Orbital Rings around Polyhedron -->
-  <g transform="translate(975 195)">
-    <g transform="rotate(-22)">
-      <ellipse cx="0" cy="0" rx="156" ry="52" fill="none" stroke="{t['cyan']}" stroke-width="1.2" stroke-dasharray="6 6" opacity="0.45"/>
-      <circle r="4.5" fill="{t['cyan']}">
-        <animateMotion dur="11s" repeatCount="indefinite" path="M -156 0 A 156 52 0 1 1 156 0 A 156 52 0 1 1 -156 0"/>
-      </circle>
-    </g>
-    <g transform="rotate(28)">
-      <ellipse cx="0" cy="0" rx="146" ry="48" fill="none" stroke="{t['violet']}" stroke-width="1.2" stroke-dasharray="4 7" opacity="0.45"/>
-      <circle r="4" fill="{t['emerald']}">
-        <animateMotion dur="15s" repeatCount="indefinite" path="M 146 0 A 146 48 0 1 0 -146 0 A 146 48 0 1 0 146 0"/>
-      </circle>
-    </g>
-  </g>
-
-  <!-- True 3D Projected Rotating Geodesic Icosahedron + Inner Octahedron -->
-  <g>
-    {poly3d}
-  </g>
+  {blackhole}
 
   <!-- HUD Corner Accents -->
-  <path d="M 24 44 L 24 24 L 44 24" fill="none" stroke="{t['cyan']}" stroke-width="2" stroke-linecap="round"/>
-  <path d="M 1156 24 L 1176 24 L 1176 44" fill="none" stroke="{t['violet']}" stroke-width="2" stroke-linecap="round"/>
-  <path d="M 24 346 L 24 366 L 44 366" fill="none" stroke="{t['violet']}" stroke-width="2" stroke-linecap="round"/>
-  <path d="M 1156 366 L 1176 366 L 1176 346" fill="none" stroke="{t['cyan']}" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 24 44 L 24 24 L 44 24" fill="none" stroke="{t['orange']}" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 1156 24 L 1176 24 L 1176 44" fill="none" stroke="{t['amber']}" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 24 346 L 24 366 L 44 366" fill="none" stroke="{t['cyan']}" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 1156 366 L 1176 366 L 1176 346" fill="none" stroke="{t['orange']}" stroke-width="2" stroke-linecap="round"/>
 
   <!-- Top Status Badge -->
   <rect x="48" y="38" width="445" height="30" rx="15" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
-  <circle cx="66" cy="53" r="4.5" fill="{t['emerald']}" class="pulse-dot"/>
+  <circle cx="66" cy="53" r="4.5" fill="{t['orange']}" class="pulse-dot"/>
   <text x="80" y="57.5" class="mono" font-size="11.5" font-weight="600" fill="{t['subtext']}">ALWAYS CURIOUS  •  BITS PILANI BSc CS × NIAT  •  HYDERABAD</text>
 
   <!-- Terminal Prompt -->
-  <text x="50" y="96" class="mono" font-size="13.5" fill="{t['teal']}">&gt; satvik@neural-lab:~$ <tspan fill="{t['subtext']}">whoami --role="AI &amp; Full-Stack Builder"</tspan></text>
+  <text x="50" y="96" class="mono" font-size="13.5" fill="{t['orange']}">&gt; satvik@singularity:~$ <tspan fill="{t['subtext']}">consume --all-stacks --interactive</tspan></text>
 
   <!-- Main Name -->
   <text x="48" y="148" class="sans" font-size="46" font-weight="800" fill="url(#titleGrad)" letter-spacing="-0.5">{esc(profile['displayName'])}</text>
@@ -530,7 +562,7 @@ def build_hero_svg(t: dict[str, str], profile: dict[str, Any], metrics: dict[str
     <text x="64" y="216.5" class="mono" font-size="12.2" fill="{t['cyan']}">⚡ GenAI Stack: <tspan fill="{t['text']}">LangChain · LangGraph · LangSmith · DSPy · CrewAI · MCP · RAG</tspan></text>
   </g>
   <g class="cycle-2">
-    <text x="64" y="216.5" class="mono" font-size="12.2" fill="{t['violet']}">🚀 Production Apps: <tspan fill="{t['text']}">TSport Tourism · TSBoat · Poornami Hotels · MyHostel · Om Naturals</tspan></text>
+    <text x="64" y="216.5" class="mono" font-size="12.2" fill="{t['orange']}">🚀 Production Apps: <tspan fill="{t['text']}">TSport Tourism · TSBoat · Poornami Hotels · MyHostel · Om Naturals</tspan></text>
   </g>
   <g class="cycle-3">
     <text x="64" y="216.5" class="mono" font-size="12.2" fill="{t['emerald']}">☁️ Full-Stack &amp; Cloud: <tspan fill="{t['text']}">Angular · FastAPI · Next.js · Flutter · AWS · Docker · PostgreSQL</tspan></text>
@@ -538,139 +570,140 @@ def build_hero_svg(t: dict[str, str], profile: dict[str, Any], metrics: dict[str
 
   <!-- 4 Telemetry Stat Cards -->
   <g transform="translate(48, 246)">
-    <!-- Card 1 -->
     <rect x="0" y="0" width="166" height="86" rx="12" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
     <text x="16" y="22" class="mono" font-size="10" font-weight="600" fill="{t['muted']}">REPOSITORIES</text>
     <text x="16" y="51" class="sans" font-size="25" font-weight="800" fill="{t['cyan']}">{total_repos}+</text>
     <text x="16" y="72" class="mono" font-size="10.5" fill="{t['subtext']}">Public &amp; Client</text>
 
-    <!-- Card 2 -->
     <rect x="180" y="0" width="166" height="86" rx="12" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
     <text x="196" y="22" class="mono" font-size="10" font-weight="600" fill="{t['muted']}">ANNUAL COMMITS</text>
     <text x="196" y="51" class="sans" font-size="25" font-weight="800" fill="{t['emerald']}">{total_commits}+</text>
     <text x="196" y="72" class="mono" font-size="10.5" fill="{t['subtext']}">Live Commit Pulse</text>
 
-    <!-- Card 3 -->
     <rect x="360" y="0" width="166" height="86" rx="12" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
     <text x="376" y="22" class="mono" font-size="10" font-weight="600" fill="{t['muted']}">SHIPPED SYSTEMS</text>
     <text x="376" y="51" class="sans" font-size="25" font-weight="800" fill="{t['violet']}">{flagships_count}+</text>
     <text x="376" y="72" class="mono" font-size="10.5" fill="{t['subtext']}">SaaS &amp; AI Swarms</text>
 
-    <!-- Card 4 -->
     <rect x="540" y="0" width="166" height="86" rx="12" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
-    <text x="556" y="22" class="mono" font-size="10" font-weight="600" fill="{t['muted']}">CURIOSITY INDEX</text>
-    <text x="556" y="51" class="sans" font-size="25" font-weight="800" fill="{t['amber']}">100%</text>
-    <text x="556" y="72" class="mono" font-size="10.5" fill="{t['subtext']}">Always Learning</text>
+    <text x="556" y="22" class="mono" font-size="10" font-weight="600" fill="{t['muted']}">SINGULARITY</text>
+    <text x="556" y="51" class="sans" font-size="25" font-weight="800" fill="{t['orange']}">100%</text>
+    <text x="556" y="72" class="mono" font-size="10.5" fill="{t['subtext']}">Click to Interact ↗</text>
   </g>
 
-  <!-- Subtle bottom scanning glint -->
-  <rect x="48" y="346" width="160" height="2" rx="1" fill="{t['cyan']}" class="scanline"/>
+  <rect x="48" y="346" width="160" height="2" rx="1" fill="{t['orange']}" class="scanline"/>
   <text x="48" y="365" class="mono" font-size="11" fill="{t['muted']}">"{esc(profile['bioManifesto'])}"</text>
 </svg>'''
 
 
+# ---------------------------------------------------------------------------
+# Synchronized 1-2-3 Intersecting Flagged Heartbeat (TS -> Python -> GenAI)
+# ---------------------------------------------------------------------------
 def build_heartbeat_svg(t: dict[str, str], weekly_commits: list[int], total_commits: int) -> str:
-    # Normalize 16 points for the ECG + Area Chart
-    pts = weekly_commits[-16:] if len(weekly_commits) >= 16 else [6, 12, 9, 18, 14, 26, 22, 16, 29, 34, 24, 31, 39, 28, 35, 41]
-    max_v = max(pts) or 1
-    x0, x1 = 62, 1138
-    y_base = 248
-    y_top = 98
-    span_x = (x1 - x0) / (len(pts) - 1)
-
-    # Smooth Area Path (Bezier approximation)
-    area_pts = [(x0 + i * span_x, y_base - (v / max_v) * (y_base - y_top - 20)) for i, v in enumerate(pts)]
-    smooth_d = f"M {area_pts[0][0]:.1f} {area_pts[0][1]:.1f}"
-    for i in range(1, len(area_pts)):
-        px, py = area_pts[i - 1]
-        cx, cy = area_pts[i]
-        mx = (px + cx) / 2.0
-        smooth_d += f" C {mx:.1f} {py:.1f}, {mx:.1f} {cy:.1f}, {cx:.1f} {cy:.1f}"
-    area_fill_d = smooth_d + f" L {x1:.1f} {y_base} L {x0:.1f} {y_base} Z"
-
-    # Clinical QRS ECG Waveform aligned with weekly intensity
-    ecg_y_mid = 192
-    ecg_segs = [f"M {x0:.1f} {ecg_y_mid}"]
-    for i, v in enumerate(pts):
-        bx = x0 + i * span_x
-        amp = 22 + (v / max_v) * 68
-        if i == 0:
-            ecg_segs.append(f"L {bx + 10:.1f} {ecg_y_mid}")
-            continue
-        p_x = bx - 22
-        ecg_segs.append(f"L {p_x - 8:.1f} {ecg_y_mid}")
-        ecg_segs.append(f"L {p_x - 4:.1f} {ecg_y_mid - 6:.1f}")
-        ecg_segs.append(f"L {p_x:.1f} {ecg_y_mid}")
-        ecg_segs.append(f"L {p_x + 4:.1f} {ecg_y_mid + amp * 0.28:.1f}")
-        ecg_segs.append(f"L {p_x + 9:.1f} {ecg_y_mid - amp:.1f}")
-        ecg_segs.append(f"L {p_x + 14:.1f} {ecg_y_mid + amp * 0.42:.1f}")
-        ecg_segs.append(f"L {p_x + 18:.1f} {ecg_y_mid}")
-        ecg_segs.append(f"L {p_x + 24:.1f} {ecg_y_mid - 8:.1f}")
-        ecg_segs.append(f"L {p_x + 30:.1f} {ecg_y_mid}")
-    ecg_segs.append(f"L {x1:.1f} {ecg_y_mid}")
-    ecg_d = " ".join(ecg_segs)
-
-    # Milestone markers along timeline
-    milestones = [
-        (2, "MyHostel SaaS", t["violet"]),
-        (5, "TSport & TSBoat", t["cyan"]),
-        (8, "Om Naturals", t["amber"]),
-        (11, "Asterline & RepoAI", t["indigo"]),
-        (14, "Poornami & AEGIS", t["emerald"]),
+    x0, x1 = 56, 1144
+    y_mid = 198
+    # 6 rhythmic beats repeating 1 -> 2 -> 3 -> 1 -> 2 -> 3
+    beats = [
+        {"num": 1, "label": "TypeScript", "sub": "Next.js • Angular", "col": t["cyan"], "bx": 156, "ch": 0, "delay": 0.6},
+        {"num": 2, "label": "Python", "sub": "FastAPI • DSPy", "col": t["emerald"], "bx": 334, "ch": 1, "delay": 2.1},
+        {"num": 3, "label": "GenAI & Cloud", "sub": "LangGraph • AWS", "col": t["violet"], "bx": 512, "ch": 2, "delay": 3.6},
+        {"num": 1, "label": "TypeScript", "sub": "Prisma • React 19", "col": t["cyan"], "bx": 690, "ch": 0, "delay": 5.1},
+        {"num": 2, "label": "Python", "sub": "LangChain • RAG", "col": t["emerald"], "bx": 868, "ch": 1, "delay": 6.6},
+        {"num": 3, "label": "GenAI & Cloud", "sub": "LangSmith • Docker", "col": t["violet"], "bx": 1046, "ch": 2, "delay": 8.1},
     ]
-    peaks_svg = []
-    for idx, label, col in milestones:
-        if idx < len(area_pts):
-            mx, my = area_pts[idx]
-            peaks_svg.append(
-                f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="4" fill="{col}"/>'
-                f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="8" fill="none" stroke="{col}" stroke-width="1.2" opacity="0.6">'
-                f'<animate attributeName="r" values="5;14;5" dur="3.6s" begin="{idx*0.4:.1f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="opacity" values="0.8;0;0.8" dur="3.6s" begin="{idx*0.4:.1f}s" repeatCount="indefinite"/>'
-                f"</circle>"
-                f'<text x="{mx:.1f}" y="{my - 14:.1f}" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="{t["subtext"]}">{esc(label)}</text>'
-            )
+
+    # Sample densely along x0..x1 for 3 intersecting braided waves + QRS spikes on respective channel
+    def channel_path(ch_idx: int) -> str:
+        phase = ch_idx * (2.0 * math.pi / 3.0)
+        pts = []
+        xs = list(range(x0, x1 + 1, 4))
+        for x in xs:
+            # Braided baseline intersecting smoothly 1-2-3-1-2-3
+            u = (x - x0) / (x1 - x0)
+            y = y_mid + 14.0 * math.sin(u * 6.0 * math.pi + phase)
+            # Check if near any beat belonging to this channel
+            for b in beats:
+                if b["ch"] != ch_idx:
+                    continue
+                dx = x - b["bx"]
+                if -28 <= dx <= 32:
+                    if -28 <= dx < -14:
+                        y -= 8 * math.sin(((dx + 28) / 14.0) * math.pi)
+                    elif -14 <= dx < -6:
+                        y += 18 * ((dx + 14) / 8.0)
+                    elif -6 <= dx < 4:
+                        y = y_mid - 78.0 * (1.0 - abs(dx + 1) / 5.0)
+                    elif 4 <= dx < 14:
+                        y = y_mid + 34.0 * (1.0 - abs(dx - 9) / 5.0)
+                    elif 14 <= dx <= 32:
+                        y -= 13 * math.sin(((dx - 14) / 18.0) * math.pi)
+            pts.append(f"{x:.1f} {y:.1f}")
+        return "M " + " L ".join(pts)
+
+    ch_specs = [
+        (0, "TypeScript", t["cyan"], "0s"),
+        (1, "Python", t["emerald"], "-0.6s"),
+        (2, "GenAI & Cloud", t["violet"], "-1.2s"),
+    ]
+    traces_svg = []
+    for ch_idx, cname, col, _ in ch_specs:
+        d = channel_path(ch_idx)
+        traces_svg.append(
+            f'<path d="{d}" fill="none" stroke="{col}" stroke-width="1.6" stroke-opacity="0.34" stroke-linejoin="round"/>'
+            f'<path d="{d}" fill="none" stroke="{col}" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" '
+            f'stroke-dasharray="220 2600" filter="url(#hbGlow)">'
+            f'<animate attributeName="stroke-dashoffset" from="2820" to="0" dur="9s" repeatCount="indefinite"/>'
+            f'</path>'
+            f'<circle r="4.5" fill="{col}" filter="url(#hbGlow)">'
+            f'<animateMotion dur="9s" repeatCount="indefinite" path="{d}"/>'
+            f'</circle>'
+        )
+
+    flags_svg = []
+    for b in beats:
+        bx = b["bx"]
+        col = b["col"]
+        delay = b["delay"]
+        fw = 138
+        fx = bx - fw / 2.0
+        fy = 78
+        flags_svg.append(f'''
+  <line x1="{bx}" y1="{fy + 42}" x2="{bx}" y2="{y_mid - 74}" stroke="{col}" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.65"/>
+  <circle cx="{bx}" cy="{y_mid - 74}" r="4.5" fill="{col}">
+    <animate attributeName="r" values="4;8;4" dur="9s" begin="{delay:.1f}s" repeatCount="indefinite"/>
+  </circle>
+  <g>
+    <rect x="{fx:.1f}" y="{fy}" width="{fw}" height="42" rx="10" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.2">
+      <animate attributeName="stroke" values="{t['border']};{col};{t['border']}" dur="9s" begin="{delay:.1f}s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="{fx + 16:.1f}" cy="{fy + 15}" r="8" fill="{col}"/>
+    <text x="{fx + 16:.1f}" y="{fy + 18.5}" text-anchor="middle" class="mono" font-size="10" font-weight="800" fill="{t['void']}">{b['num']}</text>
+    <text x="{fx + 30:.1f}" y="{fy + 19}" class="sans" font-size="12" font-weight="800" fill="{t['text']}">{esc(b['label'])}</text>
+    <text x="{fx + 14:.1f}" y="{fy + 34}" class="mono" font-size="9.5" fill="{t['subtext']}">{esc(b['sub'])}</text>
+  </g>''')
 
     grid_lines = []
-    for gx in range(62, 1140, 54):
-        grid_lines.append(f'<line x1="{gx}" y1="78" x2="{gx}" y2="255" stroke="{t["grid"]}" stroke-width="1" opacity="0.45"/>')
-    for gy in [95, 135, 175, 215, 250]:
-        grid_lines.append(f'<line x1="62" y1="{gy}" x2="1138" y2="{gy}" stroke="{t["grid"]}" stroke-width="1" opacity="0.45"/>')
+    for gx in range(56, 1146, 54):
+        grid_lines.append(f'<line x1="{gx}" y1="74" x2="{gx}" y2="268" stroke="{t["grid"]}" stroke-width="1" opacity="0.45"/>')
+    for gy in [110, 154, 198, 242]:
+        grid_lines.append(f'<line x1="56" y1="{gy}" x2="1144" y2="{gy}" stroke="{t["grid"]}" stroke-width="1" opacity="0.45"/>')
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="100%" height="100%">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 326" width="100%" height="100%">
   <defs>
     <linearGradient id="hbBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="{t['bg1']}"/>
       <stop offset="100%" stop-color="{t['bg2']}"/>
     </linearGradient>
-    <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="{t['cyan']}" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="{t['violet']}" stop-opacity="0.02"/>
-    </linearGradient>
-    <linearGradient id="ecgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{t['cyan']}"/>
-      <stop offset="50%" stop-color="{t['emerald']}"/>
-      <stop offset="100%" stop-color="{t['violet']}"/>
-    </linearGradient>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="3" result="blur"/>
+    <filter id="hbGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
       <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <style>
       .mono {{ font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }}
       .sans {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif; }}
-      .ecg-sweep {{
-        stroke-dasharray: 280 2600;
-        stroke-dashoffset: 2880;
-        animation: ecgSweep 7.5s linear infinite;
-      }}
       .heart {{
         transform-origin: 54px 44px;
-        animation: lubdub 1.4s ease-in-out infinite;
-      }}
-      @keyframes ecgSweep {{
-        0% {{ stroke-dashoffset: 2880; }}
-        100% {{ stroke-dashoffset: 0; }}
+        animation: lubdub 1.5s ease-in-out infinite;
       }}
       @keyframes lubdub {{
         0%, 100% {{ transform: scale(1); }}
@@ -682,12 +715,11 @@ def build_heartbeat_svg(t: dict[str, str], weekly_commits: list[int], total_comm
     </style>
   </defs>
 
-  <rect width="1200" height="310" rx="20" fill="url(#hbBg)" stroke="{t['border']}" stroke-width="1.5"/>
+  <rect width="1200" height="326" rx="20" fill="url(#hbBg)" stroke="{t['border']}" stroke-width="1.5"/>
 
-  <!-- Header -->
   <path class="heart" d="M 54 52 C 54 52 42 44 42 37 C 42 33 45 30 49 30 C 51.5 30 53.5 31.5 54 33.5 C 54.5 31.5 56.5 30 59 30 C 63 30 66 33 66 37 C 66 44 54 52 54 52 Z" fill="{t['rose']}"/>
-  <text x="78" y="45" class="sans" font-size="18" font-weight="800" fill="{t['text']}">CODING HEARTBEAT &amp; COMMIT TELEMETRY</text>
-  <text x="78" y="63" class="mono" font-size="11" fill="{t['subtext']}">Real-time repository pulse • Slow-motion ECG monitor • Sprint intensity curve</text>
+  <text x="78" y="45" class="sans" font-size="18" font-weight="800" fill="{t['text']}">SYNCHRONIZED 1-2-3 CODING HEARTBEAT</text>
+  <text x="78" y="63" class="mono" font-size="11" fill="{t['subtext']}">Intersecting channels cycling TypeScript (1) → Python (2) → GenAI &amp; Cloud (3) → Repeat</text>
 
   <rect x="945" y="28" width="212" height="30" rx="15" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
   <circle cx="963" cy="43" r="4" fill="{t['emerald']}">
@@ -695,33 +727,18 @@ def build_heartbeat_svg(t: dict[str, str], weekly_commits: list[int], total_comm
   </circle>
   <text x="976" y="47" class="mono" font-size="11" font-weight="600" fill="{t['text']}">{total_commits}+ COMMITS / YEAR</text>
 
-  <!-- Telemetry Grid -->
   {''.join(grid_lines)}
+  {''.join(traces_svg)}
+  {''.join(flags_svg)}
 
-  <!-- Area Chart Layer -->
-  <path d="{area_fill_d}" fill="url(#areaGrad)"/>
-  <path d="{smooth_d}" fill="none" stroke="{t['cyan']}" stroke-width="1.5" stroke-opacity="0.55" stroke-dasharray="4 4"/>
-
-  <!-- Base ECG Trace + Animated Sweep + Traveling Orb -->
-  <path d="{ecg_d}" fill="none" stroke="{t['emerald']}" stroke-width="1.5" stroke-opacity="0.28" stroke-linejoin="round"/>
-  <path d="{ecg_d}" fill="none" stroke="url(#ecgGrad)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" filter="url(#glow)" class="ecg-sweep"/>
-
-  <circle r="4.5" fill="{t['text']}" filter="url(#glow)">
-    <animateMotion dur="7.5s" repeatCount="indefinite" path="{ecg_d}"/>
-  </circle>
-  <circle r="10" fill="{t['emerald']}" opacity="0.35">
-    <animateMotion dur="7.5s" repeatCount="indefinite" path="{ecg_d}"/>
-  </circle>
-
-  <!-- Peak Milestone Nodes -->
-  {''.join(peaks_svg)}
-
-  <!-- Footer Legend -->
-  <circle cx="72" cy="283" r="4" fill="{t['emerald']}"/>
-  <text x="84" y="287" class="mono" font-size="11" fill="{t['subtext']}">ECG Build Pulse</text>
-  <circle cx="222" cy="283" r="4" fill="{t['cyan']}"/>
-  <text x="234" y="287" class="mono" font-size="11" fill="{t['subtext']}">Sprint Velocity Area</text>
-  <text x="1138" y="287" text-anchor="end" class="mono" font-size="11" fill="{t['muted']}">Auto-updated every 6h via GitHub Actions</text>
+  <!-- Channel Legend -->
+  <circle cx="64" cy="298" r="4.5" fill="{t['cyan']}"/>
+  <text x="76" y="302" class="mono" font-size="11" font-weight="600" fill="{t['text']}">1 • TypeScript</text>
+  <circle cx="204" cy="298" r="4.5" fill="{t['emerald']}"/>
+  <text x="216" y="302" class="mono" font-size="11" font-weight="600" fill="{t['text']}">2 • Python</text>
+  <circle cx="326" cy="298" r="4.5" fill="{t['violet']}"/>
+  <text x="338" y="302" class="mono" font-size="11" font-weight="600" fill="{t['text']}">3 • GenAI &amp; Cloud</text>
+  <text x="1144" y="302" text-anchor="end" class="mono" font-size="11" fill="{t['muted']}">Click to open live oscilloscope ↗</text>
 </svg>'''
 
 
@@ -744,9 +761,7 @@ def build_timeline_svg(t: dict[str, str], timeline: list[dict[str, str]], latest
             "color": t["teal"],
         })
 
-    # Spine wave path across x=90..1110 at y=185
     spine_d = "M 75 185 C 240 165, 390 205, 580 185 C 770 165, 930 205, 1125 185"
-    # Node anchors along spline
     anchors = [
         (170, 178, True),
         (330, 186, False),
@@ -815,13 +830,11 @@ def build_timeline_svg(t: dict[str, str], timeline: list[dict[str, str]], latest
   <text x="44" y="38" class="sans" font-size="18" font-weight="800" fill="{t['text']}">JOURNEY TIMELINE — STUDENT TO AI &amp; FULL-STACK ARCHITECT</text>
   <text x="44" y="56" class="mono" font-size="11" fill="{t['subtext']}">Slow-motion chronological signal • Automatically appends newly pushed projects</text>
 
-  <!-- Central Timeline Spine -->
   <path d="{spine_d}" fill="none" stroke="url(#spineGrad)" stroke-width="3" stroke-opacity="0.45"/>
   <path d="{spine_d}" fill="none" stroke="{t['text']}" stroke-width="1.5" stroke-dasharray="10 18" stroke-opacity="0.35">
     <animate attributeName="stroke-dashoffset" values="280;0" dur="14s" repeatCount="indefinite"/>
   </path>
 
-  <!-- Traveling Light Packet -->
   <circle r="5" fill="{t['text']}">
     <animateMotion dur="14.4s" repeatCount="indefinite" path="{spine_d}"/>
   </circle>
@@ -834,10 +847,8 @@ def build_timeline_svg(t: dict[str, str], timeline: list[dict[str, str]], latest
 
 
 def build_tech_universe_svg(t: dict[str, str], tech: dict[str, list[str]]) -> str:
-    # 3 Elliptical Orbits centered at (302, 295) with generous radial spacing
     cx, cy = 302, 295
     orbit_specs = [
-        # (rx, ry, rot_deg, dur, items, color)
         (96, 48, -12, 24, [("LangGraph", 0.0), ("DSPy", 0.25), ("LangChain", 0.5), ("LangSmith", 0.75)], t["cyan"]),
         (174, 88, 9, 36, [("Angular", 0.05), ("FastAPI", 0.25), ("Next.js", 0.45), ("React", 0.65), ("Flutter", 0.85)], t["violet"]),
         (258, 134, -5, 52, [("AWS", 0.08), ("Docker", 0.25), ("PostgreSQL", 0.41), ("Redis", 0.58), ("MongoDB", 0.75), ("gRPC", 0.91)], t["emerald"]),
@@ -861,7 +872,7 @@ def build_tech_universe_svg(t: dict[str, str], tech: dict[str, list[str]]) -> st
       </g>''')
         orbits_svg.append("</g>")
 
-    def render_pill_box(x: int, y: int, title: str, badge_col: str, items: list[str]) -> str:
+    def render_pill_box(x: int, y: int, title: str, badge_col: str, items: list[str]) -> tuple[str, int]:
         box_w = 552
         pills = []
         px, py = x + 16, y + 42
@@ -894,7 +905,7 @@ def build_tech_universe_svg(t: dict[str, str], tech: dict[str, list[str]]) -> st
       <stop offset="100%" stop-color="{t['bg2']}"/>
     </linearGradient>
     <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{t['cyan']}" stop-opacity="0.45"/>
+      <stop offset="0%" stop-color="{t['orange']}" stop-opacity="0.45"/>
       <stop offset="60%" stop-color="{t['violet']}" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="{t['bg1']}" stop-opacity="0"/>
     </radialGradient>
@@ -908,17 +919,15 @@ def build_tech_universe_svg(t: dict[str, str], tech: dict[str, list[str]]) -> st
   <text x="44" y="38" class="sans" font-size="18" font-weight="800" fill="{t['text']}">3D TECH CONSTELLATION &amp; ENGINEERING ARSENAL</text>
   <text x="44" y="56" class="mono" font-size="11" fill="{t['subtext']}">Slow-motion concentric orbits • GenAI (LangChain, LangGraph, LangSmith, DSPy) + Internship Stack + Cloud</text>
 
-  <!-- Center Orbital Core -->
   <circle cx="{cx}" cy="{cy}" r="110" fill="url(#sunGlow)"/>
-  <circle cx="{cx}" cy="{cy}" r="42" fill="{t['card2']}" stroke="{t['cyan']}" stroke-width="2">
+  <circle cx="{cx}" cy="{cy}" r="42" fill="{t['card2']}" stroke="{t['orange']}" stroke-width="2">
     <animate attributeName="r" values="40;44;40" dur="4s" repeatCount="indefinite"/>
   </circle>
-  <text x="{cx}" y="{cy - 4}" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="{t['cyan']}">AI + CODE</text>
+  <text x="{cx}" y="{cy - 4}" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="{t['orange']}">AI + CODE</text>
   <text x="{cx}" y="{cy + 12}" text-anchor="middle" class="mono" font-size="9.5" fill="{t['subtext']}">CORE LAB</text>
 
   {''.join(orbits_svg)}
 
-  <!-- Right Matrix Boxes -->
   {b1}
   {b2}
   {b3}
@@ -929,7 +938,6 @@ def build_lang_bars_svg(t: dict[str, str], lang_bytes: dict[str, int]) -> str:
     sorted_langs = sorted(lang_bytes.items(), key=lambda kv: -kv[1])[:6]
     total = sum(v for _, v in sorted_langs) or 1
 
-    # Stacked spectrum bar + animated bars
     stack_rects = []
     sx = 48.0
     bar_w_total = 700.0
@@ -989,7 +997,7 @@ def build_lang_bars_svg(t: dict[str, str], lang_bytes: dict[str, int]) -> str:
 
   <rect width="1200" height="302" rx="20" fill="url(#lbBg)" stroke="{t['border']}" stroke-width="1.5"/>
   <text x="48" y="38" class="sans" font-size="18" font-weight="800" fill="{t['text']}">LANGUAGE TELEMETRY &amp; MULTI-RUNTIME COVERAGE</text>
-  <text x="48" y="56" class="mono" font-size="11" fill="{t['subtext']}">Aggregated byte share across repositories + production client/academic runtimes</text>
+  <text x="48" y="56" class="mono" font-size="11" fill="{t['subtext']}">Distinct TypeScript (Cyan) vs Python (Emerald) • Aggregated byte share + local/client runtimes</text>
 
   <g clip-path="url(#barClip)">{''.join(stack_rects)}</g>
   {''.join(rows_svg)}
@@ -1017,7 +1025,6 @@ def build_project_card_svg(t: dict[str, str], proj: dict[str, Any], idx: int) ->
     line3 = rest_lines[1] if len(rest_lines) > 1 else ""
     stack = proj.get("stack") or []
 
-    # Sparkline points in bottom right box (x=324..410, y=132..166)
     sp = proj.get("sparkline") or [20, 38, 32, 55, 62, 74, 80, 92]
     sp_max = max(sp) or 1
     sp_min = min(sp)
@@ -1074,7 +1081,6 @@ def build_project_card_svg(t: dict[str, str], proj: dict[str, Any], idx: int) ->
   <rect x="1" y="1" width="428" height="218" rx="15" fill="none" stroke="{t['border']}" stroke-width="1.3"/>
   <rect x="16" y="1" width="140" height="3" rx="1.5" fill="{accent}"/>
 
-  <!-- Category & Status -->
   <rect x="18" y="16" width="{int(len(cat)*6.6 + 18)}" height="21" rx="10.5" fill="{t['pillBg']}" stroke="{accent}" stroke-width="0.9" stroke-opacity="0.65"/>
   <text x="{18 + (len(cat)*6.6 + 18)/2:.1f}" y="30" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="{accent}">{esc(cat.upper())}</text>
 
@@ -1084,16 +1090,13 @@ def build_project_card_svg(t: dict[str, str], proj: dict[str, Any], idx: int) ->
   </circle>
   <text x="341" y="30" class="mono" font-size="9.5" font-weight="700" fill="{t['text']}">{esc(status)}</text>
 
-  <!-- Title & Subtitle -->
   <text x="18" y="64" class="sans" font-size="20.5" font-weight="800" fill="{t['text']}">{esc(title)}</text>
   <text x="18" y="84" class="mono" font-size="11.5" font-weight="600" fill="{accent}">{esc(subtitle)}</text>
 
-  <!-- Description (3 clean lines, zero truncation) -->
   <text x="18" y="110" class="sans" font-size="12" fill="{t['subtext']}">{esc(line1)}</text>
   <text x="18" y="128" class="sans" font-size="12" fill="{t['subtext']}">{esc(line2)}</text>
   <text x="18" y="146" class="sans" font-size="12" fill="{t['subtext']}">{esc(line3)}</text>
 
-  <!-- Mini Animated Activity Sparkline -->
   <path d="{sp_d}" fill="none" stroke="{accent}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="160" stroke-dashoffset="0">
     <animate attributeName="stroke-dashoffset" values="160;0" dur="3.5s" begin="{shimmer_delay}" repeatCount="indefinite"/>
   </path>
@@ -1101,7 +1104,6 @@ def build_project_card_svg(t: dict[str, str], proj: dict[str, Any], idx: int) ->
     <animate attributeName="r" values="2.5;4.5;2.5" dur="2s" repeatCount="indefinite"/>
   </circle>
 
-  <!-- Tech Stack Pills -->
   {''.join(pills)}
 </svg>'''
 
@@ -1158,14 +1160,12 @@ def build_radar_svg(t: dict[str, str], topics: list[dict[str, Any]]) -> str:
 
   <rect width="1200" height="268" rx="20" fill="url(#rdBg)" stroke="{t['border']}" stroke-width="1.5"/>
 
-  <!-- Radar Rings & Crosshairs -->
   <circle cx="{rcx}" cy="{rcy}" r="94" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.2"/>
   <circle cx="{rcx}" cy="{rcy}" r="64" fill="none" stroke="{t['grid']}" stroke-width="1" stroke-dasharray="3 4"/>
   <circle cx="{rcx}" cy="{rcy}" r="34" fill="none" stroke="{t['grid']}" stroke-width="1" stroke-dasharray="3 4"/>
   <line x1="{rcx - 94}" y1="{rcy}" x2="{rcx + 94}" y2="{rcy}" stroke="{t['grid']}" stroke-width="1"/>
   <line x1="{rcx}" y1="{rcy - 94}" x2="{rcx}" y2="{rcy + 94}" stroke="{t['grid']}" stroke-width="1"/>
 
-  <!-- Rotating Sonar Beam -->
   <g class="sweep">
     <path d="M {rcx} {rcy} L {rcx + 94} {rcy} A 94 94 0 0 1 {rcx + 66.5} {rcy + 66.5} Z" fill="url(#sweepGrad)"/>
     <line x1="{rcx}" y1="{rcy}" x2="{rcx + 94}" y2="{rcy}" stroke="{t['cyan']}" stroke-width="1.8"/>
@@ -1173,7 +1173,6 @@ def build_radar_svg(t: dict[str, str], topics: list[dict[str, Any]]) -> str:
   <circle cx="{rcx}" cy="{rcy}" r="4" fill="{t['cyan']}"/>
   {''.join(blips)}
 
-  <!-- Right Panel -->
   <text x="348" y="38" class="sans" font-size="18" font-weight="800" fill="{t['text']}">CURIOSITY RADAR — WHAT I AM EXPLORING NEXT</text>
   <text x="348" y="56" class="mono" font-size="11" fill="{t['subtext']}">Continuous student curiosity across AI agents, full-stack systems &amp; cloud architecture</text>
   {''.join(list_rows)}
@@ -1189,9 +1188,9 @@ def build_footer_svg(t: dict[str, str]) -> str:
       <stop offset="100%" stop-color="{t['bg1']}"/>
     </linearGradient>
     <linearGradient id="w1" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{t['cyan']}" stop-opacity="0.32"/>
+      <stop offset="0%" stop-color="{t['orange']}" stop-opacity="0.32"/>
       <stop offset="50%" stop-color="{t['violet']}" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="{t['teal']}" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="{t['cyan']}" stop-opacity="0.32"/>
     </linearGradient>
     <style>
       .mono {{ font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }}
@@ -1216,13 +1215,85 @@ def build_footer_svg(t: dict[str, str]) -> str:
   </g>
   <rect x="1" y="1" width="1198" height="128" rx="17" fill="none" stroke="{t['border']}" stroke-width="1.2"/>
   <text x="600" y="54" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="{t['text']}">BUILT WITH CURIOSITY  •  PEDAMALLU SUBRAMANYA SATVIK  •  HYDERABAD</text>
-  <text x="600" y="76" text-anchor="middle" class="mono" font-size="11" fill="{t['subtext']}">Self-evolving profile powered by Python SVG 3D Engine &amp; GitHub Actions</text>
+  <text x="600" y="76" text-anchor="middle" class="mono" font-size="11" fill="{t['subtext']}">Self-evolving profile powered by Black Hole 3D Engine &amp; GitHub Actions</text>
 </svg>'''
 
 
-# ---------------------------------------------------------------------------
-# Auto-Discover & Categorize Repos for README + 3D Companion Data
-# ---------------------------------------------------------------------------
+def postprocess_3d_contrib_svgs() -> None:
+    """Ensure Python (#22c55e) and TypeScript (#38bdf8) are completely distinct inside profile-3d-contrib SVGs."""
+    contrib_dir = ROOT / "profile-3d-contrib"
+    if not contrib_dir.exists():
+        return
+    for svg_path in contrib_dir.glob("*.svg"):
+        txt = svg_path.read_text(encoding="utf-8", errors="ignore")
+        if "SATVIK_FALLBACK_3D" in txt:
+            continue
+        updated = txt
+        updated = re.sub(r"#3572[aA]5", "#22c55e", updated)
+        updated = re.sub(r"#3178[cC]6", "#38bdf8", updated)
+        if updated != txt:
+            svg_path.write_text(updated, encoding="utf-8")
+
+
+def build_fallback_3d_skyline_svg(t: dict[str, str], weekly_commits: list[int], total_commits: int) -> str:
+    bars = weekly_commits[-20:] if len(weekly_commits) >= 20 else [4, 8, 12, 6, 15, 22, 18, 10, 14, 28, 34, 25, 18, 22, 31, 19, 24, 38, 29, 36]
+    max_v = max(bars) or 1
+    iso_blocks = []
+    origin_x, origin_y = 600, 180
+    for row in range(4):
+        for col in range(14):
+            val = bars[(row * 5 + col) % len(bars)]
+            h = 8 + (val / max_v) * 62
+            ix = origin_x + (col - row) * 24 - 110
+            iy = origin_y + (col + row) * 12 - 50
+            w, d = 18, 9
+            top_col = t["emerald"] if val > max_v * 0.65 else (t["cyan"] if val > max_v * 0.35 else t["violet"])
+            left_col = t["card2"]
+            right_col = t["border"]
+            delay = ((col + row) * 0.14) % 3.0
+            iso_blocks.append(f'''
+    <g opacity="0.92">
+      <polygon points="{ix},{iy-h:.1f} {ix+w},{iy+d-h:.1f} {ix},{iy+2*d-h:.1f} {ix-w},{iy+d-h:.1f}" fill="{top_col}">
+        <animate attributeName="opacity" values="0.72;1;0.72" dur="4s" begin="{delay:.2f}s" repeatCount="indefinite"/>
+      </polygon>
+      <polygon points="{ix-w},{iy+d-h:.1f} {ix},{iy+2*d-h:.1f} {ix},{iy+2*d:.1f} {ix-w},{iy+d:.1f}" fill="{left_col}" stroke="{top_col}" stroke-width="0.6" stroke-opacity="0.45"/>
+      <polygon points="{ix},{iy+2*d-h:.1f} {ix+w},{iy+d-h:.1f} {ix+w},{iy+d:.1f} {ix},{iy+2*d:.1f}" fill="{right_col}" stroke="{top_col}" stroke-width="0.6" stroke-opacity="0.35"/>
+    </g>''')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="100%">
+  <!-- SATVIK_FALLBACK_3D -->
+  <rect width="1200" height="320" rx="20" fill="{t['bg1']}" stroke="{t['border']}" stroke-width="1.5"/>
+  <text x="48" y="40" font-family="sans-serif" font-size="18" font-weight="800" fill="{t['text']}">3D ISOMETRIC CONTRIBUTION SKYLINE</text>
+  <text x="48" y="59" font-family="monospace" font-size="11" fill="{t['subtext']}">{total_commits}+ Annual Contributions • Click to inspect interactive commit counts on hover</text>
+  {''.join(iso_blocks)}
+</svg>'''
+
+
+def build_fallback_snake_svg(t: dict[str, str], weekly_commits: list[int]) -> str:
+    cells = []
+    bars = weekly_commits[-20:] if len(weekly_commits) >= 20 else [4, 8, 12, 6, 15, 22, 18, 10, 14, 28, 34, 25, 18, 22, 31, 19, 24, 38, 29, 36]
+    max_v = max(bars) or 1
+    for r in range(5):
+        for c in range(34):
+            val = bars[(r * 7 + c) % len(bars)]
+            col = t["emerald"] if val > max_v * 0.68 else (t["teal"] if val > max_v * 0.4 else (t["cyan"] if val > max_v * 0.2 else t["pillBg"]))
+            cx = 64 + c * 32
+            cy = 72 + r * 24
+            cells.append(f'<rect x="{cx}" y="{cy}" width="18" height="18" rx="4" fill="{col}" opacity="0.82"/>')
+    snake_path = "M 73 81 L 1129 81 L 1129 105 L 73 105 L 73 129 L 1129 129 L 1129 153 L 73 153 L 73 177 L 1129 177"
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="100%" height="100%">
+  <!-- SATVIK_FALLBACK_SNAKE -->
+  <rect width="1200" height="220" rx="20" fill="{t['bg1']}" stroke="{t['border']}" stroke-width="1.5"/>
+  <text x="64" y="42" font-family="monospace" font-size="13" font-weight="700" fill="{t['text']}">CONTRIBUTION SNAKE ARENA  •  <tspan fill="{t['orange']}">CLICK TO PLAY WITH ARROW KEYS →</tspan></text>
+  {''.join(cells)}
+  <path d="{snake_path}" fill="none" stroke="{t['violet']}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="140 5000">
+    <animate attributeName="stroke-dashoffset" from="5140" to="0" dur="14s" repeatCount="indefinite"/>
+  </path>
+  <circle r="7" fill="{t['amber']}">
+    <animateMotion dur="14s" repeatCount="indefinite" path="{snake_path}"/>
+  </circle>
+</svg>'''
+
+
 def classify_repo(repo: dict[str, Any], flagship_by_repo: dict[str, dict[str, Any]] | None = None) -> str:
     if flagship_by_repo and repo.get("name") in flagship_by_repo:
         cat = (flagship_by_repo[repo["name"]].get("category") or "").lower()
@@ -1289,10 +1360,10 @@ def picture_tag(rel_dark: str, rel_light: str, alt: str, width: str = "100%") ->
 def render_readme(config: dict[str, Any], flagships: list[dict[str, Any]], repos: list[dict[str, Any]], metrics: dict[str, Any]) -> str:
     prof = config["profile"]
     soc = prof["socials"]
+    base_3d = soc["showcase3d"].rstrip("/")
     excludes = set(config.get("excludeRepos", []))
     known_flagship_repos = {p["repoName"] for p in flagships if p.get("repoName")}
 
-    # Build clickable 2-column Bento Grid HTML table (clean centering on GitHub!)
     bento_rows = []
     for i in range(0, len(flagships), 2):
         pair = flagships[i : i + 2]
@@ -1313,7 +1384,6 @@ def render_readme(config: dict[str, Any], flagships: list[dict[str, Any]], repos
         bento_rows.append("<tr>\n" + "\n".join(cells) + "\n</tr>")
     bento_table = "<table>\n" + "\n".join(bento_rows) + "\n</table>"
 
-    # Build Auto-Synced Vault grouped by category
     flagship_by_repo = {p["repoName"]: p for p in flagships if p.get("repoName")}
     desc_overrides = config.get("repoDescriptions", {})
     grouped: dict[str, list[str]] = {"GenAI & Multi-Agent": [], "Full-Stack & SaaS": [], "Backend, Java & Systems": []}
@@ -1367,14 +1437,19 @@ def render_readme(config: dict[str, Any], flagships: list[dict[str, Any]], repos
 
     readme = f'''<div align="center">
 
-<!-- HERO 3D NEURAL PRISM BANNER -->
-{picture_tag("./assets/hero-dark.svg", "./assets/hero-light.svg", "Pedamallu Satvik - 3D Neural Prism Hero Banner")}
+<!-- INTERACTIVE ORANGE BLACK HOLE HERO BANNER -->
+<a href="{esc(base_3d)}/#blackhole">
+{picture_tag("./assets/hero-dark.svg", "./assets/hero-light.svg", "Pedamallu Satvik - Orange-Lit Black Hole Interactive Hero")}
+</a>
 
 <br/>
 
 <!-- ACTION COMMAND BAR -->
-<a href="{esc(soc['showcase3d'])}">
-  <img src="https://img.shields.io/badge/Launch%20Interactive%203D%20Showcase-%E2%9A%A1%20Three.js%20Cosmos-38bdf8?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Interactive 3D Showcase"/>
+<a href="{esc(base_3d)}/">
+  <img src="https://img.shields.io/badge/Interactive%20Black%20Hole%20%26%20Snake%20Lab-%F0%9F%94%A5%20Launch%203D%20Arena-f97316?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Interactive 3D Lab"/>
+</a>
+<a href="{esc(base_3d)}/#snake">
+  <img src="https://img.shields.io/badge/Play%20Contribution%20Snake-%F0%9F%8E%AE%20Arrow%20Keys-22c55e?style=for-the-badge" alt="Play Snake"/>
 </a>
 <a href="{esc(soc['portfolio'])}">
   <img src="https://img.shields.io/badge/Portfolio-glittery--brioche-a855f7?style=for-the-badge&logo=netlify&logoColor=white" alt="Portfolio"/>
@@ -1383,7 +1458,7 @@ def render_readme(config: dict[str, Any], flagships: list[dict[str, Any]], repos
   <img src="https://img.shields.io/badge/LinkedIn-Pedamallu%20Satvik-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
 </a>
 <a href="{esc(soc['email'])}">
-  <img src="https://img.shields.io/badge/Email-satvikramanujam%40gmail.com-22c55e?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
+  <img src="https://img.shields.io/badge/Email-satvikramanujam%40gmail.com-38bdf8?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
 </a>
 <a href="{esc(soc['instagram'])}">
   <img src="https://img.shields.io/badge/Instagram-%40sath__vik____18-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/>
@@ -1404,28 +1479,42 @@ def render_readme(config: dict[str, Any], flagships: list[dict[str, Any]], repos
 
 ---
 
-### ❤️ Coding Heartbeat & Velocity Telemetry
+### ❤️ Synchronized 1-2-3 Coding Heartbeat (`TypeScript ↔ Python ↔ GenAI`)
 
 <div align="center">
-{picture_tag("./assets/heartbeat-dark.svg", "./assets/heartbeat-light.svg", "Coding Heartbeat ECG & Commit Velocity")}
+<a href="{esc(base_3d)}/#heartbeat">
+{picture_tag("./assets/heartbeat-dark.svg", "./assets/heartbeat-light.svg", "1-2-3 Intersecting Coding Heartbeat ECG")}
+</a>
+<br/>
+<sub><i>Click above to open the live interactive 1-2-3 oscilloscope &amp; toggle language channels →</i></sub>
 </div>
 
 ---
 
-### 🧊 3D Isometric Contribution Skyline & Live Commit Snake
+### 🧊 Interactive 3D Isometric Contribution Skyline & Playable Snake Arena
 
 <div align="center">
+<a href="{esc(base_3d)}/#skyline">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-view.svg">
   <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-green-animate.svg">
-  <img src="./assets/heartbeat-dark.svg" alt="3D Isometric Contribution Graph" width="100%">
+  <img src="./profile-3d-contrib/profile-night-view.svg" alt="3D Isometric Contribution Graph" width="100%">
 </picture>
+</a>
+<br/>
+<sub><i>🧊 Distinct colors: TypeScript (Cyan) vs Python (Emerald) • <a href="{esc(base_3d)}/#skyline"><b>Click to hover every 3D pillar &amp; inspect daily commit counts →</b></a></i></sub>
+
 <br/><br/>
+
+<a href="{esc(base_3d)}/#snake">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./dist/github-snake-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./dist/github-snake.svg">
   <img src="./dist/github-snake-dark.svg" alt="GitHub Contribution Snake" width="100%">
 </picture>
+</a>
+<br/>
+<sub><i>🎮 <a href="{esc(base_3d)}/#snake"><b>Click to play the Interactive Arrow-Key Snake Game on my real commit graph →</b></a></i></sub>
 </div>
 
 ---
@@ -1433,7 +1522,9 @@ def render_readme(config: dict[str, Any], flagships: list[dict[str, Any]], repos
 ### ⏳ Journey Timeline — From First Code to 7-Agent AI Swarms
 
 <div align="center">
+<a href="{esc(base_3d)}/#timeline">
 {picture_tag("./assets/timeline-dark.svg", "./assets/timeline-light.svg", "Slow-Motion Engineering Journey Timeline")}
+</a>
 </div>
 
 ---
@@ -1441,9 +1532,13 @@ def render_readme(config: dict[str, Any], flagships: list[dict[str, Any]], repos
 ### 🪐 3D Orbiting Tech Constellation & Language Telemetry
 
 <div align="center">
+<a href="{esc(base_3d)}/#stack">
 {picture_tag("./assets/tech-universe-dark.svg", "./assets/tech-universe-light.svg", "3D Orbiting Tech Stack Constellation")}
+</a>
 <br/><br/>
-{picture_tag("./assets/lang-bars-dark.svg", "./assets/lang-bars-light.svg", "Language Telemetry & Multi-Runtime Breakdown")}
+<a href="{esc(base_3d)}/#skyline">
+{picture_tag("./assets/lang-bars-dark.svg", "./assets/lang-bars-light.svg", "Language Telemetry &amp; Multi-Runtime Breakdown")}
+</a>
 </div>
 
 ---
@@ -1471,75 +1566,20 @@ def render_readme(config: dict[str, Any], flagships: list[dict[str, Any]], repos
 </div>
 
 <p align="center">
-  <sub>⚡ Auto-synced &amp; animated via Python 3D SVG Engine + GitHub Actions • Last generated: <code>{updated_date}</code> • Tag any new repo with <code>featured</code> to auto-promote it into the Bento Grid.</sub>
+  <sub>⚡ Auto-synced &amp; animated via Orange Black Hole 3D Engine + GitHub Actions • Last generated: <code>{updated_date}</code> • Tag any new repo with <code>featured</code> to auto-promote it.</sub>
 </p>
 '''
     return readme
 
 
-def build_fallback_3d_skyline_svg(t: dict[str, str], weekly_commits: list[int], total_commits: int) -> str:
-    # SATVIK_FALLBACK_3D — replaced automatically once github-profile-3d-contrib runs
-    bars = weekly_commits[-20:] if len(weekly_commits) >= 20 else [4, 8, 12, 6, 15, 22, 18, 10, 14, 28, 34, 25, 18, 22, 31, 19, 24, 38, 29, 36]
-    max_v = max(bars) or 1
-    iso_blocks = []
-    origin_x, origin_y = 600, 180
-    # 5 rows x 10 cols isometric contribution towers
-    for row in range(4):
-        for col in range(14):
-            val = bars[(row * 5 + col) % len(bars)]
-            h = 8 + (val / max_v) * 62
-            ix = origin_x + (col - row) * 24 - 110
-            iy = origin_y + (col + row) * 12 - 50
-            w, d = 18, 9
-            top_col = t["emerald"] if val > max_v * 0.65 else (t["cyan"] if val > max_v * 0.35 else t["violet"])
-            left_col = t["card2"]
-            right_col = t["border"]
-            delay = ((col + row) * 0.14) % 3.0
-            iso_blocks.append(f'''
-    <g opacity="0.92">
-      <polygon points="{ix},{iy-h:.1f} {ix+w},{iy+d-h:.1f} {ix},{iy+2*d-h:.1f} {ix-w},{iy+d-h:.1f}" fill="{top_col}">
-        <animate attributeName="opacity" values="0.72;1;0.72" dur="4s" begin="{delay:.2f}s" repeatCount="indefinite"/>
-      </polygon>
-      <polygon points="{ix-w},{iy+d-h:.1f} {ix},{iy+2*d-h:.1f} {ix},{iy+2*d:.1f} {ix-w},{iy+d:.1f}" fill="{left_col}" stroke="{top_col}" stroke-width="0.6" stroke-opacity="0.45"/>
-      <polygon points="{ix},{iy+2*d-h:.1f} {ix+w},{iy+d-h:.1f} {ix+w},{iy+d:.1f} {ix},{iy+2*d:.1f}" fill="{right_col}" stroke="{top_col}" stroke-width="0.6" stroke-opacity="0.35"/>
-    </g>''')
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="100%">
-  <!-- SATVIK_FALLBACK_3D -->
-  <rect width="1200" height="320" rx="20" fill="{t['bg1']}" stroke="{t['border']}" stroke-width="1.5"/>
-  <text x="48" y="40" font-family="sans-serif" font-size="18" font-weight="800" fill="{t['text']}">3D ISOMETRIC CONTRIBUTION SKYLINE</text>
-  <text x="48" y="59" font-family="monospace" font-size="11" fill="{t['subtext']}">{total_commits}+ Annual Contributions • Auto-rendered into 3D isometric terrain via GitHub Actions</text>
-  {''.join(iso_blocks)}
-</svg>'''
-
-
-def build_fallback_snake_svg(t: dict[str, str], weekly_commits: list[int]) -> str:
-    # SATVIK_FALLBACK_SNAKE — replaced automatically once Platane/snk runs
-    cells = []
-    bars = weekly_commits[-20:] if len(weekly_commits) >= 20 else [4, 8, 12, 6, 15, 22, 18, 10, 14, 28, 34, 25, 18, 22, 31, 19, 24, 38, 29, 36]
-    max_v = max(bars) or 1
-    for r in range(5):
-        for c in range(34):
-            val = bars[(r * 7 + c) % len(bars)]
-            col = t["emerald"] if val > max_v * 0.68 else (t["teal"] if val > max_v * 0.4 else (t["cyan"] if val > max_v * 0.2 else t["pillBg"]))
-            cx = 64 + c * 32
-            cy = 72 + r * 24
-            cells.append(f'<rect x="{cx}" y="{cy}" width="18" height="18" rx="4" fill="{col}" opacity="0.82"/>')
-    snake_path = "M 73 81 L 1129 81 L 1129 105 L 73 105 L 73 129 L 1129 129 L 1129 153 L 73 153 L 73 177 L 1129 177"
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="100%" height="100%">
-  <!-- SATVIK_FALLBACK_SNAKE -->
-  <rect width="1200" height="220" rx="20" fill="{t['bg1']}" stroke="{t['border']}" stroke-width="1.5"/>
-  <text x="64" y="42" font-family="monospace" font-size="13" font-weight="700" fill="{t['text']}">CONTRIBUTION SNAKE ENGINE  •  <tspan fill="{t['emerald']}">ACTIVE</tspan></text>
-  {''.join(cells)}
-  <path d="{snake_path}" fill="none" stroke="{t['violet']}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="140 5000">
-    <animate attributeName="stroke-dashoffset" from="5140" to="0" dur="14s" repeatCount="indefinite"/>
-  </path>
-  <circle r="7" fill="{t['amber']}">
-    <animateMotion dur="14s" repeatCount="indefinite" path="{snake_path}"/>
-  </circle>
-</svg>'''
-
-
-def write_docs_data(config: dict[str, Any], flagships: list[dict[str, Any]], repos: list[dict[str, Any]], lang_bytes: dict[str, int], metrics: dict[str, Any]) -> None:
+def write_docs_data(
+    config: dict[str, Any],
+    flagships: list[dict[str, Any]],
+    repos: list[dict[str, Any]],
+    lang_bytes: dict[str, int],
+    metrics: dict[str, Any],
+    daily_contributions: list[dict[str, Any]],
+) -> None:
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     excludes = set(config.get("excludeRepos", []))
     flagship_by_repo = {p["repoName"]: p for p in flagships if p.get("repoName")}
@@ -1547,7 +1587,9 @@ def write_docs_data(config: dict[str, Any], flagships: list[dict[str, Any]], rep
     public_list = [
         {
             "name": r["name"],
-            "description": (r.get("description") or "").strip() or (flagship_by_repo.get(r["name"], {}).get("description") or "").strip() or desc_overrides.get(r["name"], "Engineering repository"),
+            "description": (r.get("description") or "").strip()
+            or (flagship_by_repo.get(r["name"], {}).get("description") or "").strip()
+            or desc_overrides.get(r["name"], "Engineering repository"),
             "url": r["url"],
             "homepage": r.get("homepage") or "",
             "language": r.get("primary_lang") or "Code",
@@ -1570,6 +1612,7 @@ def write_docs_data(config: dict[str, Any], flagships: list[dict[str, Any]], rep
             {"name": k, "bytes": v, "color": LANG_COLORS.get(k, "#38bdf8")}
             for k, v in sorted(lang_bytes.items(), key=lambda kv: -kv[1])[:8]
         ],
+        "dailyContributions": daily_contributions,
         "repositories": public_list,
     }
     (DOCS_DIR / "data.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
@@ -1578,7 +1621,13 @@ def write_docs_data(config: dict[str, Any], flagships: list[dict[str, Any]], rep
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--offline", action="store_true", help="Use cached GitHub snapshot without network calls")
+    parser.add_argument("--postprocess-only", action="store_true", help="Only re-color profile-3d-contrib SVGs")
     args = parser.parse_args()
+
+    if args.postprocess_only:
+        postprocess_3d_contrib_svgs()
+        print("Post-processed 3D contribution SVG colors (TypeScript=#38bdf8, Python=#22c55e).")
+        return
 
     config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     username = config["profile"]["username"]
@@ -1612,7 +1661,6 @@ def main() -> None:
         for idx, proj in enumerate(flagships):
             (CARDS_DIR / f"card-{proj['id']}-{theme_name}.svg").write_text(build_project_card_svg(theme, proj, idx), encoding="utf-8")
 
-    # Seed fallback 3D isometric skyline & snake SVGs if official workflow hasn't overwritten them yet
     skyline_dir = ROOT / "profile-3d-contrib"
     dist_dir = ROOT / "dist"
     skyline_dir.mkdir(parents=True, exist_ok=True)
@@ -1626,9 +1674,10 @@ def main() -> None:
         if not fp.exists() or "SATVIK_FALLBACK_SNAKE" in fp.read_text(encoding="utf-8", errors="ignore"):
             fp.write_text(build_fallback_snake_svg(THEMES[tname], gh_data.get("weekly_commits", [])), encoding="utf-8")
 
+    postprocess_3d_contrib_svgs()
     readme_text = render_readme(config, flagships, repos, metrics)
     README_PATH.write_text(readme_text, encoding="utf-8")
-    write_docs_data(config, flagships, repos, lang_bytes, metrics)
+    write_docs_data(config, flagships, repos, lang_bytes, metrics, gh_data.get("daily_contributions", []))
     print(f"Generated all dark/light SVGs ({len(flagships)} flagship cards), README.md, and docs/data.json.")
 
 
