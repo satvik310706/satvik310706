@@ -275,26 +275,26 @@
   "techUniverse": {
     "genai": [
       "LangChain", "LangGraph", "LangSmith", "DSPy",
-      "CrewAI", "Google Gemini", "FAISS", "ChromaDB",
-      "MCP Protocol", "DeepEval", "Unsloth / PyTorch", "Ollama"
+      "FastMCP", "MCP Protocol", "CrewAI", "Gemini API",
+      "Groq API", "FAISS", "ChromaDB", "DeepEval", "Ollama"
     ],
     "fullstack": [
-      "Angular 21", "FastAPI", "Next.js 16", "React 19",
-      "TypeScript", "Python", "Spring Boot", "Flutter / Dart",
-      "Node / Express", "Java", "C++ (DSA)", "Tailwind / GSAP"
+      "FastAPI", "Pydantic v2", "SQLModel", "Angular 21",
+      "Next.js 16", "React 19", "TypeScript", "Python",
+      "Flutter / Dart", "Node / Express", "Flask", "C++ (DSA)"
     ],
     "cloudAndData": [
-      "AWS", "Docker", "Vercel", "Render",
-      "Cloudflare R2", "Netlify", "GitHub Actions", "PostgreSQL / Prisma",
-      "MongoDB", "Upstash Redis", "Neo4j / DynamoDB", "gRPC / Protobuf"
+      "AWS", "Docker", "Docker Compose", "Vercel",
+      "Render", "Cloudflare R2", "GitHub Actions", "PostgreSQL / Prisma",
+      "MongoDB", "Redis / Celery", "Neo4j / DynamoDB", "gRPC / Protobuf"
     ]
   },
   "curiosityTopics": [
     { "label": "Agentic Workflows (LangGraph & DSPy)", "angle": 35, "dist": 0.72, "color": "#38bdf8" },
-    { "label": "MCP Tool Swarms & Memory", "angle": 110, "dist": 0.58, "color": "#a855f7" },
+    { "label": "FastMCP Tools, Swarms & Memory", "angle": 110, "dist": 0.58, "color": "#a855f7" },
     { "label": "LLM Eval & Observability (LangSmith)", "angle": 195, "dist": 0.80, "color": "#22c55e" },
     { "label": "Distributed Cloud & gRPC Systems", "angle": 270, "dist": 0.65, "color": "#f59e0b" },
-    { "label": "High-Scale Angular & FastAPI", "angle": 325, "dist": 0.48, "color": "#ec4899" }
+    { "label": "High-Scale FastAPI & Angular", "angle": 325, "dist": 0.48, "color": "#ec4899" }
   ],
   "technicalSkills": [
     {
@@ -317,39 +317,30 @@
     },
     {
       "id": "backend",
-      "category": "Backend Development",
-      "short": "Backend",
+      "category": "FastAPI & Backend Engineering",
+      "short": "FastAPI & Backend",
       "icon": "server",
       "color": "#22c55e",
-      "summary": "Async REST APIs, authentication, RBAC, and service integrations.",
-      "items": ["Python FastAPI", "Flask", "Node.js", "RESTful API Development", "JWT Authentication", "Role-Based Access Control", "API Integration"]
+      "summary": "High-throughput async APIs, auth, validation, queues & integrations.",
+      "items": ["Python FastAPI", "AsyncIO & Uvicorn", "Pydantic v2 Validation", "Dependency Injection", "SQLModel / SQLAlchemy", "RESTful API Development", "JWT Authentication", "Role-Based Access Control", "Webhooks & Idempotency", "OpenAPI / Swagger", "API Integration", "Flask", "Node.js"]
     },
     {
-      "id": "java-backend",
-      "category": "Java Backend Technologies",
-      "short": "Java Backend",
-      "icon": "coffee",
+      "id": "agentic-mcp",
+      "category": "LangChain, Agents & FastMCP",
+      "short": "Agents & FastMCP",
+      "icon": "network",
       "color": "#f97316",
-      "summary": "Object-oriented backend foundations with Java and Spring.",
-      "items": ["Java", "Spring Boot fundamentals", "Spring MVC", "Spring Data JPA concepts", "Hibernate concepts"]
-    },
-    {
-      "id": "databases",
-      "category": "Databases",
-      "short": "Databases",
-      "icon": "database",
-      "color": "#a855f7",
-      "summary": "Relational, document, and in-memory data modeling & querying.",
-      "items": ["MongoDB", "PostgreSQL", "MySQL", "Redis fundamentals", "Database Design", "SQL Queries", "Database Normalization"]
+      "summary": "Stateful multi-agent orchestration, MCP servers, tracing & evals.",
+      "items": ["LangChain", "LangGraph", "LangSmith", "DSPy", "FastMCP", "MCP (Model Context Protocol)", "AI Agents", "Multi-Agent Workflows", "Tool Calling", "Human-in-the-Loop (HITL)", "Agent Memory & Checkpointing", "CrewAI", "LLM Evaluation (DeepEval)"]
     },
     {
       "id": "ai-genai",
-      "category": "AI & Generative AI",
-      "short": "AI & GenAI",
+      "category": "AI & LLM Engineering",
+      "short": "AI & LLMs",
       "icon": "sparkles",
       "color": "#2dd4bf",
-      "summary": "LLM apps, agent workflows, RAG pipelines, and vector search.",
-      "items": ["Generative AI", "Large Language Models (LLMs)", "Prompt Engineering", "LangChain", "LangGraph", "DSPy", "RAG", "AI Agents", "MCP", "Gemini API", "Groq API", "Hugging Face", "Embeddings", "Vector Databases (ChromaDB, FAISS)"]
+      "summary": "LLM applications, hybrid RAG pipelines, embeddings & vector search.",
+      "items": ["Generative AI", "Large Language Models (LLMs)", "Prompt Engineering", "RAG", "Hybrid RAG (BM25 + Vector)", "Embeddings", "Vector Databases (ChromaDB, FAISS)", "Gemini API", "Groq API", "Hugging Face", "Structured JSON Outputs", "Ollama"]
     },
     {
       "id": "devops-cloud",
@@ -361,13 +352,22 @@
       "items": ["Docker", "Docker Compose", "Git", "GitHub", "GitLab", "CI/CD fundamentals", "Linux", "Ubuntu", "WSL2", "Render", "Vercel"]
     },
     {
-      "id": "distributed",
-      "category": "Distributed Systems",
-      "short": "Distributed",
-      "icon": "network",
-      "color": "#f59e0b",
-      "summary": "Async task queues, messaging concepts, and service architecture.",
-      "items": ["Microservices Architecture fundamentals", "Apache Kafka concepts", "Event-Driven Architecture", "Redis and Celery fundamentals"]
+      "id": "databases",
+      "category": "Databases",
+      "short": "Databases",
+      "icon": "database",
+      "color": "#a855f7",
+      "summary": "Relational, document, and in-memory data modeling & querying.",
+      "items": ["MongoDB", "PostgreSQL", "MySQL", "Redis fundamentals", "Database Design", "SQL Queries", "Database Normalization"]
+    },
+    {
+      "id": "core-cs",
+      "category": "Core Computer Science",
+      "short": "Core CS",
+      "icon": "cpu",
+      "color": "#818cf8",
+      "summary": "Foundations in algorithms, systems, OOP, and software design.",
+      "items": ["Data Structures and Algorithms", "Object-Oriented Programming", "DBMS", "Operating Systems", "Computer Networks", "SOLID Principles", "Design Patterns", "Low-Level Design"]
     },
     {
       "id": "data-analysis",
@@ -379,13 +379,13 @@
       "items": ["Pandas", "NumPy", "Matplotlib", "Tkinter", "Excel", "CSV Processing", "Data Visualization"]
     },
     {
-      "id": "core-cs",
-      "category": "Core Computer Science",
-      "short": "Core CS",
-      "icon": "cpu",
-      "color": "#818cf8",
-      "summary": "Foundations in algorithms, systems, OOP, and software design.",
-      "items": ["Data Structures and Algorithms", "Object-Oriented Programming", "DBMS", "Operating Systems", "Computer Networks", "SOLID Principles", "Design Patterns", "Low-Level Design"]
+      "id": "distributed",
+      "category": "Distributed Systems",
+      "short": "Distributed",
+      "icon": "layers",
+      "color": "#f59e0b",
+      "summary": "Async task queues, messaging concepts, and service architecture.",
+      "items": ["Microservices Architecture fundamentals", "Apache Kafka concepts", "Event-Driven Architecture", "Redis and Celery fundamentals"]
     }
   ]
 }

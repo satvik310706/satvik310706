@@ -135,9 +135,9 @@
         <animate attributeName="opacity" values="0.00;0.16;0.32;0.48;0.64;0.80;0.96;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;0.89;0.77;0.64;0.51;0.38;0.26;0.13;0.00" keyTimes="0.000;0.036;0.071;0.107;0.143;0.179;0.214;0.250;0.286;0.321;0.357;0.393;0.429;0.464;0.500;0.536;0.571;0.607;0.643;0.679;0.714;0.750;0.786;0.821;0.857;0.893;0.929;0.964;1.000" dur="16.0s" begin="-4.0s" repeatCount="indefinite"/>
         <g>
           <animateTransform attributeName="transform" type="scale" values="1.00;0.99;0.98;0.96;0.94;0.92;0.90;0.88;0.86;0.84;0.81;0.79;0.76;0.73;0.71;0.68;0.65;0.62;0.59;0.57;0.54;0.50;0.47;0.44;0.41;0.38;0.35;0.31;0.28" keyTimes="0.000;0.036;0.071;0.107;0.143;0.179;0.214;0.250;0.286;0.321;0.357;0.393;0.429;0.464;0.500;0.536;0.571;0.607;0.643;0.679;0.714;0.750;0.786;0.821;0.857;0.893;0.929;0.964;1.000" dur="16.0s" begin="-4.0s" repeatCount="indefinite"/>
-          <rect x="-40.0" y="-10" width="80.0" height="20" rx="10" fill="#0f172a" stroke="#facc15" stroke-width="1.2"/>
-          <circle cx="-32.0" cy="0" r="2.5" fill="#facc15"/>
-          <text x="4" y="3.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#f8fafc">JavaScript</text>
+          <rect x="-30.4" y="-10" width="60.8" height="20" rx="10" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.2"/>
+          <circle cx="-22.4" cy="0" r="2.5" fill="#2dd4bf"/>
+          <text x="4" y="3.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#f8fafc">FastAPI</text>
         </g>
       </g>
       <g opacity="0">
@@ -145,9 +145,9 @@
         <animate attributeName="opacity" values="0.00;0.16;0.32;0.48;0.64;0.80;0.96;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;0.89;0.77;0.64;0.51;0.38;0.26;0.13;0.00" keyTimes="0.000;0.036;0.071;0.107;0.143;0.179;0.214;0.250;0.286;0.321;0.357;0.393;0.429;0.464;0.500;0.536;0.571;0.607;0.643;0.679;0.714;0.750;0.786;0.821;0.857;0.893;0.929;0.964;1.000" dur="16.0s" begin="-6.0s" repeatCount="indefinite"/>
         <g>
           <animateTransform attributeName="transform" type="scale" values="1.00;0.99;0.98;0.96;0.94;0.92;0.90;0.88;0.86;0.84;0.81;0.79;0.76;0.73;0.71;0.68;0.65;0.62;0.59;0.57;0.54;0.50;0.47;0.44;0.41;0.38;0.35;0.31;0.28" keyTimes="0.000;0.036;0.071;0.107;0.143;0.179;0.214;0.250;0.286;0.321;0.357;0.393;0.429;0.464;0.500;0.536;0.571;0.607;0.643;0.679;0.714;0.750;0.786;0.821;0.857;0.893;0.929;0.964;1.000" dur="16.0s" begin="-6.0s" repeatCount="indefinite"/>
-          <rect x="-36.8" y="-10" width="73.6" height="20" rx="10" fill="#0f172a" stroke="#fb923c" stroke-width="1.2"/>
-          <circle cx="-28.8" cy="0" r="2.5" fill="#fb923c"/>
-          <text x="4" y="3.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#f8fafc">LangGraph</text>
+          <rect x="-36.8" y="-10" width="73.6" height="20" rx="10" fill="#0f172a" stroke="#facc15" stroke-width="1.2"/>
+          <circle cx="-28.8" cy="0" r="2.5" fill="#facc15"/>
+          <text x="4" y="3.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#f8fafc">LangChain</text>
         </g>
       </g>
       <g opacity="0">
@@ -155,9 +155,9 @@
         <animate attributeName="opacity" values="0.00;0.16;0.32;0.48;0.64;0.80;0.96;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;0.89;0.77;0.64;0.51;0.38;0.26;0.13;0.00" keyTimes="0.000;0.036;0.071;0.107;0.143;0.179;0.214;0.250;0.286;0.321;0.357;0.393;0.429;0.464;0.500;0.536;0.571;0.607;0.643;0.679;0.714;0.750;0.786;0.821;0.857;0.893;0.929;0.964;1.000" dur="16.0s" begin="-8.0s" repeatCount="indefinite"/>
         <g>
           <animateTransform attributeName="transform" type="scale" values="1.00;0.99;0.98;0.96;0.94;0.92;0.90;0.88;0.86;0.84;0.81;0.79;0.76;0.73;0.71;0.68;0.65;0.62;0.59;0.57;0.54;0.50;0.47;0.44;0.41;0.38;0.35;0.31;0.28" keyTimes="0.000;0.036;0.071;0.107;0.143;0.179;0.214;0.250;0.286;0.321;0.357;0.393;0.429;0.464;0.500;0.536;0.571;0.607;0.643;0.679;0.714;0.750;0.786;0.821;0.857;0.893;0.929;0.964;1.000" dur="16.0s" begin="-8.0s" repeatCount="indefinite"/>
-          <rect x="-30.4" y="-10" width="60.8" height="20" rx="10" fill="#0f172a" stroke="#f43f5e" stroke-width="1.2"/>
-          <circle cx="-22.4" cy="0" r="2.5" fill="#f43f5e"/>
-          <text x="4" y="3.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#f8fafc">Angular</text>
+          <rect x="-36.8" y="-10" width="73.6" height="20" rx="10" fill="#0f172a" stroke="#fb923c" stroke-width="1.2"/>
+          <circle cx="-28.8" cy="0" r="2.5" fill="#fb923c"/>
+          <text x="4" y="3.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#f8fafc">LangGraph</text>
         </g>
       </g>
       <g opacity="0">
@@ -165,9 +165,9 @@
         <animate attributeName="opacity" values="0.00;0.16;0.32;0.48;0.64;0.80;0.96;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;0.89;0.77;0.64;0.51;0.38;0.26;0.13;0.00" keyTimes="0.000;0.036;0.071;0.107;0.143;0.179;0.214;0.250;0.286;0.321;0.357;0.393;0.429;0.464;0.500;0.536;0.571;0.607;0.643;0.679;0.714;0.750;0.786;0.821;0.857;0.893;0.929;0.964;1.000" dur="16.0s" begin="-10.0s" repeatCount="indefinite"/>
         <g>
           <animateTransform attributeName="transform" type="scale" values="1.00;0.99;0.98;0.96;0.94;0.92;0.90;0.88;0.86;0.84;0.81;0.79;0.76;0.73;0.71;0.68;0.65;0.62;0.59;0.57;0.54;0.50;0.47;0.44;0.41;0.38;0.35;0.31;0.28" keyTimes="0.000;0.036;0.071;0.107;0.143;0.179;0.214;0.250;0.286;0.321;0.357;0.393;0.429;0.464;0.500;0.536;0.571;0.607;0.643;0.679;0.714;0.750;0.786;0.821;0.857;0.893;0.929;0.964;1.000" dur="16.0s" begin="-10.0s" repeatCount="indefinite"/>
-          <rect x="-30.4" y="-10" width="60.8" height="20" rx="10" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.2"/>
-          <circle cx="-22.4" cy="0" r="2.5" fill="#2dd4bf"/>
-          <text x="4" y="3.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#f8fafc">FastAPI</text>
+          <rect x="-30.4" y="-10" width="60.8" height="20" rx="10" fill="#0f172a" stroke="#a855f7" stroke-width="1.2"/>
+          <circle cx="-22.4" cy="0" r="2.5" fill="#a855f7"/>
+          <text x="4" y="3.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#f8fafc">FastMCP</text>
         </g>
       </g>
       <g opacity="0">
@@ -175,9 +175,9 @@
         <animate attributeName="opacity" values="0.00;0.16;0.32;0.48;0.64;0.80;0.96;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;1.00;0.89;0.77;0.64;0.51;0.38;0.26;0.13;0.00" keyTimes="0.000;0.036;0.071;0.107;0.143;0.179;0.214;0.250;0.286;0.321;0.357;0.393;0.429;0.464;0.500;0.536;0.571;0.607;0.643;0.679;0.714;0.750;0.786;0.821;0.857;0.893;0.929;0.964;1.000" dur="16.0s" begin="-12.0s" repeatCount="indefinite"/>
         <g>
           <animateTransform attributeName="transform" type="scale" values="1.00;0.99;0.98;0.96;0.94;0.92;0.90;0.88;0.86;0.84;0.81;0.79;0.76;0.73;0.71;0.68;0.65;0.62;0.59;0.57;0.54;0.50;0.47;0.44;0.41;0.38;0.35;0.31;0.28" keyTimes="0.000;0.036;0.071;0.107;0.143;0.179;0.214;0.250;0.286;0.321;0.357;0.393;0.429;0.464;0.500;0.536;0.571;0.607;0.643;0.679;0.714;0.750;0.786;0.821;0.857;0.893;0.929;0.964;1.000" dur="16.0s" begin="-12.0s" repeatCount="indefinite"/>
-          <rect x="-28.0" y="-10" width="56.0" height="20" rx="10" fill="#0f172a" stroke="#a855f7" stroke-width="1.2"/>
-          <circle cx="-20.0" cy="0" r="2.5" fill="#a855f7"/>
-          <text x="4" y="3.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#f8fafc">DSPy</text>
+          <rect x="-30.4" y="-10" width="60.8" height="20" rx="10" fill="#0f172a" stroke="#f43f5e" stroke-width="1.2"/>
+          <circle cx="-22.4" cy="0" r="2.5" fill="#f43f5e"/>
+          <text x="4" y="3.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#f8fafc">Angular</text>
         </g>
       </g>
       <g opacity="0">
@@ -187,7 +187,7 @@
           <animateTransform attributeName="transform" type="scale" values="1.00;0.99;0.98;0.96;0.94;0.92;0.90;0.88;0.86;0.84;0.81;0.79;0.76;0.73;0.71;0.68;0.65;0.62;0.59;0.57;0.54;0.50;0.47;0.44;0.41;0.38;0.35;0.31;0.28" keyTimes="0.000;0.036;0.071;0.107;0.143;0.179;0.214;0.250;0.286;0.321;0.357;0.393;0.429;0.464;0.500;0.536;0.571;0.607;0.643;0.679;0.714;0.750;0.786;0.821;0.857;0.893;0.929;0.964;1.000" dur="16.0s" begin="-14.0s" repeatCount="indefinite"/>
           <rect x="-28.0" y="-10" width="56.0" height="20" rx="10" fill="#0f172a" stroke="#06b6d4" stroke-width="1.2"/>
           <circle cx="-20.0" cy="0" r="2.5" fill="#06b6d4"/>
-          <text x="4" y="3.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#f8fafc">Docker</text>
+          <text x="4" y="3.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#f8fafc">DSPy</text>
         </g>
       </g>
   </g>
@@ -213,10 +213,10 @@
   <!-- Animated Cycling Focus Strip -->
   <rect x="48" y="194" width="676" height="36" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
   <g class="cycle-1">
-    <text x="64" y="216.5" class="mono" font-size="11.8" fill="#38bdf8">Currently: <tspan fill="#f8fafc">Angular &amp; FastAPI Intern — Production APIs, Auth &amp; Dashboards</tspan></text>
+    <text x="64" y="216.5" class="mono" font-size="11.8" fill="#38bdf8">Currently: <tspan fill="#f8fafc">FastAPI &amp; Angular Intern — Async APIs, Auth &amp; Dashboards</tspan></text>
   </g>
   <g class="cycle-2">
-    <text x="64" y="216.5" class="mono" font-size="11.8" fill="#f97316">Exploring: <tspan fill="#f8fafc">LangGraph · DSPy · MCP · AI Agents · Hybrid RAG &amp; Evaluation</tspan></text>
+    <text x="64" y="216.5" class="mono" font-size="11.8" fill="#f97316">Exploring: <tspan fill="#f8fafc">LangChain · LangGraph · FastMCP · DSPy · Hybrid RAG &amp; Evals</tspan></text>
   </g>
   <g class="cycle-3">
     <text x="64" y="216.5" class="mono" font-size="11.8" fill="#22c55e">Shipped: <tspan fill="#f8fafc">TSport · Telangana Boat · Poornami Hotels · MyHostel · Om Naturals</tspan></text>
@@ -242,7 +242,7 @@
     <rect x="516" y="0" width="160" height="86" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
     <text x="532" y="22" class="mono" font-size="10" font-weight="600" fill="#64748b">SKILL DOMAINS</text>
     <text x="532" y="51" class="sans" font-size="25" font-weight="800" fill="#f97316">10</text>
-    <text x="532" y="72" class="mono" font-size="10.2" fill="#94a3b8">77 Skills &amp; Tools</text>
+    <text x="532" y="72" class="mono" font-size="10.2" fill="#94a3b8">89 Skills &amp; Tools</text>
   </g>
 
   <rect x="56" y="343" width="160" height="2" rx="1" fill="#f97316" class="scanline"/>

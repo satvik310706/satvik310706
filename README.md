@@ -41,8 +41,8 @@
 
 - 🎓 **BSc Computer Science @ BITS Pilani** (`2024 – Present`) & Full-Stack Engineering @ **NIAT**, Hyderabad
 - 💼 **Full-Stack Developer Intern — Angular & FastAPI** — shipped production dashboards, auth systems, async APIs & real-world client commerce platforms
-- 🧠 **Generative AI & Agents** — building multi-agent workflows, RAG systems & evaluation pipelines with **LangChain, LangGraph, DSPy, MCP, ChromaDB, FAISS, Gemini & Groq**
-- ☁️ **Full-Stack, Backend & Cloud** — working across **Angular, React, Next.js, FastAPI, Flask, Node.js, Spring Boot, PostgreSQL, MongoDB, MySQL, Redis, Docker, Linux, Render & Vercel**
+- 🧠 **Generative AI, Agents & FastMCP** — building stateful multi-agent workflows, MCP tool servers, hybrid RAG & evaluation pipelines with **LangChain, LangGraph, LangSmith, DSPy, FastMCP, MCP, CrewAI, ChromaDB, FAISS, Gemini & Groq**
+- ☁️ **FastAPI Backend, Full-Stack & Cloud** — architecting async APIs & apps across **Python FastAPI, Pydantic v2, SQLModel, Celery, Flask, Node.js, Angular, React, Next.js, PostgreSQL, MongoDB, MySQL, Redis, Docker, Linux, Render & Vercel**
 
 ---
 
@@ -63,27 +63,27 @@
 <br/>
 
 <details>
-<summary><b>📋 View Full Technical Skills List (10 Categories · 77 Skills) — Click to Expand</b></summary>
+<summary><b>📋 View Full Technical Skills List (10 Categories · 89 Skills) — Click to Expand</b></summary>
 
 **Programming Languages:** Python, C++, JavaScript, TypeScript, SQL, HTML5, CSS3.
 
 **Frontend Development:** Angular, React, Next.js, Bootstrap, Responsive Web Design, Component-Based Development, UI Integration.
 
-**Backend Development:** Python FastAPI, Flask, Node.js, RESTful API Development, JWT Authentication, Role-Based Access Control, API Integration.
+**FastAPI & Backend Engineering:** Python FastAPI, AsyncIO & Uvicorn, Pydantic v2 Validation, Dependency Injection, SQLModel / SQLAlchemy, RESTful API Development, JWT Authentication, Role-Based Access Control, Webhooks & Idempotency, OpenAPI / Swagger, API Integration, Flask, Node.js.
 
-**Java Backend Technologies:** Java, Spring Boot fundamentals, Spring MVC, Spring Data JPA concepts, Hibernate concepts.
+**LangChain, Agents & FastMCP:** LangChain, LangGraph, LangSmith, DSPy, FastMCP, MCP (Model Context Protocol), AI Agents, Multi-Agent Workflows, Tool Calling, Human-in-the-Loop (HITL), Agent Memory & Checkpointing, CrewAI, LLM Evaluation (DeepEval).
 
-**Databases:** MongoDB, PostgreSQL, MySQL, Redis fundamentals, Database Design, SQL Queries, Database Normalization.
-
-**AI & Generative AI:** Generative AI, Large Language Models (LLMs), Prompt Engineering, LangChain, LangGraph, DSPy, RAG, AI Agents, MCP, Gemini API, Groq API, Hugging Face, Embeddings, Vector Databases (ChromaDB, FAISS).
+**AI & LLM Engineering:** Generative AI, Large Language Models (LLMs), Prompt Engineering, RAG, Hybrid RAG (BM25 + Vector), Embeddings, Vector Databases (ChromaDB, FAISS), Gemini API, Groq API, Hugging Face, Structured JSON Outputs, Ollama.
 
 **DevOps & Cloud:** Docker, Docker Compose, Git, GitHub, GitLab, CI/CD fundamentals, Linux, Ubuntu, WSL2, Render, Vercel.
 
-**Distributed Systems:** Microservices Architecture fundamentals, Apache Kafka concepts, Event-Driven Architecture, Redis and Celery fundamentals.
+**Databases:** MongoDB, PostgreSQL, MySQL, Redis fundamentals, Database Design, SQL Queries, Database Normalization.
+
+**Core Computer Science:** Data Structures and Algorithms, Object-Oriented Programming, DBMS, Operating Systems, Computer Networks, SOLID Principles, Design Patterns, Low-Level Design.
 
 **Data Analysis & Visualization:** Pandas, NumPy, Matplotlib, Tkinter, Excel, CSV Processing, Data Visualization.
 
-**Core Computer Science:** Data Structures and Algorithms, Object-Oriented Programming, DBMS, Operating Systems, Computer Networks, SOLID Principles, Design Patterns, Low-Level Design.
+**Distributed Systems:** Microservices Architecture fundamentals, Apache Kafka concepts, Event-Driven Architecture, Redis and Celery fundamentals.
 
 </details>
 
@@ -218,7 +218,7 @@
 - **[CareerMorph1](https://github.com/satvik310706/CareerMorph1)** — `Multi` ⭐ 1  
   _A career-focused platform to build resumes, gain insights, and explore personalized growth opportunities._
 
-#### ⚙️ Backend APIs, Java & Core Engineering
+#### ⚙️ Backend APIs & Core Engineering
 - **[library-management](https://github.com/satvik310706/library-management)** — `Java` ⭐ 1  
   _Java Spring Boot 3.5 Maven backend for library catalog & circulation management._
 - **[analytics-api](https://github.com/satvik310706/analytics-api)** — `Jupyter Notebook`   
@@ -302,5 +302,5 @@
 </div>
 
 <p align="center">
-  <sub>Pedamallu Satvik • Profile synced automatically via GitHub Actions • Last updated: <code>2026-12-22 09:24 UTC</code> • Tag any repository with <code>featured</code> to showcase it.</sub>
+  <sub>Pedamallu Satvik • Profile synced automatically via GitHub Actions • Last updated: <code>2026-12-22 09:26 UTC</code> • Tag any repository with <code>featured</code> to showcase it.</sub>
 </p>

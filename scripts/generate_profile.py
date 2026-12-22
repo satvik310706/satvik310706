@@ -354,12 +354,12 @@ def build_blackhole_elements(cx: float, cy: float, t: dict[str, str]) -> str:
     tech_stream = [
         ("TypeScript", "#38bdf8"),
         ("Python", "#22c55e"),
-        ("JavaScript", "#facc15"),
-        ("LangGraph", "#fb923c"),
-        ("Angular", "#f43f5e"),
         ("FastAPI", "#2dd4bf"),
-        ("DSPy", "#a855f7"),
-        ("Docker", "#06b6d4"),
+        ("LangChain", "#facc15"),
+        ("LangGraph", "#fb923c"),
+        ("FastMCP", "#a855f7"),
+        ("Angular", "#f43f5e"),
+        ("DSPy", "#06b6d4"),
     ]
     dur = 16.0
 
@@ -561,10 +561,10 @@ def build_hero_svg(t: dict[str, str], profile: dict[str, Any], metrics: dict[str
   <!-- Animated Cycling Focus Strip -->
   <rect x="48" y="194" width="676" height="36" rx="10" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
   <g class="cycle-1">
-    <text x="64" y="216.5" class="mono" font-size="11.8" fill="{t['cyan']}">Currently: <tspan fill="{t['text']}">Angular &amp; FastAPI Intern — Production APIs, Auth &amp; Dashboards</tspan></text>
+    <text x="64" y="216.5" class="mono" font-size="11.8" fill="{t['cyan']}">Currently: <tspan fill="{t['text']}">FastAPI &amp; Angular Intern — Async APIs, Auth &amp; Dashboards</tspan></text>
   </g>
   <g class="cycle-2">
-    <text x="64" y="216.5" class="mono" font-size="11.8" fill="{t['orange']}">Exploring: <tspan fill="{t['text']}">LangGraph · DSPy · MCP · AI Agents · Hybrid RAG &amp; Evaluation</tspan></text>
+    <text x="64" y="216.5" class="mono" font-size="11.8" fill="{t['orange']}">Exploring: <tspan fill="{t['text']}">LangChain · LangGraph · FastMCP · DSPy · Hybrid RAG &amp; Evals</tspan></text>
   </g>
   <g class="cycle-3">
     <text x="64" y="216.5" class="mono" font-size="11.8" fill="{t['emerald']}">Shipped: <tspan fill="{t['text']}">TSport · Telangana Boat · Poornami Hotels · MyHostel · Om Naturals</tspan></text>
@@ -851,9 +851,9 @@ def build_timeline_svg(t: dict[str, str], timeline: list[dict[str, str]], latest
 def build_tech_universe_svg(t: dict[str, str], tech: dict[str, list[str]]) -> str:
     cx, cy = 302, 295
     orbit_specs = [
-        (96, 48, -12, 24, [("LangGraph", 0.0), ("DSPy", 0.25), ("LangChain", 0.5), ("LangSmith", 0.75)], t["cyan"]),
-        (174, 88, 9, 36, [("Angular", 0.05), ("FastAPI", 0.25), ("Next.js", 0.45), ("React", 0.65), ("Flutter", 0.85)], t["violet"]),
-        (258, 134, -5, 52, [("AWS", 0.08), ("Docker", 0.25), ("PostgreSQL", 0.41), ("Redis", 0.58), ("MongoDB", 0.75), ("gRPC", 0.91)], t["emerald"]),
+        (96, 48, -12, 24, [("LangGraph", 0.0), ("FastMCP", 0.2), ("LangChain", 0.4), ("DSPy", 0.6), ("LangSmith", 0.8)], t["cyan"]),
+        (174, 88, 9, 36, [("FastAPI", 0.05), ("Angular", 0.25), ("Next.js", 0.45), ("React", 0.65), ("Flutter", 0.85)], t["violet"]),
+        (258, 134, -5, 52, [("Docker", 0.08), ("AWS", 0.25), ("PostgreSQL", 0.41), ("Redis", 0.58), ("MongoDB", 0.75), ("Celery", 0.91)], t["emerald"]),
     ]
 
     orbits_svg = []
@@ -1308,7 +1308,7 @@ def classify_repo(repo: dict[str, Any], flagship_by_repo: dict[str, dict[str, An
         return "GenAI & Multi-Agent"
     if re.search(r"\b(hotel|hotels|commerce|nune|angular|dashboard|amazon|career|skillspark|startup|travel|portfolio|next)\b", text):
         return "Full-Stack & SaaS"
-    return "Backend, Java & Systems"
+    return "Backend APIs & Core Systems"
 
 
 def discover_extra_featured(repos: list[dict[str, Any]], config: dict[str, Any]) -> list[dict[str, Any]]:
@@ -1375,6 +1375,7 @@ def skill_category_icon(icon_name: str, color: str) -> str:
         "network": f'<circle cx="12" cy="5" r="2.5" fill="none" stroke="{color}" stroke-width="2"/><circle cx="5" cy="18" r="2.5" fill="none" stroke="{color}" stroke-width="2"/><circle cx="19" cy="18" r="2.5" fill="none" stroke="{color}" stroke-width="2"/><line x1="10.8" y1="7.2" x2="6.2" y2="15.8" stroke="{color}" stroke-width="1.8"/><line x1="13.2" y1="7.2" x2="17.8" y2="15.8" stroke="{color}" stroke-width="1.8"/><line x1="7.5" y1="18" x2="16.5" y2="18" stroke="{color}" stroke-width="1.8"/>',
         "chart": f'<line x1="4" y1="20" x2="20" y2="20" stroke="{color}" stroke-width="2" stroke-linecap="round"/><rect x="5" y="12" width="3" height="8" rx="0.8" fill="{color}" opacity="0.85"/><rect x="10.5" y="8" width="3" height="12" rx="0.8" fill="{color}" opacity="0.92"/><rect x="16" y="4" width="3" height="16" rx="0.8" fill="{color}"/>',
         "cpu": f'<rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="{color}" stroke-width="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="0.8" fill="{color}" opacity="0.8"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="{color}" stroke-width="1.8" stroke-linecap="round"/>',
+        "layers": f'<polygon points="12 2 2 7 12 12 22 7 12 2" fill="none" stroke="{color}" stroke-width="2" stroke-linejoin="round"/><polyline points="2 12 12 17 22 12" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="2 17 12 22 22 17" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     }
     return paths.get(icon_name, paths["code"])
 
@@ -1487,7 +1488,7 @@ def build_skills_matrix_svg(t: dict[str, str], technical_skills: list[dict[str, 
   <rect x="1" y="1" width="1198" height="{total_h - 2}" rx="19" fill="none" stroke="{t['border']}" stroke-width="1.5"/>
 
   <text x="40" y="38" class="sans" font-size="18.5" font-weight="800" fill="{t['text']}">TECHNICAL SKILLS &amp; ENGINEERING TOOLKIT</text>
-  <text x="40" y="59" class="mono" font-size="11.2" fill="{t['subtext']}">{len(technical_skills)} domains  •  {total_skills} skills  •  Full-Stack, Backend, Java, Databases, AI &amp; GenAI, Cloud &amp; Core CS</text>
+  <text x="40" y="59" class="mono" font-size="11.2" fill="{t['subtext']}">{len(technical_skills)} domains  •  {total_skills} skills  •  FastAPI, LangChain, FastMCP, Agents, Frontend, Databases &amp; Core CS</text>
 
   <rect x="862" y="25" width="298" height="32" rx="16" fill="{t['card']}" stroke="{t['orange']}" stroke-width="1.2" stroke-opacity="0.8"/>
   <circle cx="881" cy="41" r="4" fill="{t['orange']}">
@@ -1528,7 +1529,7 @@ def render_readme(config: dict[str, Any], flagships: list[dict[str, Any]], repos
 
     flagship_by_repo = {p["repoName"]: p for p in flagships if p.get("repoName")}
     desc_overrides = config.get("repoDescriptions", {})
-    grouped: dict[str, list[str]] = {"GenAI & Multi-Agent": [], "Full-Stack & SaaS": [], "Backend, Java & Systems": []}
+    grouped: dict[str, list[str]] = {"GenAI & Multi-Agent": [], "Full-Stack & SaaS": [], "Backend APIs & Core Systems": []}
     for r in repos:
         if r["fork"] or r["private"] or r["name"] in excludes:
             continue
@@ -1589,8 +1590,8 @@ def render_readme(config: dict[str, Any], flagships: list[dict[str, Any]], repos
         "#### 🌐 Full-Stack SaaS, E-Commerce & Web Platforms",
         *(grouped["Full-Stack & SaaS"] or ["- _New web builds appear here automatically._"]),
         "",
-        "#### ⚙️ Backend APIs, Java & Core Engineering",
-        *(grouped["Backend, Java & Systems"] or ["- _New backend builds appear here automatically._"]),
+        "#### ⚙️ Backend APIs & Core Engineering",
+        *(grouped["Backend APIs & Core Systems"] or ["- _New backend builds appear here automatically._"]),
         "",
         "#### 🛠️ Production Client, Mobile & Academic Systems",
         *local_rows,
@@ -1650,8 +1651,8 @@ def render_readme(config: dict[str, Any], flagships: list[dict[str, Any]], repos
 
 - 🎓 **BSc Computer Science @ BITS Pilani** (`2024 – Present`) & Full-Stack Engineering @ **NIAT**, Hyderabad
 - 💼 **Full-Stack Developer Intern — Angular & FastAPI** — shipped production dashboards, auth systems, async APIs & real-world client commerce platforms
-- 🧠 **Generative AI & Agents** — building multi-agent workflows, RAG systems & evaluation pipelines with **LangChain, LangGraph, DSPy, MCP, ChromaDB, FAISS, Gemini & Groq**
-- ☁️ **Full-Stack, Backend & Cloud** — working across **Angular, React, Next.js, FastAPI, Flask, Node.js, Spring Boot, PostgreSQL, MongoDB, MySQL, Redis, Docker, Linux, Render & Vercel**
+- 🧠 **Generative AI, Agents & FastMCP** — building stateful multi-agent workflows, MCP tool servers, hybrid RAG & evaluation pipelines with **LangChain, LangGraph, LangSmith, DSPy, FastMCP, MCP, CrewAI, ChromaDB, FAISS, Gemini & Groq**
+- ☁️ **FastAPI Backend, Full-Stack & Cloud** — architecting async APIs & apps across **Python FastAPI, Pydantic v2, SQLModel, Celery, Flask, Node.js, Angular, React, Next.js, PostgreSQL, MongoDB, MySQL, Redis, Docker, Linux, Render & Vercel**
 
 ---
 

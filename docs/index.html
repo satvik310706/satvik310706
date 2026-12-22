@@ -538,8 +538,8 @@
     <div class="panel">
       <div class="skills-toolbar">
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-          <input id="skills-search" class="search-input" type="search" placeholder="Search skills (e.g. FastAPI, LangGraph, Kafka)..." aria-label="Search technical skills" />
-          <span class="mono" style="font-size:0.78rem; color:var(--subtext);" id="skills-count-label">10 domains • 77 skills</span>
+          <input id="skills-search" class="search-input" type="search" placeholder="Search skills (e.g. FastAPI, FastMCP, LangGraph)..." aria-label="Search technical skills" />
+          <span class="mono" style="font-size:0.78rem; color:var(--subtext);" id="skills-count-label">10 domains • 89 skills</span>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button id="skills-shuffle" class="btn">Shuffle Positions</button>
@@ -683,14 +683,14 @@
     const FALLBACK_SKILLS = [
       { id: 'languages', category: 'Programming Languages', short: 'Languages', icon: 'code', color: '#38bdf8', summary: 'Core languages for web apps, APIs, databases, and DSA.', items: ['Python', 'C++', 'JavaScript', 'TypeScript', 'SQL', 'HTML5', 'CSS3'] },
       { id: 'frontend', category: 'Frontend Development', short: 'Frontend', icon: 'layout', color: '#f43f5e', summary: 'Responsive, component-driven web interfaces and UI integration.', items: ['Angular', 'React', 'Next.js', 'Bootstrap', 'Responsive Web Design', 'Component-Based Development', 'UI Integration'] },
-      { id: 'backend', category: 'Backend Development', short: 'Backend', icon: 'server', color: '#22c55e', summary: 'Async REST APIs, authentication, RBAC, and service integrations.', items: ['Python FastAPI', 'Flask', 'Node.js', 'RESTful API Development', 'JWT Authentication', 'Role-Based Access Control', 'API Integration'] },
-      { id: 'java-backend', category: 'Java Backend Technologies', short: 'Java Backend', icon: 'coffee', color: '#f97316', summary: 'Object-oriented backend foundations with Java and Spring.', items: ['Java', 'Spring Boot fundamentals', 'Spring MVC', 'Spring Data JPA concepts', 'Hibernate concepts'] },
-      { id: 'databases', category: 'Databases', short: 'Databases', icon: 'database', color: '#a855f7', summary: 'Relational, document, and in-memory data modeling & querying.', items: ['MongoDB', 'PostgreSQL', 'MySQL', 'Redis fundamentals', 'Database Design', 'SQL Queries', 'Database Normalization'] },
-      { id: 'ai-genai', category: 'AI & Generative AI', short: 'AI & GenAI', icon: 'sparkles', color: '#2dd4bf', summary: 'LLM apps, agent workflows, RAG pipelines, and vector search.', items: ['Generative AI', 'Large Language Models (LLMs)', 'Prompt Engineering', 'LangChain', 'LangGraph', 'DSPy', 'RAG', 'AI Agents', 'MCP', 'Gemini API', 'Groq API', 'Hugging Face', 'Embeddings', 'Vector Databases (ChromaDB, FAISS)'] },
+      { id: 'backend', category: 'FastAPI & Backend Engineering', short: 'FastAPI & Backend', icon: 'server', color: '#22c55e', summary: 'High-throughput async APIs, auth, validation, queues & integrations.', items: ['Python FastAPI', 'AsyncIO & Uvicorn', 'Pydantic v2 Validation', 'Dependency Injection', 'SQLModel / SQLAlchemy', 'RESTful API Development', 'JWT Authentication', 'Role-Based Access Control', 'Webhooks & Idempotency', 'OpenAPI / Swagger', 'API Integration', 'Flask', 'Node.js'] },
+      { id: 'agentic-mcp', category: 'LangChain, Agents & FastMCP', short: 'Agents & FastMCP', icon: 'network', color: '#f97316', summary: 'Stateful multi-agent orchestration, MCP servers, tracing & evals.', items: ['LangChain', 'LangGraph', 'LangSmith', 'DSPy', 'FastMCP', 'MCP (Model Context Protocol)', 'AI Agents', 'Multi-Agent Workflows', 'Tool Calling', 'Human-in-the-Loop (HITL)', 'Agent Memory & Checkpointing', 'CrewAI', 'LLM Evaluation (DeepEval)'] },
+      { id: 'ai-genai', category: 'AI & LLM Engineering', short: 'AI & LLMs', icon: 'sparkles', color: '#2dd4bf', summary: 'LLM applications, hybrid RAG pipelines, embeddings & vector search.', items: ['Generative AI', 'Large Language Models (LLMs)', 'Prompt Engineering', 'RAG', 'Hybrid RAG (BM25 + Vector)', 'Embeddings', 'Vector Databases (ChromaDB, FAISS)', 'Gemini API', 'Groq API', 'Hugging Face', 'Structured JSON Outputs', 'Ollama'] },
       { id: 'devops-cloud', category: 'DevOps & Cloud', short: 'DevOps & Cloud', icon: 'cloud', color: '#06b6d4', summary: 'Containers, version control, CI/CD, Linux environments, and deploys.', items: ['Docker', 'Docker Compose', 'Git', 'GitHub', 'GitLab', 'CI/CD fundamentals', 'Linux', 'Ubuntu', 'WSL2', 'Render', 'Vercel'] },
-      { id: 'distributed', category: 'Distributed Systems', short: 'Distributed', icon: 'network', color: '#f59e0b', summary: 'Async task queues, messaging concepts, and service architecture.', items: ['Microservices Architecture fundamentals', 'Apache Kafka concepts', 'Event-Driven Architecture', 'Redis and Celery fundamentals'] },
-      { id: 'data-analysis', category: 'Data Analysis & Visualization', short: 'Data Analysis', icon: 'chart', color: '#ec4899', summary: 'Data wrangling, plotting, spreadsheet automation, and desktop tools.', items: ['Pandas', 'NumPy', 'Matplotlib', 'Tkinter', 'Excel', 'CSV Processing', 'Data Visualization'] },
+      { id: 'databases', category: 'Databases', short: 'Databases', icon: 'database', color: '#a855f7', summary: 'Relational, document, and in-memory data modeling & querying.', items: ['MongoDB', 'PostgreSQL', 'MySQL', 'Redis fundamentals', 'Database Design', 'SQL Queries', 'Database Normalization'] },
       { id: 'core-cs', category: 'Core Computer Science', short: 'Core CS', icon: 'cpu', color: '#818cf8', summary: 'Foundations in algorithms, systems, OOP, and software design.', items: ['Data Structures and Algorithms', 'Object-Oriented Programming', 'DBMS', 'Operating Systems', 'Computer Networks', 'SOLID Principles', 'Design Patterns', 'Low-Level Design'] },
+      { id: 'data-analysis', category: 'Data Analysis & Visualization', short: 'Data Analysis', icon: 'chart', color: '#ec4899', summary: 'Data wrangling, plotting, spreadsheet automation, and desktop tools.', items: ['Pandas', 'NumPy', 'Matplotlib', 'Tkinter', 'Excel', 'CSV Processing', 'Data Visualization'] },
+      { id: 'distributed', category: 'Distributed Systems', short: 'Distributed', icon: 'layers', color: '#f59e0b', summary: 'Async task queues, messaging concepts, and service architecture.', items: ['Microservices Architecture fundamentals', 'Apache Kafka concepts', 'Event-Driven Architecture', 'Redis and Celery fundamentals'] },
     ];
 
     function escHtml(v) {
@@ -715,10 +715,10 @@
       technicalSkills: FALLBACK_SKILLS,
       curiosityTopics: [
         { label: 'Agentic Workflows (LangGraph & DSPy)', color: '#38bdf8' },
-        { label: 'MCP Tool Swarms & Memory', color: '#a855f7' },
+        { label: 'FastMCP Tools, Swarms & Memory', color: '#a855f7' },
         { label: 'LLM Eval & Observability (LangSmith)', color: '#22c55e' },
         { label: 'Distributed Cloud & gRPC Systems', color: '#f59e0b' },
-        { label: 'High-Scale Angular & FastAPI', color: '#ec4899' },
+        { label: 'High-Scale FastAPI & Angular', color: '#ec4899' },
       ],
       languages: [], dailyContributions: [], repositories: []
     };
@@ -813,10 +813,10 @@
     const expGrid = document.getElementById('exploring-grid');
     const expDescriptions = {
       'Agentic Workflows (LangGraph & DSPy)': 'Building stateful multi-agent pipelines with verifier gates, checkpointing, and metric-driven prompt optimization.',
-      'MCP Tool Swarms & Memory': 'Designing narrow, composable Model Context Protocol tools with persistent retrieval and safe execution budgets.',
+      'FastMCP Tools, Swarms & Memory': 'Building typed FastMCP servers and composable Model Context Protocol tools with persistent retrieval and safe execution budgets.',
       'LLM Eval & Observability (LangSmith)': 'Separating retrieval recall from generation faithfulness using structured eval datasets and trace inspection.',
       'Distributed Cloud & gRPC Systems': 'Exploring service boundaries, event-driven queues, RPC deadlines, Redis caching, and fault-tolerant workers.',
-      'High-Scale Angular & FastAPI': 'Delivering responsive dashboards, Signals-based UI updates, async FastAPI services, and clean API contracts.',
+      'High-Scale FastAPI & Angular': 'Delivering async FastAPI services, Pydantic v2 contracts, Signals-based Angular dashboards, and clean integrations.',
     };
     const topicsList = (DATA.curiosityTopics || []).length ? DATA.curiosityTopics : Object.keys(expDescriptions).map(label => ({ label, color: '#38bdf8' }));
     topicsList.forEach(tp => {
@@ -843,6 +843,7 @@
       network: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><line x1="10.8" y1="7.2" x2="6.2" y2="15.8"/><line x1="13.2" y1="7.2" x2="17.8" y2="15.8"/><line x1="7.5" y1="18" x2="16.5" y2="18"/></svg>`,
       chart: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><line x1="4" y1="20" x2="20" y2="20"/><rect x="5" y="12" width="3" height="8" rx="0.8" fill="${c}"/><rect x="10.5" y="8" width="3" height="12" rx="0.8" fill="${c}"/><rect x="16" y="4" width="3" height="16" rx="0.8" fill="${c}"/></svg>`,
       cpu: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" fill="${c}" opacity="0.75"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>`,
+      layers: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>`,
     };
     const renderIcon = (name, color) => (ICONS[name] || ICONS.code)(color);
 
@@ -971,7 +972,7 @@
       } else {
         layoutSkills('clusters', false);
       }
-      selectSkill(skillNodes.find(n => n.label.includes('LangGraph')) || skillNodes[0]);
+      selectSkill(skillNodes.find(n => n.label === 'FastMCP') || skillNodes.find(n => n.label.includes('LangGraph')) || skillNodes[0]);
     }
 
     function measureNodes() {
@@ -1448,9 +1449,9 @@
     }));
     const stackCatalog = [
       { label: 'TypeScript', color: '#38bdf8' }, { label: 'Python', color: '#22c55e' },
-      { label: 'JavaScript', color: '#facc15' }, { label: 'Angular', color: '#f43f5e' },
-      { label: 'FastAPI', color: '#2dd4bf' }, { label: 'LangGraph', color: '#fb923c' },
-      { label: 'DSPy', color: '#a855f7' }, { label: 'Docker', color: '#06b6d4' },
+      { label: 'FastAPI', color: '#2dd4bf' }, { label: 'LangChain', color: '#facc15' },
+      { label: 'LangGraph', color: '#fb923c' }, { label: 'FastMCP', color: '#a855f7' },
+      { label: 'Angular', color: '#f43f5e' }, { label: 'DSPy', color: '#06b6d4' },
     ];
 
     async function initHeroCanvas() {

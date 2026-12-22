@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T09:24:23.431142+00:00",
+  "generated_at": "2026-12-22T09:26:59.187392+00:00",
   "profile": {
     "username": "satvik310706",
     "name": "Pedamallu Subramanya Satvik",
@@ -23,7 +23,7 @@
     "total_contributions": 387,
     "flagship_count": 16,
     "skill_domains": 10,
-    "skill_count": 77
+    "skill_count": 89
   },
   "flagships": [
     {
@@ -470,40 +470,41 @@
       "LangGraph",
       "LangSmith",
       "DSPy",
+      "FastMCP",
+      "MCP Protocol",
       "CrewAI",
-      "Google Gemini",
+      "Gemini API",
+      "Groq API",
       "FAISS",
       "ChromaDB",
-      "MCP Protocol",
       "DeepEval",
-      "Unsloth / PyTorch",
       "Ollama"
     ],
     "fullstack": [
-      "Angular 21",
       "FastAPI",
+      "Pydantic v2",
+      "SQLModel",
+      "Angular 21",
       "Next.js 16",
       "React 19",
       "TypeScript",
       "Python",
-      "Spring Boot",
       "Flutter / Dart",
       "Node / Express",
-      "Java",
-      "C++ (DSA)",
-      "Tailwind / GSAP"
+      "Flask",
+      "C++ (DSA)"
     ],
     "cloudAndData": [
       "AWS",
       "Docker",
+      "Docker Compose",
       "Vercel",
       "Render",
       "Cloudflare R2",
-      "Netlify",
       "GitHub Actions",
       "PostgreSQL / Prisma",
       "MongoDB",
-      "Upstash Redis",
+      "Redis / Celery",
       "Neo4j / DynamoDB",
       "gRPC / Protobuf"
     ]
@@ -545,75 +546,70 @@
     },
     {
       "id": "backend",
-      "category": "Backend Development",
-      "short": "Backend",
+      "category": "FastAPI & Backend Engineering",
+      "short": "FastAPI & Backend",
       "icon": "server",
       "color": "#22c55e",
-      "summary": "Async REST APIs, authentication, RBAC, and service integrations.",
+      "summary": "High-throughput async APIs, auth, validation, queues & integrations.",
       "items": [
         "Python FastAPI",
-        "Flask",
-        "Node.js",
+        "AsyncIO & Uvicorn",
+        "Pydantic v2 Validation",
+        "Dependency Injection",
+        "SQLModel / SQLAlchemy",
         "RESTful API Development",
         "JWT Authentication",
         "Role-Based Access Control",
-        "API Integration"
+        "Webhooks & Idempotency",
+        "OpenAPI / Swagger",
+        "API Integration",
+        "Flask",
+        "Node.js"
       ]
     },
     {
-      "id": "java-backend",
-      "category": "Java Backend Technologies",
-      "short": "Java Backend",
-      "icon": "coffee",
+      "id": "agentic-mcp",
+      "category": "LangChain, Agents & FastMCP",
+      "short": "Agents & FastMCP",
+      "icon": "network",
       "color": "#f97316",
-      "summary": "Object-oriented backend foundations with Java and Spring.",
+      "summary": "Stateful multi-agent orchestration, MCP servers, tracing & evals.",
       "items": [
-        "Java",
-        "Spring Boot fundamentals",
-        "Spring MVC",
-        "Spring Data JPA concepts",
-        "Hibernate concepts"
-      ]
-    },
-    {
-      "id": "databases",
-      "category": "Databases",
-      "short": "Databases",
-      "icon": "database",
-      "color": "#a855f7",
-      "summary": "Relational, document, and in-memory data modeling & querying.",
-      "items": [
-        "MongoDB",
-        "PostgreSQL",
-        "MySQL",
-        "Redis fundamentals",
-        "Database Design",
-        "SQL Queries",
-        "Database Normalization"
+        "LangChain",
+        "LangGraph",
+        "LangSmith",
+        "DSPy",
+        "FastMCP",
+        "MCP (Model Context Protocol)",
+        "AI Agents",
+        "Multi-Agent Workflows",
+        "Tool Calling",
+        "Human-in-the-Loop (HITL)",
+        "Agent Memory & Checkpointing",
+        "CrewAI",
+        "LLM Evaluation (DeepEval)"
       ]
     },
     {
       "id": "ai-genai",
-      "category": "AI & Generative AI",
-      "short": "AI & GenAI",
+      "category": "AI & LLM Engineering",
+      "short": "AI & LLMs",
       "icon": "sparkles",
       "color": "#2dd4bf",
-      "summary": "LLM apps, agent workflows, RAG pipelines, and vector search.",
+      "summary": "LLM applications, hybrid RAG pipelines, embeddings & vector search.",
       "items": [
         "Generative AI",
         "Large Language Models (LLMs)",
         "Prompt Engineering",
-        "LangChain",
-        "LangGraph",
-        "DSPy",
         "RAG",
-        "AI Agents",
-        "MCP",
+        "Hybrid RAG (BM25 + Vector)",
+        "Embeddings",
+        "Vector Databases (ChromaDB, FAISS)",
         "Gemini API",
         "Groq API",
         "Hugging Face",
-        "Embeddings",
-        "Vector Databases (ChromaDB, FAISS)"
+        "Structured JSON Outputs",
+        "Ollama"
       ]
     },
     {
@@ -638,17 +634,38 @@
       ]
     },
     {
-      "id": "distributed",
-      "category": "Distributed Systems",
-      "short": "Distributed",
-      "icon": "network",
-      "color": "#f59e0b",
-      "summary": "Async task queues, messaging concepts, and service architecture.",
+      "id": "databases",
+      "category": "Databases",
+      "short": "Databases",
+      "icon": "database",
+      "color": "#a855f7",
+      "summary": "Relational, document, and in-memory data modeling & querying.",
       "items": [
-        "Microservices Architecture fundamentals",
-        "Apache Kafka concepts",
-        "Event-Driven Architecture",
-        "Redis and Celery fundamentals"
+        "MongoDB",
+        "PostgreSQL",
+        "MySQL",
+        "Redis fundamentals",
+        "Database Design",
+        "SQL Queries",
+        "Database Normalization"
+      ]
+    },
+    {
+      "id": "core-cs",
+      "category": "Core Computer Science",
+      "short": "Core CS",
+      "icon": "cpu",
+      "color": "#818cf8",
+      "summary": "Foundations in algorithms, systems, OOP, and software design.",
+      "items": [
+        "Data Structures and Algorithms",
+        "Object-Oriented Programming",
+        "DBMS",
+        "Operating Systems",
+        "Computer Networks",
+        "SOLID Principles",
+        "Design Patterns",
+        "Low-Level Design"
       ]
     },
     {
@@ -669,21 +686,17 @@
       ]
     },
     {
-      "id": "core-cs",
-      "category": "Core Computer Science",
-      "short": "Core CS",
-      "icon": "cpu",
-      "color": "#818cf8",
-      "summary": "Foundations in algorithms, systems, OOP, and software design.",
+      "id": "distributed",
+      "category": "Distributed Systems",
+      "short": "Distributed",
+      "icon": "layers",
+      "color": "#f59e0b",
+      "summary": "Async task queues, messaging concepts, and service architecture.",
       "items": [
-        "Data Structures and Algorithms",
-        "Object-Oriented Programming",
-        "DBMS",
-        "Operating Systems",
-        "Computer Networks",
-        "SOLID Principles",
-        "Design Patterns",
-        "Low-Level Design"
+        "Microservices Architecture fundamentals",
+        "Apache Kafka concepts",
+        "Event-Driven Architecture",
+        "Redis and Celery fundamentals"
       ]
     }
   ],
@@ -695,7 +708,7 @@
       "color": "#38bdf8"
     },
     {
-      "label": "MCP Tool Swarms & Memory",
+      "label": "FastMCP Tools, Swarms & Memory",
       "angle": 110,
       "dist": 0.58,
       "color": "#a855f7"
@@ -713,7 +726,7 @@
       "color": "#f59e0b"
     },
     {
-      "label": "High-Scale Angular & FastAPI",
+      "label": "High-Scale FastAPI & Angular",
       "angle": 325,
       "dist": 0.48,
       "color": "#ec4899"
@@ -3401,7 +3414,7 @@
       "language": "Java",
       "stars": 1,
       "pushed_at": "2026-05-02",
-      "category": "Backend, Java & Systems"
+      "category": "Backend APIs & Core Systems"
     },
     {
       "name": "analytics-api",
@@ -3411,7 +3424,7 @@
       "language": "Jupyter Notebook",
       "stars": 0,
       "pushed_at": "2026-03-17",
-      "category": "Backend, Java & Systems"
+      "category": "Backend APIs & Core Systems"
     },
     {
       "name": "cricket-task",
@@ -3421,7 +3434,7 @@
       "language": "TypeScript",
       "stars": 1,
       "pushed_at": "2025-08-31",
-      "category": "Backend, Java & Systems"
+      "category": "Backend APIs & Core Systems"
     },
     {
       "name": "employeeDashboard-Angular-",
@@ -3461,7 +3474,7 @@
       "language": "Python",
       "stars": 0,
       "pushed_at": "2025-07-23",
-      "category": "Backend, Java & Systems"
+      "category": "Backend APIs & Core Systems"
     },
     {
       "name": "FASTAPI",
@@ -3471,7 +3484,7 @@
       "language": "Python",
       "stars": 0,
       "pushed_at": "2025-07-23",
-      "category": "Backend, Java & Systems"
+      "category": "Backend APIs & Core Systems"
     },
     {
       "name": "flask-RESTFUL_APIS",
@@ -3481,7 +3494,7 @@
       "language": "Python",
       "stars": 0,
       "pushed_at": "2025-07-22",
-      "category": "Backend, Java & Systems"
+      "category": "Backend APIs & Core Systems"
     },
     {
       "name": "flask-many-to-many",
@@ -3491,7 +3504,7 @@
       "language": "CSS",
       "stars": 0,
       "pushed_at": "2025-07-16",
-      "category": "Backend, Java & Systems"
+      "category": "Backend APIs & Core Systems"
     },
     {
       "name": "skillspark-ascend-hub",
@@ -3531,7 +3544,7 @@
       "language": "TypeScript",
       "stars": 0,
       "pushed_at": "2025-06-06",
-      "category": "Backend, Java & Systems"
+      "category": "Backend APIs & Core Systems"
     },
     {
       "name": "careermorph",

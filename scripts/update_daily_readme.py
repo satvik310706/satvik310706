@@ -69,7 +69,7 @@ ENGINEERING_TIPS: list[tuple[str, str]] = [
     ("CI/CD", "Set a shared `concurrency` group on bot workflows that push to `main` so parallel runs serialize cleanly without non-fast-forward failures."),
     ("AI Agents", "Put hard step budgets, tool allowlists, and human-in-the-loop approval gates around any agent action that mutates external state."),
     ("Linux", "Check disk, inode, and socket limits (`df -hi`, `ulimit -n`) when a healthy server starts failing new writes or connections."),
-    ("Spring Boot", "Validate DTOs at controller boundaries with `@Valid` and keep transaction scopes tight around database writes, not external HTTP calls."),
+    ("FastMCP", "Keep tool docstrings concise and type-annotate every parameter with Pydantic so LLMs pick the right tool arguments on the first try."),
     ("Flutter", "Isolate expensive JSON parsing with `compute()` or `Isolate.run()` so animations stay locked at 60/120 fps on mid-range devices."),
     ("Caching", "Include schema or prompt version prefixes in Redis keys so rolling out a new format never breaks deserialization for live pods."),
     ("GitHub Actions", "Set `permissions: contents: read` at the workflow root by default and grant `write` only to jobs that genuinely push commits."),
