@@ -1,551 +1,1256 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#080c16" />
-  <title>Pedamallu Satvik | Full-Stack Developer & AI Systems</title>
-  <meta name="description" content="Pedamallu Satvik — BSc Computer Science student, Angular and FastAPI developer intern, and curious builder of AI and full-stack systems." />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedamallu Satvik — Interactive Black Hole, Playable Snake &amp; 3D Lab</title>
+  <meta name="description" content="Interactive Orange-Lit Black Hole, Playable GitHub Snake Game, 1-2-3 Intersecting Heartbeat, and Hover-Interactive 3D Contribution Skyline for Pedamallu Satvik." />
   <link rel="icon" href="data:," />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #080c16;
-      --surface: #101827;
-      --surface-2: #141e30;
-      --surface-3: #1a263a;
-      --line: #26354b;
-      --text: #f3f6fb;
-      --muted: #aab6c8;
-      --quiet: #8290a6;
-      --cyan: #48c9ef;
-      --violet: #b28af5;
-      --green: #52d59a;
-      --amber: #ffc36c;
-      --rose: #ff83a3;
-      --shadow: 0 22px 64px rgba(0, 0, 0, .22);
+      --bg: #050814;
+      --bg2: #0b1224;
+      --card: rgba(15, 23, 42, 0.82);
+      --border: rgba(249, 115, 22, 0.28);
+      --border-cool: rgba(56, 189, 248, 0.22);
+      --text: #f8fafc;
+      --subtext: #94a3b8;
+      --cyan: #38bdf8;
+      --violet: #a855f7;
+      --emerald: #22c55e;
+      --amber: #f59e0b;
+      --orange: #f97316;
     }
     [data-theme="light"] {
-      color-scheme: light;
-      --bg: #f3f6fb;
-      --surface: #ffffff;
-      --surface-2: #f7f9fd;
-      --surface-3: #edf2f8;
-      --line: #d8e1ed;
-      --text: #182235;
-      --muted: #46556b;
-      --quiet: #63748b;
-      --cyan: #087fa2;
-      --violet: #7542ba;
-      --green: #15835b;
-      --amber: #a95c00;
-      --rose: #b33159;
-      --shadow: 0 22px 64px rgba(22, 37, 58, .08);
+      --bg: #f1f5f9;
+      --bg2: #e0e7ff;
+      --card: rgba(255, 255, 255, 0.9);
+      --border: rgba(234, 88, 12, 0.28);
+      --border-cool: rgba(2, 132, 199, 0.24);
+      --text: #0f172a;
+      --subtext: #475569;
+      --cyan: #0284c7;
+      --violet: #7c3aed;
+      --emerald: #16a34a;
+      --amber: #d97706;
+      --orange: #ea580c;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 94px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      min-width: 320px;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: radial-gradient(circle at 65% 18%, rgba(249, 115, 22, 0.14), transparent 45%), radial-gradient(circle at 18% 12%, var(--bg2), var(--bg) 68%);
       color: var(--text);
-      background:
-        radial-gradient(ellipse at 8% 2%, color-mix(in srgb, var(--cyan) 10%, transparent), transparent 34rem),
-        radial-gradient(ellipse at 94% 22%, color-mix(in srgb, var(--violet) 9%, transparent), transparent 30rem),
-        var(--bg);
-      font: 15px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
     }
-    button, input, select { font: inherit; }
-    button, select, a { -webkit-tap-highlight-color: transparent; }
-    a { color: inherit; }
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
-      outline: 3px solid color-mix(in srgb, var(--cyan) 72%, white);
-      outline-offset: 3px;
-    }
-    .wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
-    .topbar {
-      position: sticky;
-      top: 12px;
-      z-index: 20;
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Top Nav HUD */
+    .hud-nav {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1240px, calc(100% - 28px));
+      z-index: 50;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
-      min-height: 62px;
-      margin: 12px auto 0;
-      padding: 9px 12px 9px 16px;
-      border: 1px solid color-mix(in srgb, var(--line) 84%, transparent);
-      border-radius: 17px;
-      background: color-mix(in srgb, var(--surface) 90%, transparent);
-      box-shadow: var(--shadow);
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-cool);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.98rem; letter-spacing: -0.02em; }
+    .pulse-led {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 12px var(--orange);
+      animation: pulseLed 1.7s infinite;
+    }
+    @keyframes pulseLed { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.45; } }
+    .nav-links { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      border: 1px solid var(--border-cool);
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--orange); background: rgba(249, 115, 22, 0.16); }
+    .btn.primary { background: linear-gradient(135deg, var(--orange), var(--amber)); border: none; color: #fff; }
+    .btn.cyan { background: linear-gradient(135deg, var(--cyan), var(--violet)); border: none; color: #fff; }
+
+    /* Hero Black Hole Arena */
+    #blackhole {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 650px;
+      overflow: hidden;
+    }
+    #cosmos-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    #cosmos-canvas:active { cursor: grabbing; }
+    .hero-hud {
+      position: absolute;
+      left: clamp(18px, 4.5vw, 64px);
+      bottom: clamp(26px, 6.5vh, 66px);
+      max-width: 560px;
+      z-index: 15;
+      pointer-events: none;
+    }
+    .hero-hud > * { pointer-events: auto; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      margin-bottom: 12px;
+      backdrop-filter: blur(10px);
+    }
+    .hero-title {
+      font-size: clamp(2rem, 4.3vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      background: linear-gradient(90deg, var(--cyan), var(--orange), var(--amber));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .hero-sub { color: var(--subtext); font-size: 0.96rem; line-height: 1.55; margin-bottom: 16px; }
+    .hud-controls {
+      position: absolute;
+      right: clamp(18px, 4vw, 48px);
+      bottom: clamp(26px, 6.5vh, 66px);
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+    }
+    .speed-bar {
+      display: flex; gap: 6px; padding: 6px; border-radius: 12px;
+      background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(12px); flex-wrap: wrap;
+    }
+    .speed-btn.active { background: var(--orange); color: #fff; border-color: transparent; }
+
+    /* Floating Tooltips & Inspector */
+    #planet-tooltip, #skyline-tooltip {
+      position: fixed;
+      z-index: 60;
+      pointer-events: none;
+      display: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--orange);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      max-width: 280px;
+    }
+    #inspector {
+      position: fixed;
+      right: 20px;
+      top: 84px;
+      width: min(380px, calc(100% - 40px));
+      z-index: 55;
+      padding: 20px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--orange);
       backdrop-filter: blur(18px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+      display: none;
     }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: max-content; }
-    .brand-mark {
-      display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px;
-      color: #07111d; background: linear-gradient(140deg, var(--cyan), var(--violet));
-      font-size: 12px; font-weight: 900; letter-spacing: -.05em;
-    }
-    .brand-copy { display: grid; line-height: 1.25; }
-    .brand-copy strong { font-size: 12px; letter-spacing: .055em; }
-    .brand-copy span { color: var(--quiet); font-size: 10px; }
-    .nav-links { display: flex; align-items: center; justify-content: flex-end; gap: 3px; flex-wrap: wrap; }
-    .nav-links a, .theme-button {
-      padding: 7px 10px; border: 0; border-radius: 9px; color: var(--muted); background: transparent;
-      font-size: 12px; font-weight: 650; text-decoration: none; cursor: pointer;
-    }
-    .nav-links a:hover, .theme-button:hover { color: var(--text); background: var(--surface-3); }
-    .theme-button { border: 1px solid var(--line); margin-left: 4px; }
-    main { padding: 34px 0 70px; }
-    section { margin-top: 82px; }
-    .hero { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(330px, .78fr); gap: 18px; margin-top: 24px; }
+
+    /* Sections */
+    .section { width: min(1240px, calc(100% - 28px)); margin: 64px auto; }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .section-title { font-size: 1.68rem; font-weight: 800; letter-spacing: -0.02em; }
+    .section-sub { color: var(--subtext); font-size: 0.9rem; margin-top: 4px; }
     .panel {
-      border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow);
+      background: var(--card);
+      border: 1px solid var(--border-cool);
+      border-radius: 20px;
+      padding: 20px;
+      backdrop-filter: blur(14px);
     }
-    .hero-main { position: relative; overflow: hidden; padding: clamp(24px, 4vw, 42px); }
-    .hero-main::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--cyan), var(--violet)); }
-    .eyebrow, .kicker { color: var(--cyan); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    h1 { margin: 15px 0 7px; font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1.02; letter-spacing: -.065em; }
-    .role { margin: 0; color: var(--muted); font-size: clamp(1rem, 1.8vw, 1.2rem); font-weight: 650; }
-    .intro { max-width: 670px; margin: 20px 0 24px; color: var(--muted); font-size: 15px; }
-    .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 24px; }
-    .fact { min-height: 88px; padding: 13px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-2); }
-    .fact small { display: block; margin-bottom: 5px; color: var(--quiet); font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-    .fact strong { display: block; font-size: 12px; line-height: 1.45; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
-    .button-link {
-      display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 13px;
-      border: 1px solid var(--line); border-radius: 11px; color: var(--text); background: var(--surface-2);
-      font-size: 12px; font-weight: 750; text-decoration: none; transition: transform .16s ease, border-color .16s ease;
+
+    /* 3D Skyline Layout */
+    .skyline-grid {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 18px;
+      align-items: stretch;
     }
-    .button-link:hover { transform: translateY(-2px); border-color: var(--cyan); }
-    .button-link.primary { border-color: transparent; color: #07111d; background: linear-gradient(120deg, var(--cyan), #9be7f6); }
-    .explore-panel { padding: 23px; }
-    .panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .panel-heading h2 { margin: 2px 0 0; font-size: 19px; letter-spacing: -.03em; }
-    .status { display: inline-flex; align-items: center; gap: 7px; color: var(--green); font-size: 10px; font-weight: 800; white-space: nowrap; }
-    .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 14%, transparent); }
-    .explore-list { display: grid; gap: 8px; margin-top: 18px; }
-    .explore-row { display: grid; grid-template-columns: 24px 1fr; gap: 10px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
-    .explore-index { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; color: var(--cyan); background: color-mix(in srgb, var(--cyan) 12%, transparent); font: 700 9px/1 ui-monospace, monospace; }
-    .explore-row strong { display: block; font-size: 11px; line-height: 1.35; }
-    .explore-row p { margin: 3px 0 0; color: var(--quiet); font-size: 10px; line-height: 1.45; }
-    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
-    .section-head h2 { margin: 5px 0 4px; font-size: clamp(1.75rem, 4vw, 2.4rem); line-height: 1.12; letter-spacing: -.05em; }
-    .section-head p { max-width: 720px; margin: 0; color: var(--muted); font-size: 13px; }
-    .skills-toolbar { display: flex; align-items: end; gap: 10px; margin: 18px 0 15px; }
-    .field { display: grid; gap: 6px; }
-    .field span { color: var(--quiet); font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
-    .field.search-field { flex: 1; }
-    .field input, .field select {
-      width: 100%; min-height: 42px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 11px;
-      color: var(--text); background: var(--surface); outline: none;
+    #skyline-canvas { width: 100%; height: 390px; display: block; border-radius: 14px; cursor: crosshair; }
+    .donut-wrap { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    #donut-canvas { width: 100%; height: 220px; display: block; }
+
+    /* Playable Snake Arena */
+    .snake-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 18px;
+      align-items: center;
     }
-    .field input::placeholder { color: var(--quiet); }
-    .skills-layout { display: grid; grid-template-columns: minmax(0, 1fr) 296px; align-items: start; gap: 16px; }
-    .skill-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 12px; }
-    .skill-category { min-width: 0; padding: 15px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
-    .category-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .category-icon { display: grid; flex: 0 0 34px; place-items: center; width: 34px; height: 34px; border: 1px solid color-mix(in srgb, var(--category-color) 48%, var(--line)); border-radius: 10px; color: var(--category-color); background: color-mix(in srgb, var(--category-color) 11%, var(--surface-2)); font-size: 11px; font-weight: 850; }
-    .category-head h3 { margin: 0; font-size: 12px; line-height: 1.3; }
-    .category-head small { display: block; color: var(--quiet); font-size: 9px; margin-top: 2px; }
-    .skill-list { display: flex; flex-wrap: wrap; gap: 6px; }
-    .skill-chip {
-      display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 31px; padding: 5px 8px;
-      border: 1px solid var(--line); border-radius: 9px; color: var(--muted); background: var(--surface-2);
-      font-size: 10px; font-weight: 650; line-height: 1.25; text-align: left; cursor: grab;
-      transition: color .15s ease, border-color .15s ease, background .15s ease, transform .15s ease;
+    #snake-canvas {
+      width: 100%;
+      height: 310px;
+      display: block;
+      border-radius: 14px;
+      background: rgba(5, 8, 20, 0.85);
+      border: 1px solid var(--border-cool);
+      outline: none;
     }
-    .skill-chip:hover { color: var(--text); border-color: color-mix(in srgb, var(--category-color) 70%, var(--line)); transform: translateY(-1px); }
-    .skill-chip[aria-pressed="true"] { color: var(--text); border-color: color-mix(in srgb, var(--category-color) 65%, var(--line)); background: color-mix(in srgb, var(--category-color) 13%, var(--surface-2)); }
-    .skill-chip:active { cursor: grabbing; }
-    .skill-mark { display: grid; flex: 0 0 18px; place-items: center; width: 18px; height: 18px; border-radius: 5px; color: var(--category-color); background: color-mix(in srgb, var(--category-color) 15%, transparent); font: 800 7px/1 ui-monospace, monospace; }
-    .toolkit { position: sticky; top: 88px; overflow: hidden; }
-    .toolkit-head { padding: 17px 17px 13px; border-bottom: 1px solid var(--line); }
-    .toolkit-head h3 { margin: 0; font-size: 15px; }
-    .toolkit-head p { margin: 4px 0 0; color: var(--quiet); font-size: 10px; }
-    .toolkit-count { display: inline-flex; align-items: center; justify-content: center; min-width: 25px; height: 22px; padding: 0 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--cyan); font: 700 10px/1 ui-monospace, monospace; }
-    .drop-zone { min-height: 118px; margin: 14px; padding: 12px; border: 1px dashed color-mix(in srgb, var(--cyan) 48%, var(--line)); border-radius: 13px; background: color-mix(in srgb, var(--cyan) 4%, var(--surface-2)); transition: background .15s ease, border-color .15s ease; }
-    .drop-zone.drag-over { border-color: var(--cyan); background: color-mix(in srgb, var(--cyan) 12%, var(--surface-2)); }
-    .drop-hint { margin: 2px 2px 10px; color: var(--quiet); font-size: 10px; }
-    .selected-skills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .selected-skill { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 5px 6px 5px 8px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); background: var(--surface); font-size: 10px; }
-    .selected-skill button { display: grid; place-items: center; width: 19px; height: 19px; padding: 0; border: 0; border-radius: 5px; color: var(--muted); background: var(--surface-3); cursor: pointer; }
-    .selected-skill button:hover { color: var(--text); }
-    .toolkit-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 14px 14px; }
-    .toolkit-actions button { padding: 6px 8px; border: 0; border-radius: 7px; color: var(--muted); background: transparent; font-size: 10px; font-weight: 750; cursor: pointer; }
-    .toolkit-actions button:hover { color: var(--text); background: var(--surface-3); }
-    .skill-detail { min-height: 83px; margin: 0 14px 14px; padding: 12px; border-radius: 12px; background: var(--surface-2); }
-    .skill-detail small { color: var(--quiet); font-size: 9px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
-    .skill-detail strong { display: block; margin-top: 3px; font-size: 12px; }
-    .skill-detail p { margin: 4px 0 0; color: var(--muted); font-size: 10px; }
-    .empty { padding: 20px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); background: var(--surface); font-size: 12px; }
-    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .project-card { padding: 18px; border: 1px solid var(--line); border-top: 3px solid var(--accent, var(--cyan)); border-radius: 15px; background: var(--surface); }
-    .project-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--quiet); font: 700 9px/1.4 ui-monospace, monospace; text-transform: uppercase; }
-    .project-meta .project-status { color: var(--green); }
-    .project-card h3 { margin: 10px 0 2px; font-size: 17px; letter-spacing: -.025em; }
-    .project-subtitle { color: var(--accent, var(--cyan)); font: 600 10px/1.5 ui-monospace, monospace; }
-    .project-card p { min-height: 58px; margin: 11px 0; color: var(--muted); font-size: 11px; }
-    .project-tags { display: flex; flex-wrap: wrap; gap: 5px; }
-    .project-tags span { padding: 4px 7px; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); background: var(--surface-2); font-size: 9px; font-weight: 650; }
-    .project-links { display: flex; gap: 7px; margin-top: 13px; }
-    .project-links a { padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; color: var(--text); font-size: 9px; font-weight: 750; text-decoration: none; }
-    .project-links a:hover { border-color: var(--cyan); }
-    .timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .timeline-card { padding: 17px; border: 1px solid var(--line); border-top: 3px solid var(--accent, var(--cyan)); border-radius: 14px; background: var(--surface); }
-    .timeline-card small { color: var(--accent, var(--cyan)); font: 700 10px ui-monospace, monospace; }
-    .timeline-card h3 { margin: 8px 0 5px; font-size: 14px; }
-    .timeline-card p { margin: 0; color: var(--muted); font-size: 11px; }
-    .exploration-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .exploration-card { padding: 15px; border: 1px solid var(--line); border-left: 3px solid var(--accent, var(--cyan)); border-radius: 12px; background: var(--surface); }
-    .exploration-card h3 { margin: 0 0 5px; font-size: 12px; }
-    .exploration-card p { margin: 0; color: var(--muted); font-size: 10px; }
-    footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: 72px; padding: 18px 2px; border-top: 1px solid var(--line); color: var(--quiet); font-size: 10px; }
-    footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--cyan); }
-    @media (max-width: 860px) {
-      .nav-links a:nth-child(n+4) { display: none; }
-      .hero { grid-template-columns: 1fr; }
-      .skills-layout { grid-template-columns: 1fr; }
-      .toolkit { position: static; order: -1; }
-      .exploration-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #snake-canvas:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25); }
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 52px);
+      gap: 8px;
+      justify-content: center;
+      margin: 12px 0;
     }
-    @media (max-width: 620px) {
-      .wrap { width: min(100% - 24px, 1160px); }
-      .topbar { top: 6px; min-height: 54px; margin-top: 6px; padding: 7px 8px 7px 10px; }
-      .brand-copy span { display: none; }
-      .nav-links { gap: 0; }
-      .nav-links a { padding: 7px 6px; font-size: 10px; }
-      .nav-links a:nth-child(n+3) { display: none; }
-      .theme-button { padding: 6px 7px; font-size: 10px; }
-      main { padding-top: 20px; }
-      section { margin-top: 60px; }
-      .hero { margin-top: 12px; }
-      .hero-main, .explore-panel { padding: 21px; border-radius: 17px; }
-      .facts { grid-template-columns: 1fr; }
-      .fact { min-height: 0; }
-      .section-head { align-items: flex-start; flex-direction: column; }
-      .skills-toolbar { align-items: stretch; flex-direction: column; }
-      .skill-groups, .project-grid, .timeline { grid-template-columns: 1fr; }
-      .project-card p { min-height: 0; }
-      .exploration-grid { grid-template-columns: 1fr; }
-      footer { align-items: flex-start; flex-direction: column; }
+    .dpad button {
+      height: 46px;
+      border-radius: 10px;
+      border: 1px solid var(--border-cool);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    .dpad button:active { background: var(--emerald); color: #050814; }
+
+    /* Cards & Grids */
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .filter-btn.active { background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #fff; border-color: transparent; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border-cool);
+      border-radius: 18px;
+      padding: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      backdrop-filter: blur(14px);
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--orange); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tag { font-size: 0.72rem; padding: 4px 9px; border-radius: 7px; background: rgba(56, 189, 248, 0.1); border: 1px solid var(--border-cool); color: var(--text); }
+    .timeline-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    footer { text-align: center; padding: 40px 16px; color: var(--subtext); font-size: 0.85rem; border-top: 1px solid var(--border-cool); }
+    @media (max-width: 900px) {
+      .skyline-grid, .snake-layout { grid-template-columns: 1fr; }
+      .hud-controls, .nav-links .hide-mobile { display: none; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar wrap">
-    <a class="brand" href="#about" aria-label="Pedamallu Satvik portfolio home">
-      <span class="brand-mark" aria-hidden="true">PS</span>
-      <span class="brand-copy"><strong>PEDAMALLU SATVIK</strong><span>Student · Full-Stack · AI Systems</span></span>
-    </a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#journey">Journey</a>
-      <a href="#exploring">Exploring</a>
-      <button id="theme-toggle" class="theme-button" type="button" aria-label="Switch color theme">Theme</button>
-    </nav>
-  </header>
+  <nav class="hud-nav">
+    <div class="brand">
+      <span class="pulse-led"></span>
+      <span>SATVIK <span style="color:var(--orange)" class="mono">SINGULARITY</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="#blackhole" class="btn hide-mobile">Black Hole</a>
+      <a href="#heartbeat" class="btn hide-mobile">1-2-3 Pulse</a>
+      <a href="#skyline" class="btn hide-mobile">3D Commits</a>
+      <a href="#snake" class="btn hide-mobile">Play Snake</a>
+      <a href="#projects" class="btn hide-mobile">Projects</a>
+      <button id="theme-toggle" class="btn">Theme</button>
+      <a href="https://github.com/satvik310706" class="btn primary">GitHub Profile</a>
+    </div>
+  </nav>
 
-  <main class="wrap">
-    <section id="about" class="hero" aria-labelledby="profile-name">
-      <div class="panel hero-main">
-        <div class="eyebrow">Computer Science · Full-Stack Development · Generative AI</div>
-        <h1 id="profile-name">Pedamallu Satvik</h1>
-        <p class="role">Full-Stack Developer Intern · Angular &amp; FastAPI</p>
-        <p class="intro">I’m a computer science student who enjoys turning ideas into useful products—from responsive web interfaces and dependable APIs to agentic AI systems. I like understanding how each layer works and how it fits into the whole system.</p>
-        <div class="facts" aria-label="Profile details">
-          <div class="fact"><small>Education</small><strong>BSc Computer Science<br />BITS Pilani · 2024–Present</strong></div>
-          <div class="fact"><small>Engineering</small><strong>Full-Stack Engineering<br />NIAT, Hyderabad</strong></div>
-          <div class="fact"><small>Based in</small><strong>Hyderabad, India</strong></div>
+  <!-- 1. INTERACTIVE ORANGE-LIT BLACK HOLE -->
+  <section id="blackhole">
+    <canvas id="cosmos-canvas"></canvas>
+
+    <div class="hero-hud">
+      <div class="pill mono">
+        <span class="pulse-led"></span>
+        <span>EVENT HORIZON • CONSUMING TS · PYTHON · JS · GENAI · CLOUD</span>
+      </div>
+      <h1 class="hero-title">Pedamallu Satvik</h1>
+      <p class="hero-sub">
+        Interactive Black Hole powered by <strong>TypeScript, Python, JavaScript, Angular, FastAPI, LangChain, LangGraph, LangSmith &amp; DSPy</strong>.
+        Drag to orbit in 3D, click anywhere to feed stacks into the orange singularity, or click an orbiting project planet.
+      </p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="feed-bh" class="btn primary">🌀 Feed Stack Into Black Hole</button>
+        <a href="#snake" class="btn cyan">🎮 Play Snake Game</a>
+        <a href="#skyline" class="btn">🧊 3D Commit Explorer</a>
+      </div>
+    </div>
+
+    <div class="hud-controls">
+      <div class="pill mono" style="margin-bottom:0;">Drag 3D • Scroll zoom • Click planet or void</div>
+      <div class="speed-bar">
+        <button class="btn speed-btn active" data-speed="0.5">Slow-Mo</button>
+        <button class="btn speed-btn" data-speed="1.1">Normal</button>
+        <button class="btn speed-btn" data-speed="2.5">Singularity</button>
+        <button id="reset-cam" class="btn">Reset View</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="planet-tooltip"></div>
+  <div id="skyline-tooltip"></div>
+
+  <aside id="inspector">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span id="ins-cat" class="mono" style="font-size:0.75rem; color:var(--orange); font-weight:700;">PROJECT</span>
+      <button id="ins-close" class="btn" style="padding:3px 9px;">✕</button>
+    </div>
+    <h3 id="ins-title" style="font-size:1.3rem; font-weight:800; margin-bottom:4px;"></h3>
+    <div id="ins-sub" class="mono" style="font-size:0.8rem; color:var(--cyan); margin-bottom:10px;"></div>
+    <p id="ins-desc" style="font-size:0.9rem; color:var(--subtext); line-height:1.5; margin-bottom:14px;"></p>
+    <div id="ins-tags" class="tag-row" style="margin-bottom:16px;"></div>
+    <div id="ins-links" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+  </aside>
+
+  <!-- 2. SYNCHRONIZED 1-2-3 INTERSECTING HEARTBEAT -->
+  <section id="heartbeat" class="section">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Synchronized 1-2-3 Intersecting Heartbeat</h2>
+        <p class="section-sub mono">Cycles rhythmically: [1] TypeScript (Cyan) → [2] Python (Emerald) → [3] GenAI &amp; Cloud (Violet)</p>
+      </div>
+      <div class="speed-bar" style="padding:5px;">
+        <button class="btn hb-mode active" data-hb="all">All 1-2-3</button>
+        <button class="btn hb-mode" data-hb="0">1 • TypeScript</button>
+        <button class="btn hb-mode" data-hb="1">2 • Python</button>
+        <button class="btn hb-mode" data-hb="2">3 • GenAI</button>
+      </div>
+    </div>
+    <div class="panel">
+      <canvas id="ecg-canvas" style="width:100%; height:220px; display:block; border-radius:12px;"></canvas>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE 3D ISOMETRIC CONTRIBUTION SKYLINE + DISTINCT DONUT -->
+  <section id="skyline" class="section">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Interactive 3D Commit Skyline &amp; Language Telemetry</h2>
+        <p class="section-sub">Hover any 3D pillar to inspect the exact date &amp; commit count • Distinct TypeScript (Cyan) vs Python (Emerald)</p>
+      </div>
+      <div class="speed-bar" style="padding:5px;">
+        <button class="btn sky-angle active" data-tilt="0.48">Isometric 30°</button>
+        <button class="btn sky-angle" data-tilt="0.68">High View</button>
+        <button class="btn sky-angle" data-tilt="0.28">Low Skyline</button>
+      </div>
+    </div>
+    <div class="skyline-grid">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+          <span class="mono" style="font-size:0.8rem; color:var(--cyan); font-weight:700;" id="skyline-hud">Hover any pillar for exact daily commits</span>
+          <span class="mono" style="font-size:0.78rem; color:var(--subtext);" id="skyline-summary">381 Contributions</span>
         </div>
-        <div class="hero-actions">
-          <a class="button-link primary" href="#skills">Explore my skills ↓</a>
-          <a class="button-link" href="https://github.com/satvik310706" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a class="button-link" href="https://www.linkedin.com/in/pedamallusubramanyasatvik/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a class="button-link" href="mailto:satvikramanujam@gmail.com">Email ↗</a>
+        <canvas id="skyline-canvas"></canvas>
+      </div>
+      <div class="panel donut-wrap">
+        <div>
+          <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:4px;">Language Breakdown</h3>
+          <p class="mono" style="font-size:0.76rem; color:var(--subtext);">TypeScript (Cyan) vs Python (Emerald) vs JS (Yellow)</p>
         </div>
+        <canvas id="donut-canvas"></canvas>
+        <div id="donut-legend" style="display:flex; flex-direction:column; gap:7px;"></div>
       </div>
-      <aside class="panel explore-panel" aria-labelledby="now-exploring-title">
-        <div class="panel-heading">
-          <div><div class="kicker">Learning in public</div><h2 id="now-exploring-title">What I’m exploring</h2></div>
-          <span class="status">Active</span>
+    </div>
+  </section>
+
+  <!-- 4. PLAYABLE ARROW-KEY CONTRIBUTION SNAKE GAME -->
+  <section id="snake" class="section">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Playable GitHub Contribution Snake</h2>
+        <p class="section-sub">Use your <b>Arrow Keys (↑ ↓ ← →)</b> or <b>WASD</b> (or the pad) to eat Satvik's real commit squares &amp; tech orbs!</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="snake-start" class="btn primary">▶ Start / Restart</button>
+        <button id="snake-pause" class="btn">⏸ Pause</button>
+        <select id="snake-speed" class="btn" aria-label="Snake speed">
+          <option value="145">Chill Speed</option>
+          <option value="105" selected>Classic Speed</option>
+          <option value="72">Turbo Speed</option>
+        </select>
+      </div>
+    </div>
+    <div class="panel snake-layout">
+      <div>
+        <canvas id="snake-canvas" tabindex="0"></canvas>
+        <p class="mono" style="font-size:0.75rem; color:var(--subtext); margin-top:8px;" id="snake-log">Click inside the game board or press Start, then steer with Arrow Keys ↑ ↓ ← →</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div class="card" style="padding:14px;">
+          <div class="mono" style="font-size:0.74rem; color:var(--subtext);">SCORE / BEST</div>
+          <div style="font-size:1.7rem; font-weight:900; color:var(--emerald);"><span id="snake-score">0</span> <span style="font-size:1rem; color:var(--subtext);">/ <span id="snake-best">0</span></span></div>
+          <div class="mono" style="font-size:0.76rem; color:var(--orange); margin-top:4px;">Commits Eaten: <span id="snake-eaten">0</span></div>
         </div>
-        <div id="hero-explorations" class="explore-list" aria-live="polite"></div>
-      </aside>
-    </section>
-
-    <section id="skills" aria-labelledby="skills-title">
-      <div class="section-head">
-        <div><div class="kicker">My technical toolkit</div><h2 id="skills-title">Skills, clearly labeled.</h2><p>Search across my skill areas, inspect a skill, or drag it into the toolkit panel. Clicking works on touch screens and with a keyboard too.</p></div>
+        <div class="dpad">
+          <div></div><button data-dir="UP" aria-label="Up">↑</button><div></div>
+          <button data-dir="LEFT" aria-label="Left">←</button><button data-dir="DOWN" aria-label="Down">↓</button><button data-dir="RIGHT" aria-label="Right">→</button>
+        </div>
+        <label class="mono" style="font-size:0.78rem; display:flex; align-items:center; gap:8px; justify-content:center; cursor:pointer;">
+          <input type="checkbox" id="snake-wrap" checked /> Wrap around edges (Arcade Mode)
+        </label>
       </div>
-      <div class="skills-toolbar">
-        <label class="field search-field"><span>Find a skill</span><input id="skill-search" type="search" autocomplete="off" placeholder="Try Python, RAG, databases…" /></label>
-        <label class="field"><span>Skill area</span><select id="skill-filter"><option value="all">All areas</option></select></label>
+    </div>
+  </section>
+
+  <!-- 5. EVOLUTION TIMELINE -->
+  <section id="timeline" class="section">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Evolution Timeline</h2>
+        <p class="section-sub">From C++ DSA &amp; BITS Pilani foundations to Angular/FastAPI internship &amp; 7-agent GenAI swarms</p>
       </div>
-      <div class="skills-layout">
-        <div id="skill-groups" class="skill-groups" aria-live="polite"></div>
-        <aside class="panel toolkit" aria-labelledby="toolkit-title">
-          <div class="toolkit-head">
-            <div class="panel-heading"><h3 id="toolkit-title">My selected toolkit</h3><span id="toolkit-count" class="toolkit-count">0</span></div>
-            <p>Drag skills here, or select them with a click.</p>
-          </div>
-          <div id="drop-zone" class="drop-zone" tabindex="0" role="region" aria-label="Selected skills toolkit drop area">
-            <p id="drop-hint" class="drop-hint">Your selected skills will appear here.</p>
-            <div id="selected-skills" class="selected-skills"></div>
-          </div>
-          <div class="toolkit-actions"><span id="toolkit-status" aria-live="polite">No skills selected yet.</span><button id="clear-toolkit" type="button">Clear all</button></div>
-          <div id="skill-detail" class="skill-detail" aria-live="polite"><small>Skill details</small><strong>Select a skill to inspect it</strong><p>Its area and selection status will show here.</p></div>
-        </aside>
+    </div>
+    <div id="timeline-grid" class="timeline-grid"></div>
+  </section>
+
+  <!-- 6. FLAGSHIP SYSTEMS -->
+  <section id="projects" class="section">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Flagship Systems &amp; Auto-Synced Vault</h2>
+        <p class="section-sub">TSport Tourism, Telangana Boat Tourism, Poornami Hotels, Om Naturals, MyHostel &amp; live GitHub repos</p>
       </div>
-    </section>
+    </div>
+    <div class="filters" id="filter-bar"></div>
+    <div class="grid" id="project-grid"></div>
+  </section>
 
-    <section id="projects" aria-labelledby="projects-title">
-      <div class="section-head"><div><div class="kicker">Selected work</div><h2 id="projects-title">Projects I’ve built</h2><p>Production platforms, full-stack applications, and AI projects that connect the technologies above to real use cases.</p></div></div>
-      <div id="project-grid" class="project-grid"></div>
-    </section>
+  <!-- 7. TECH ARSENAL -->
+  <section id="stack" class="section">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">GenAI, Internship Core &amp; Cloud Matrix</h2>
+        <p class="section-sub">LangChain · LangGraph · LangSmith · DSPy · Angular · FastAPI · Next.js · Flutter · AWS · Docker</p>
+      </div>
+    </div>
+    <div class="grid" id="stack-grid"></div>
+  </section>
 
-    <section id="journey" aria-labelledby="journey-title">
-      <div class="section-head"><div><div class="kicker">How I got here</div><h2 id="journey-title">Learning by building</h2><p>From computer science foundations to client-facing platforms and multi-agent systems.</p></div></div>
-      <div id="timeline" class="timeline"></div>
-    </section>
+  <footer>
+    <p class="mono">Pedamallu Subramanya Satvik • Auto-Synced via GitHub Actions &amp; <code>docs/data.json</code></p>
+  </footer>
 
-    <section id="exploring" aria-labelledby="exploring-title">
-      <div class="section-head"><div><div class="kicker">Curiosity, with direction</div><h2 id="exploring-title">What I’m learning next</h2><p>These are the questions and systems I’m spending time exploring now.</p></div></div>
-      <div id="exploration-grid" class="exploration-grid"></div>
-    </section>
+  <script type="module">
+    let DATA = {
+      metrics: { total_repos: 35, total_contributions: 381, flagship_count: 16 },
+      flagships: [], additionalProjects: [], timeline: [],
+      techUniverse: { genai: [], fullstack: [], cloudAndData: [] },
+      languages: [], dailyContributions: [], repositories: []
+    };
+    try {
+      const res = await fetch('./data.json', { cache: 'no-store' });
+      if (res.ok) DATA = await res.json();
+    } catch (e) { console.warn('Fallback data active', e); }
 
-    <footer>
-      <span>Pedamallu Satvik · Hyderabad, India</span>
-      <span><a href="https://github.com/satvik310706" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="mailto:satvikramanujam@gmail.com">Contact</a> · Built with curiosity</span>
-    </footer>
-  </main>
-
-  <script>
-    const fallbackData = { profile: { name: "Pedamallu Subramanya Satvik", displayName: "Pedamallu Satvik", location: "Hyderabad, India" }, technicalSkills: [], flagships: [], timeline: [], curiosityTopics: [] };
     const root = document.documentElement;
-    const selected = new Set();
-    let skillIndex = new Map();
-    let focusedSkill = null;
-    let currentGroups = [];
-    let data = fallbackData;
-
-    function make(tag, className, text) {
-      const el = document.createElement(tag);
-      if (className) el.className = className;
-      if (text !== undefined) el.textContent = text;
-      return el;
-    }
-    function skillKey(groupIndex, itemIndex) { return `${groupIndex}:${itemIndex}`; }
-    function skillMark(label) {
-      const marks = { "C++": "C+", JavaScript: "JS", TypeScript: "TS", HTML5: "H5", CSS3: "C3", "Next.js": "NX", "Node.js": "ND", "Python FastAPI": "FA", "Large Language Models (LLMs)": "LLM", "Spring Data JPA concepts": "JPA", "JWT Authentication": "JWT", "Role-Based Access Control": "RB", "Microservices Architecture fundamentals": "MS", "Apache Kafka concepts": "KF", "Event-Driven Architecture": "EDA", "Redis and Celery fundamentals": "RC", "Data Structures and Algorithms": "DSA", "Object-Oriented Programming": "OOP", "Operating Systems": "OS", "Computer Networks": "CN", "Design Patterns": "DP", "Low-Level Design": "LLD" };
-      if (marks[label]) return marks[label];
-      const words = label.match(/[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[0-9]+/g) || [label];
-      return words.length > 1 ? words.slice(0, 3).map(word => word[0]).join("").toUpperCase() : words[0].slice(0, 2).toUpperCase();
-    }
-    function renderExplorations(target, topics, compact = false) {
-      target.replaceChildren();
-      (topics || []).forEach((topic, index) => {
-        const accent = root.dataset.theme === "light" ? (topic.lightColor || topic.color) : topic.color;
-        if (compact) {
-          const row = make("div", "explore-row");
-          row.append(make("span", "explore-index", String(index + 1).padStart(2, "0")));
-          const text = make("div");
-          text.append(make("strong", "", topic.label));
-          text.append(make("p", "", topic.detail || "Learning through projects and experiments."));
-          row.append(text);
-          target.append(row);
-        } else {
-          const card = make("article", "exploration-card");
-          card.style.setProperty("--accent", accent || "var(--cyan)");
-          card.append(make("h3", "", topic.label));
-          card.append(make("p", "", topic.detail || "Learning through projects and experiments."));
-          target.append(card);
-        }
-      });
-    }
-    function updateSkillDetail(skill = focusedSkill) {
-      const panel = document.getElementById("skill-detail");
-      panel.replaceChildren();
-      panel.append(make("small", "", "Skill details"));
-      if (!skill) {
-        panel.append(make("strong", "", "Select a skill to inspect it"));
-        panel.append(make("p", "", "Its area and selection status will show here."));
-        return;
-      }
-      panel.append(make("strong", "", skill.label));
-      panel.append(make("p", "", `${skill.group} · ${selected.has(skill.key) ? "In your toolkit" : "Available to add"}`));
-    }
-    function updateSelectedSkills() {
-      const tray = document.getElementById("selected-skills");
-      const keys = [...selected];
-      tray.replaceChildren();
-      keys.forEach(key => {
-        const skill = skillIndex.get(key);
-        if (!skill) return;
-        const chip = make("span", "selected-skill");
-        chip.append(document.createTextNode(skill.label));
-        const remove = make("button", "", "×");
-        remove.type = "button";
-        remove.setAttribute("aria-label", `Remove ${skill.label} from toolkit`);
-        remove.addEventListener("click", () => toggleSkill(key));
-        chip.append(remove);
-        tray.append(chip);
-      });
-      document.getElementById("toolkit-count").textContent = String(keys.length);
-      document.getElementById("drop-hint").hidden = keys.length > 0;
-      document.getElementById("toolkit-status").textContent = keys.length ? `${keys.length} skill${keys.length === 1 ? "" : "s"} selected.` : "No skills selected yet.";
-      document.querySelectorAll(".skill-chip").forEach(button => {
-        const key = button.dataset.skillKey;
-        const isSelected = selected.has(key);
-        button.setAttribute("aria-pressed", String(isSelected));
-        button.setAttribute("aria-label", `${isSelected ? "Remove" : "Add"} ${skillIndex.get(key)?.label || "skill"} ${isSelected ? "from" : "to"} toolkit`);
-      });
-      updateSkillDetail();
-    }
-    function toggleSkill(key) {
-      const skill = skillIndex.get(key);
-      if (!skill) return;
-      if (selected.has(key)) selected.delete(key); else selected.add(key);
-      focusedSkill = skill;
-      updateSelectedSkills();
-    }
-    function renderSkills() {
-      const query = document.getElementById("skill-search").value.trim().toLowerCase();
-      const filter = document.getElementById("skill-filter").value;
-      const host = document.getElementById("skill-groups");
-      host.replaceChildren();
-      currentGroups.forEach((group, groupIndex) => {
-        if (filter !== "all" && filter !== String(groupIndex)) return;
-        const matches = (group.items || []).map((label, itemIndex) => ({ label, itemIndex })).filter(({ label }) => !query || `${label} ${group.title}`.toLowerCase().includes(query));
-        if (!matches.length) return;
-        const accent = root.dataset.theme === "light" ? (group.lightColor || group.color) : group.color;
-        const card = make("article", "skill-category");
-        card.style.setProperty("--category-color", accent || "var(--cyan)");
-        const head = make("div", "category-head");
-        head.append(make("span", "category-icon", group.icon || "•"));
-        const heading = make("div");
-        heading.append(make("h3", "", group.title));
-        heading.append(make("small", "", `${matches.length} ${matches.length === 1 ? "skill" : "skills"}`));
-        head.append(heading);
-        card.append(head);
-        const list = make("div", "skill-list");
-        matches.forEach(({ label, itemIndex }) => {
-          const key = skillKey(groupIndex, itemIndex);
-          const skill = { key, label, group: group.title, color: accent || "var(--cyan)" };
-          skillIndex.set(key, skill);
-          const button = make("button", "skill-chip");
-          button.type = "button";
-          button.draggable = true;
-          button.dataset.skillKey = key;
-          button.style.setProperty("--category-color", skill.color);
-          button.setAttribute("aria-pressed", String(selected.has(key)));
-          button.setAttribute("aria-label", `${selected.has(key) ? "Remove" : "Add"} ${label} ${selected.has(key) ? "from" : "to"} toolkit`);
-          button.append(make("span", "skill-mark", skillMark(label)));
-          button.append(document.createTextNode(label));
-          button.addEventListener("click", () => {
-            focusedSkill = skill;
-            toggleSkill(key);
-          });
-          button.addEventListener("dragstart", event => {
-            event.dataTransfer.setData("text/plain", key);
-            event.dataTransfer.effectAllowed = "copy";
-          });
-          list.append(button);
-        });
-        card.append(list);
-        host.append(card);
-      });
-      if (!host.children.length) host.append(make("div", "empty", "No matching skills. Try another search or skill area."));
-      updateSelectedSkills();
-    }
-    function renderProjects(projects) {
-      const host = document.getElementById("project-grid");
-      host.replaceChildren();
-      (projects || []).slice(0, 10).forEach(project => {
-        const card = make("article", "project-card");
-        card.style.setProperty("--accent", project.accent || "var(--cyan)");
-        const meta = make("div", "project-meta");
-        meta.append(make("span", "", project.category || "Selected project"));
-        meta.append(make("span", "project-status", project.status || "Built"));
-        card.append(meta);
-        card.append(make("h3", "", project.title));
-        if (project.subtitle) card.append(make("div", "project-subtitle", project.subtitle));
-        card.append(make("p", "", project.description || "A full-stack project built around a practical use case."));
-        const tags = make("div", "project-tags");
-        (project.stack || []).slice(0, 6).forEach(tag => tags.append(make("span", "", tag)));
-        card.append(tags);
-        const links = make("div", "project-links");
-        if (project.url && !project.url.includes("github.com/satvik310706")) {
-          const live = make("a", "", "Live project ↗"); live.href = project.url; live.target = "_blank"; live.rel = "noopener noreferrer"; links.append(live);
-        }
-        if (project.repoUrl) {
-          const repo = make("a", "", "Repository ↗"); repo.href = project.repoUrl; repo.target = "_blank"; repo.rel = "noopener noreferrer"; links.append(repo);
-        }
-        if (links.children.length) card.append(links);
-        host.append(card);
-      });
-    }
-    function renderTimeline(items) {
-      const host = document.getElementById("timeline");
-      host.replaceChildren();
-      (items || []).forEach(item => {
-        const card = make("article", "timeline-card");
-        card.style.setProperty("--accent", item.color || "var(--cyan)");
-        card.append(make("small", "", item.period || "Learning milestone"));
-        card.append(make("h3", "", item.title));
-        card.append(make("p", "", item.detail));
-        host.append(card);
-      });
-    }
-    function setupToolkit() {
-      const zone = document.getElementById("drop-zone");
-      zone.addEventListener("dragover", event => { event.preventDefault(); zone.classList.add("drag-over"); event.dataTransfer.dropEffect = "copy"; });
-      zone.addEventListener("dragleave", event => { if (!zone.contains(event.relatedTarget)) zone.classList.remove("drag-over"); });
-      zone.addEventListener("drop", event => {
-        event.preventDefault(); zone.classList.remove("drag-over");
-        const key = event.dataTransfer.getData("text/plain");
-        if (skillIndex.has(key)) { selected.add(key); focusedSkill = skillIndex.get(key); updateSelectedSkills(); }
-      });
-      document.getElementById("clear-toolkit").addEventListener("click", () => { selected.clear(); focusedSkill = null; updateSelectedSkills(); });
-      document.getElementById("skill-search").addEventListener("input", renderSkills);
-      document.getElementById("skill-filter").addEventListener("change", renderSkills);
-    }
-    async function initialize() {
-      try {
-        const response = await fetch("./data.json", { cache: "no-store" });
-        if (response.ok) data = await response.json();
-      } catch (error) {
-        console.warn("Portfolio data could not be loaded.", error);
-      }
-      currentGroups = data.technicalSkills || [];
-      const filter = document.getElementById("skill-filter");
-      currentGroups.forEach((group, index) => {
-        const option = document.createElement("option");
-        option.value = String(index); option.textContent = group.title; filter.append(option);
-      });
-      skillIndex = new Map();
-      renderSkills();
-      renderExplorations(document.getElementById("hero-explorations"), data.curiosityTopics, true);
-      renderExplorations(document.getElementById("exploration-grid"), data.curiosityTopics, false);
-      renderProjects(data.flagships);
-      renderTimeline(data.timeline);
-      setupToolkit();
-    }
-    document.getElementById("theme-toggle").addEventListener("click", () => {
-      const theme = root.dataset.theme === "dark" ? "light" : "dark";
-      root.dataset.theme = theme;
-      document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#080c16" : "#f3f6fb";
-      renderSkills();
-      renderExplorations(document.getElementById("hero-explorations"), data.curiosityTopics, true);
-      renderExplorations(document.getElementById("exploration-grid"), data.curiosityTopics, false);
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      drawSkyline();
+      drawDonut();
     });
-    initialize();
+
+    const inspector = document.getElementById('inspector');
+    document.getElementById('ins-close').addEventListener('click', () => inspector.style.display = 'none');
+    function openInspector(proj) {
+      document.getElementById('ins-cat').textContent = (proj.category || 'PROJECT').toUpperCase();
+      document.getElementById('ins-title').textContent = proj.title;
+      document.getElementById('ins-sub').textContent = proj.subtitle || '';
+      document.getElementById('ins-desc').textContent = proj.description || '';
+      document.getElementById('ins-tags').innerHTML = (proj.stack || []).map(s => `<span class="tag mono">${s}</span>`).join('');
+      const btns = [];
+      if (proj.url && proj.url !== 'https://github.com/satvik310706' && proj.url !== proj.repoUrl) {
+        btns.push(`<a class="btn primary" href="${proj.url}" target="_blank" rel="noopener">Open Live ↗</a>`);
+      }
+      if (proj.repoUrl) btns.push(`<a class="btn cyan" href="${proj.repoUrl}" target="_blank" rel="noopener">GitHub Repo</a>`);
+      document.getElementById('ins-links').innerHTML = btns.join('');
+      inspector.style.display = 'block';
+    }
+
+    // Timeline & Projects
+    const tlGrid = document.getElementById('timeline-grid');
+    (DATA.timeline || []).forEach(item => {
+      const el = document.createElement('div');
+      el.className = 'card';
+      el.style.borderTop = `3px solid ${item.color || '#38bdf8'}`;
+      el.innerHTML = `<div class="mono" style="font-size:0.76rem; color:${item.color || '#38bdf8'}; font-weight:700; margin-bottom:6px;">${item.period}</div>
+        <h3 style="font-size:1.05rem; font-weight:700; margin-bottom:6px;">${item.title}</h3>
+        <p style="font-size:0.85rem; color:var(--subtext); line-height:1.45;">${item.detail}</p>`;
+      tlGrid.appendChild(el);
+    });
+
+    const allCards = [...(DATA.flagships || []), ...(DATA.additionalProjects || []).map(p => ({ ...p, status: 'LOCAL / TEAM', accent: '#818cf8' }))];
+    function bucketCat(raw) {
+      const c = (raw || '').toLowerCase();
+      if (c.includes('genai') || c.includes('agent')) return 'GenAI & Agents';
+      if (c.includes('internship') || c.includes('saas') || c.includes('mobile')) return 'Internship, SaaS & Mobile';
+      if (c.includes('cloud') || c.includes('commerce') || c.includes('automation')) return 'Full-Stack & Cloud';
+      return 'Systems & Academic';
+    }
+    const filterBar = document.getElementById('filter-bar');
+    const projGrid = document.getElementById('project-grid');
+    function renderCards(f) {
+      projGrid.innerHTML = '';
+      (f === 'All' ? allCards : allCards.filter(c => bucketCat(c.category) === f)).forEach(p => {
+        const el = document.createElement('div');
+        el.className = 'card'; el.style.cursor = 'pointer';
+        el.innerHTML = `<div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+            <span class="mono" style="font-size:0.72rem; color:${p.accent || '#38bdf8'}; font-weight:700;">${(p.category || '').toUpperCase()}</span>
+            <span class="mono" style="font-size:0.7rem; color:var(--emerald); font-weight:700;">● ${p.status || 'SHIPPED'}</span>
+          </div>
+          <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:4px;">${p.title}</h3>
+          ${p.subtitle ? `<div class="mono" style="font-size:0.78rem; color:var(--subtext); margin-bottom:8px;">${p.subtitle}</div>` : ''}
+          <p style="font-size:0.86rem; color:var(--subtext); line-height:1.5;">${p.description}</p>
+          <div class="tag-row">${(p.stack || []).slice(0, 5).map(t => `<span class="tag mono">${t}</span>`).join('')}</div>`;
+        el.addEventListener('click', () => openInspector(p));
+        projGrid.appendChild(el);
+      });
+    }
+    ['All', 'GenAI & Agents', 'Full-Stack & Cloud', 'Internship, SaaS & Mobile', 'Systems & Academic'].forEach((c, i) => {
+      const b = document.createElement('button');
+      b.className = 'btn filter-btn' + (i === 0 ? ' active' : '');
+      b.textContent = c;
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active'); renderCards(c);
+      });
+      filterBar.appendChild(b);
+    });
+    renderCards('All');
+
+    const stackGrid = document.getElementById('stack-grid');
+    [
+      { title: 'GenAI, Agents & Eval', color: '#38bdf8', items: DATA.techUniverse?.genai || [] },
+      { title: 'Full-Stack, Internship & Mobile', color: '#a855f7', items: DATA.techUniverse?.fullstack || [] },
+      { title: 'Cloud, Data & Distributed', color: '#22c55e', items: DATA.techUniverse?.cloudAndData || [] },
+    ].forEach(g => {
+      const el = document.createElement('div'); el.className = 'card';
+      el.innerHTML = `<h3 style="font-size:1.1rem; font-weight:800; color:${g.color}; margin-bottom:10px;">${g.title}</h3>
+        <div class="tag-row">${g.items.map(i => `<span class="tag mono">${i}</span>`).join('')}</div>`;
+      stackGrid.appendChild(el);
+    });
+
+    // =========================================================================
+    // 2. SYNCHRONIZED 1-2-3 INTERSECTING HEARTBEAT OSCILLOSCOPE
+    // =========================================================================
+    const ecgCanvas = document.getElementById('ecg-canvas');
+    const ectx = ecgCanvas.getContext('2d');
+    let hbFocus = 'all';
+    document.querySelectorAll('.hb-mode').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.hb-mode').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      hbFocus = b.dataset.hb;
+    }));
+    let ecgPhase = 0;
+    const channels = [
+      { idx: 0, name: '1 • TypeScript', color: '#38bdf8', phase: 0 },
+      { idx: 1, name: '2 • Python', color: '#22c55e', phase: (2 * Math.PI) / 3 },
+      { idx: 2, name: '3 • GenAI & Cloud', color: '#a855f7', phase: (4 * Math.PI) / 3 },
+    ];
+    function drawECG() {
+      const dpr = window.devicePixelRatio || 1;
+      const w = ecgCanvas.clientWidth, h = ecgCanvas.clientHeight;
+      if (ecgCanvas.width !== w * dpr || ecgCanvas.height !== h * dpr) { ecgCanvas.width = w * dpr; ecgCanvas.height = h * dpr; }
+      ectx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ectx.clearRect(0, 0, w, h);
+
+      ectx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+      ectx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 48) { ectx.beginPath(); ectx.moveTo(gx, 0); ectx.lineTo(gx, h); ectx.stroke(); }
+      for (let gy = 0; gy < h; gy += 36) { ectx.beginPath(); ectx.moveTo(0, gy); ectx.lineTo(w, gy); ectx.stroke(); }
+
+      const mid = h * 0.62;
+      const period = 420; // 3 beats of 140px = 1-2-3 cycle
+      channels.forEach(ch => {
+        if (hbFocus !== 'all' && Number(hbFocus) !== ch.idx) return;
+        ectx.beginPath();
+        for (let x = 0; x <= w; x += 2) {
+          const sx = x + ecgPhase;
+          let y = mid + 13 * Math.sin((sx / 90) + ch.phase);
+          const cyclePos = ((sx % period) + period) % period;
+          const beatCenter = ch.idx * 140 + 70;
+          const dx = cyclePos - beatCenter;
+          if (dx >= -24 && dx <= 28) {
+            if (dx < -10) y -= 7 * Math.sin(((dx + 24) / 14) * Math.PI);
+            else if (dx < -3) y += 16 * ((dx + 10) / 7);
+            else if (dx < 5) y = mid - 74 * (1 - Math.abs(dx - 1) / 4);
+            else if (dx < 14) y = mid + 28 * (1 - Math.abs(dx - 9.5) / 4.5);
+            else y -= 11 * Math.sin(((dx - 14) / 14) * Math.PI);
+          }
+          if (x === 0) ectx.moveTo(x, y); else ectx.lineTo(x, y);
+        }
+        ectx.strokeStyle = ch.color;
+        ectx.lineWidth = 2.4;
+        ectx.shadowColor = ch.color;
+        ectx.shadowBlur = 8;
+        ectx.stroke();
+        ectx.shadowBlur = 0;
+
+        // Flag label synced at top
+        const flagX = ((ch.idx * 140 + 70 - (ecgPhase % period) + period) % period);
+        for (let fx = flagX; fx < w - 60; fx += period) {
+          ectx.fillStyle = ch.color;
+          ectx.fillRect(fx - 1, 34, 2, mid - 108);
+          ectx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+          ectx.strokeStyle = ch.color;
+          ectx.lineWidth = 1.2;
+          ectx.beginPath(); ectx.roundRect(fx - 64, 10, 128, 24, 8); ectx.fill(); ectx.stroke();
+          ectx.fillStyle = '#f8fafc';
+          ectx.font = 'bold 10.5px "JetBrains Mono", monospace';
+          ectx.textAlign = 'center';
+          ectx.fillText(ch.name, fx, 26);
+        }
+      });
+      ecgPhase += 1.2;
+      requestAnimationFrame(drawECG);
+    }
+    drawECG();
+
+    // =========================================================================
+    // 3. INTERACTIVE 3D ISOMETRIC CONTRIBUTION SKYLINE + DISTINCT DONUT
+    // =========================================================================
+    const skyCanvas = document.getElementById('skyline-canvas');
+    const sctx = skyCanvas.getContext('2d');
+    const skyTip = document.getElementById('skyline-tooltip');
+    const skyHud = document.getElementById('skyline-hud');
+    let skyTilt = 0.48;
+    let skyHoverIdx = -1;
+    let skyBarHitboxes = [];
+
+    document.querySelectorAll('.sky-angle').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.sky-angle').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      skyTilt = parseFloat(b.dataset.tilt);
+      drawSkyline();
+    }));
+
+    const days = (DATA.dailyContributions || []).length
+      ? DATA.dailyContributions
+      : Array.from({ length: 364 }, (_, i) => ({
+          date: `Day ${i + 1}`,
+          week: Math.floor(i / 7),
+          day: i % 7,
+          level: (i * 7) % 5,
+          count: ((i * 13) % 12)
+        }));
+    document.getElementById('skyline-summary').textContent = `${DATA.metrics?.total_contributions || days.reduce((a, b) => a + b.count, 0)} Total Contributions`;
+
+    function drawSkyline() {
+      const dpr = window.devicePixelRatio || 1;
+      const w = skyCanvas.clientWidth, h = skyCanvas.clientHeight;
+      if (!w || !h) return;
+      if (skyCanvas.width !== w * dpr || skyCanvas.height !== h * dpr) { skyCanvas.width = w * dpr; skyCanvas.height = h * dpr; }
+      sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sctx.clearRect(0, 0, w, h);
+
+      const maxWeeks = Math.max(...days.map(d => d.week), 52);
+      const maxCount = Math.max(...days.map(d => d.count), 10);
+      const cellW = Math.min(13.5, w / (maxWeeks + 11));
+      const cellD = cellW * skyTilt;
+      const originX = w * 0.13;
+      const originY = h * 0.38;
+      skyBarHitboxes = [];
+
+      const levelColors = [
+        ['#1e293b', '#0f172a', '#090d1a'],
+        ['#0284c7', '#0369a1', '#075985'],
+        ['#38bdf8', '#0284c7', '#0369a1'],
+        ['#22c55e', '#16a34a', '#15803d'],
+        ['#f97316', '#ea580c', '#c2410c'],
+      ];
+
+      // Draw back-to-front (increasing week + day)
+      const sorted = days.map((d, idx) => ({ ...d, _idx: idx })).sort((a, b) => (a.week + a.day) - (b.week + b.day));
+      sorted.forEach(d => {
+        const barH = d.count === 0 ? 4 : Math.min(115, 8 + Math.sqrt(d.count / maxCount) * 102);
+        const ix = originX + (d.week - d.day) * cellW * 0.92;
+        const iy = originY + (d.week + d.day) * cellD * 0.65;
+        const hw = cellW * 0.85, hd = cellD * 0.85;
+        const isHover = d._idx === skyHoverIdx;
+        const [cTop, cLeft, cRight] = isHover ? ['#ffedd5', '#fb923c', '#ea580c'] : levelColors[Math.min(4, d.level || 0)];
+
+        // Top face
+        sctx.beginPath();
+        sctx.moveTo(ix, iy - barH);
+        sctx.lineTo(ix + hw, iy + hd - barH);
+        sctx.lineTo(ix, iy + 2 * hd - barH);
+        sctx.lineTo(ix - hw, iy + hd - barH);
+        sctx.closePath();
+        sctx.fillStyle = cTop; sctx.fill();
+        if (isHover) { sctx.strokeStyle = '#ffffff'; sctx.lineWidth = 1.5; sctx.stroke(); }
+
+        // Left face
+        sctx.beginPath();
+        sctx.moveTo(ix - hw, iy + hd - barH);
+        sctx.lineTo(ix, iy + 2 * hd - barH);
+        sctx.lineTo(ix, iy + 2 * hd);
+        sctx.lineTo(ix - hw, iy + hd);
+        sctx.closePath();
+        sctx.fillStyle = cLeft; sctx.fill();
+
+        // Right face
+        sctx.beginPath();
+        sctx.moveTo(ix, iy + 2 * hd - barH);
+        sctx.lineTo(ix + hw, iy + hd - barH);
+        sctx.lineTo(ix + hw, iy + hd);
+        sctx.lineTo(ix, iy + 2 * hd);
+        sctx.closePath();
+        sctx.fillStyle = cRight; sctx.fill();
+
+        skyBarHitboxes.push({ idx: d._idx, data: d, minX: ix - hw, maxX: ix + hw, minY: iy - barH, maxY: iy + 2 * hd });
+      });
+    }
+
+    skyCanvas.addEventListener('pointermove', e => {
+      const rect = skyCanvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      let hit = null;
+      for (let i = skyBarHitboxes.length - 1; i >= 0; i--) {
+        const b = skyBarHitboxes[i];
+        if (mx >= b.minX && mx <= b.maxX && my >= b.minY && my <= b.maxY) { hit = b; break; }
+      }
+      if (hit) {
+        skyHoverIdx = hit.idx;
+        const d = hit.data;
+        skyTip.style.display = 'block';
+        skyTip.style.left = `${e.clientX + 14}px`;
+        skyTip.style.top = `${e.clientY + 14}px`;
+        skyTip.innerHTML = `<div class="mono" style="font-size:0.75rem;color:var(--orange);font-weight:700;">📅 ${d.date}</div>
+          <div style="font-size:1rem;font-weight:800;">${d.count} Contribution${d.count === 1 ? '' : 's'}</div>
+          <div class="mono" style="font-size:0.72rem;color:var(--subtext);">Level ${d.level} Activity</div>`;
+        skyHud.textContent = `${d.date} • ${d.count} commit${d.count === 1 ? '' : 's'} (Level ${d.level})`;
+        drawSkyline();
+      } else if (skyHoverIdx !== -1) {
+        skyHoverIdx = -1;
+        skyTip.style.display = 'none';
+        drawSkyline();
+      }
+    });
+    skyCanvas.addEventListener('pointerleave', () => { skyHoverIdx = -1; skyTip.style.display = 'none'; drawSkyline(); });
+
+    // Distinct Language Donut
+    const donutCanvas = document.getElementById('donut-canvas');
+    const dctx = donutCanvas.getContext('2d');
+    function drawDonut() {
+      const dpr = window.devicePixelRatio || 1;
+      const w = donutCanvas.clientWidth, h = donutCanvas.clientHeight;
+      if (!w || !h) return;
+      if (donutCanvas.width !== w * dpr || donutCanvas.height !== h * dpr) { donutCanvas.width = w * dpr; donutCanvas.height = h * dpr; }
+      dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dctx.clearRect(0, 0, w, h);
+
+      const langs = (DATA.languages || []).length ? DATA.languages.slice(0, 5) : [
+        { name: 'TypeScript', bytes: 3806609, color: '#38bdf8' },
+        { name: 'Python', bytes: 588000, color: '#22c55e' },
+        { name: 'JavaScript', bytes: 541002, color: '#facc15' },
+        { name: 'CSS', bytes: 423892, color: '#a855f7' },
+        { name: 'HTML', bytes: 146994, color: '#f43f5e' },
+      ];
+      const total = langs.reduce((a, b) => a + b.bytes, 0) || 1;
+      const cx = w / 2, cy = h / 2, r = Math.min(w, h) * 0.38;
+      let start = -Math.PI / 2;
+      langs.forEach(l => {
+        const ang = (l.bytes / total) * Math.PI * 2;
+        dctx.beginPath();
+        dctx.arc(cx, cy, r, start, start + ang);
+        dctx.strokeStyle = l.color;
+        dctx.lineWidth = 24;
+        dctx.stroke();
+        start += ang;
+      });
+      dctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text');
+      dctx.font = 'bold 14px "JetBrains Mono", monospace';
+      dctx.textAlign = 'center';
+      dctx.fillText('TS vs PY', cx, cy + 5);
+
+      document.getElementById('donut-legend').innerHTML = langs.map(l => {
+        const pct = ((l.bytes / total) * 100).toFixed(1);
+        return `<div style="display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;" class="mono">
+          <span style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:3px;background:${l.color};display:inline-block;"></span>${l.name}</span>
+          <span style="color:var(--subtext);">${pct}%</span>
+        </div>`;
+      }).join('');
+    }
+    drawSkyline();
+    drawDonut();
+
+    // =========================================================================
+    // 4. PLAYABLE ARROW-KEY CONTRIBUTION SNAKE GAME
+    // =========================================================================
+    const snakeCanvas = document.getElementById('snake-canvas');
+    const snkCtx = snakeCanvas.getContext('2d');
+    const COLS = 36, ROWS = 12;
+    let snake = [{ x: 6, y: 6 }, { x: 5, y: 6 }, { x: 4, y: 6 }];
+    let dir = { x: 1, y: 0 }, nextDir = { x: 1, y: 0 };
+    let snakeRunning = false, snakePaused = false;
+    let score = 0, eatenCount = 0;
+    let bestScore = parseInt(localStorage.getItem('satvik_snake_best') || '0', 10);
+    document.getElementById('snake-best').textContent = bestScore;
+
+    // Seed grid food using Satvik's real commit levels
+    let boardFood = [];
+    const bonusTags = ['TS', 'PY', 'AI', 'FAST', 'DSPY'];
+    function seedBoard() {
+      boardFood = [];
+      for (let i = 0; i < 16; i++) {
+        const d = days[(i * 19 + 5) % days.length] || { date: '2026-12-17', count: 5, level: 2 };
+        boardFood.push({
+          x: Math.floor(Math.random() * COLS),
+          y: Math.floor(Math.random() * ROWS),
+          level: Math.max(1, d.level || ((i % 4) + 1)),
+          date: d.date,
+          commits: Math.max(1, d.count || ((i % 6) + 1)),
+          bonus: i % 5 === 0 ? bonusTags[(i / 5) % bonusTags.length] : null
+        });
+      }
+    }
+    seedBoard();
+
+    function spawnOneFood() {
+      const d = days[Math.floor(Math.random() * days.length)] || { date: '2026-12-17', count: 4, level: 2 };
+      let fx, fy;
+      do {
+        fx = Math.floor(Math.random() * COLS);
+        fy = Math.floor(Math.random() * ROWS);
+      } while (snake.some(s => s.x === fx && s.y === fy));
+      boardFood.push({
+        x: fx, y: fy,
+        level: Math.max(1, d.level || 2),
+        date: d.date,
+        commits: Math.max(1, d.count || 3),
+        bonus: Math.random() < 0.25 ? bonusTags[Math.floor(Math.random() * bonusTags.length)] : null
+      });
+    }
+
+    function setSnakeDir(newDir) {
+      if (newDir === 'UP' && dir.y !== 1) nextDir = { x: 0, y: -1 };
+      if (newDir === 'DOWN' && dir.y !== -1) nextDir = { x: 0, y: 1 };
+      if (newDir === 'LEFT' && dir.x !== 1) nextDir = { x: -1, y: 0 };
+      if (newDir === 'RIGHT' && dir.x !== -1) nextDir = { x: 1, y: 0 };
+      if (!snakeRunning) startSnake();
+    }
+
+    function startSnake() {
+      snake = [{ x: 6, y: 6 }, { x: 5, y: 6 }, { x: 4, y: 6 }];
+      dir = { x: 1, y: 0 }; nextDir = { x: 1, y: 0 };
+      score = 0; eatenCount = 0; snakeRunning = true; snakePaused = false;
+      seedBoard();
+      document.getElementById('snake-score').textContent = '0';
+      document.getElementById('snake-eaten').textContent = '0';
+      document.getElementById('snake-log').textContent = 'Game Live! Steer with Arrow Keys ↑ ↓ ← → or WASD';
+      snakeCanvas.focus();
+    }
+
+    document.getElementById('snake-start').addEventListener('click', startSnake);
+    document.getElementById('snake-pause').addEventListener('click', () => {
+      if (!snakeRunning) return;
+      snakePaused = !snakePaused;
+      document.getElementById('snake-pause').textContent = snakePaused ? '▶ Resume' : '⏸ Pause';
+    });
+    document.querySelectorAll('.dpad button').forEach(b => b.addEventListener('click', () => setSnakeDir(b.dataset.dir)));
+
+    window.addEventListener('keydown', e => {
+      const keys = { ArrowUp: 'UP', ArrowDown: 'DOWN', ArrowLeft: 'LEFT', ArrowRight: 'RIGHT', w: 'UP', s: 'DOWN', a: 'LEFT', d: 'RIGHT', W: 'UP', S: 'DOWN', A: 'LEFT', D: 'RIGHT' };
+      if (keys[e.key]) {
+        if (document.activeElement === snakeCanvas || snakeRunning) e.preventDefault();
+        setSnakeDir(keys[e.key]);
+      } else if (e.key === ' ' && document.activeElement === snakeCanvas) {
+        e.preventDefault();
+        snakePaused = !snakePaused;
+      }
+    });
+
+    function drawSnake() {
+      const dpr = window.devicePixelRatio || 1;
+      const w = snakeCanvas.clientWidth, h = snakeCanvas.clientHeight;
+      if (!w || !h) return;
+      if (snakeCanvas.width !== w * dpr || snakeCanvas.height !== h * dpr) { snakeCanvas.width = w * dpr; snakeCanvas.height = h * dpr; }
+      snkCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      snkCtx.clearRect(0, 0, w, h);
+
+      const cw = w / COLS, ch = h / ROWS;
+      const pad = 2.5;
+      // Draw faint GitHub calendar grid
+      for (let gx = 0; gx < COLS; gx++) {
+        for (let gy = 0; gy < ROWS; gy++) {
+          snkCtx.fillStyle = 'rgba(30, 41, 59, 0.55)';
+          snkCtx.beginPath();
+          snkCtx.roundRect(gx * cw + pad, gy * ch + pad, cw - pad * 2, ch - pad * 2, 4);
+          snkCtx.fill();
+        }
+      }
+      // Draw commit food squares
+      const foodColors = ['#166534', '#16a34a', '#22c55e', '#38bdf8'];
+      boardFood.forEach(f => {
+        snkCtx.fillStyle = f.bonus ? '#f97316' : foodColors[Math.min(3, f.level - 1)];
+        snkCtx.beginPath();
+        snkCtx.roundRect(f.x * cw + pad, f.y * ch + pad, cw - pad * 2, ch - pad * 2, 4);
+        snkCtx.fill();
+        if (f.bonus) {
+          snkCtx.fillStyle = '#fff';
+          snkCtx.font = 'bold 8px "JetBrains Mono", monospace';
+          snkCtx.textAlign = 'center';
+          snkCtx.fillText(f.bonus, f.x * cw + cw / 2, f.y * ch + ch / 2 + 3);
+        }
+      });
+      // Draw Snake
+      snake.forEach((seg, idx) => {
+        snkCtx.fillStyle = idx === 0 ? '#fbbf24' : (idx % 2 === 0 ? '#a855f7' : '#818cf8');
+        snkCtx.beginPath();
+        snkCtx.roundRect(seg.x * cw + 1.5, seg.y * ch + 1.5, cw - 3, ch - 3, 5);
+        snkCtx.fill();
+      });
+
+      if (!snakeRunning) {
+        snkCtx.fillStyle = 'rgba(5, 8, 20, 0.62)';
+        snkCtx.fillRect(0, 0, w, h);
+        snkCtx.fillStyle = '#f8fafc';
+        snkCtx.font = 'bold 16px "JetBrains Mono", monospace';
+        snkCtx.textAlign = 'center';
+        snkCtx.fillText('PRESS ARROW KEYS OR CLICK ▶ START TO PLAY', w / 2, h / 2);
+      }
+    }
+
+    let lastStep = 0;
+    function snakeLoop(ts) {
+      const interval = parseInt(document.getElementById('snake-speed').value, 10);
+      if (snakeRunning && !snakePaused && ts - lastStep >= interval) {
+        lastStep = ts;
+        dir = nextDir;
+        let nx = snake[0].x + dir.x, ny = snake[0].y + dir.y;
+        const wrap = document.getElementById('snake-wrap').checked;
+        if (wrap) {
+          nx = (nx + COLS) % COLS;
+          ny = (ny + ROWS) % ROWS;
+        } else if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) {
+          snakeRunning = false;
+          document.getElementById('snake-log').textContent = `Game Over! Final Score: ${score}. Press ▶ Start or Arrow Key!`;
+        }
+        if (snakeRunning) {
+          if (snake.some(s => s.x === nx && s.y === ny)) {
+            snakeRunning = false;
+            document.getElementById('snake-log').textContent = `Self-collision! Final Score: ${score}. Press ▶ Start!`;
+          } else {
+            snake.unshift({ x: nx, y: ny });
+            const fIdx = boardFood.findIndex(f => f.x === nx && f.y === ny);
+            if (fIdx !== -1) {
+              const eaten = boardFood[fIdx];
+              boardFood.splice(fIdx, 1);
+              spawnOneFood();
+              const pts = eaten.bonus ? 40 : eaten.level * 10;
+              score += pts; eatenCount += 1;
+              if (score > bestScore) { bestScore = score; localStorage.setItem('satvik_snake_best', String(bestScore)); }
+              document.getElementById('snake-score').textContent = String(score);
+              document.getElementById('snake-best').textContent = String(bestScore);
+              document.getElementById('snake-eaten').textContent = String(eatenCount);
+              document.getElementById('snake-log').textContent = eaten.bonus
+                ? `Consumed ${eaten.bonus} Tech Orb (+40 pts) on ${eaten.date}!`
+                : `Ate ${eaten.date} (${eaten.commits} commits, +${pts} pts)!`;
+            } else {
+              snake.pop();
+            }
+          }
+        }
+      }
+      drawSnake();
+      requestAnimationFrame(snakeLoop);
+    }
+    requestAnimationFrame(snakeLoop);
+
+    // =========================================================================
+    // 1. THREE.JS INTERACTIVE ORANGE-LIT BLACK HOLE CONSUMING TECH STACKS
+    // =========================================================================
+    const cosmosCanvas = document.getElementById('cosmos-canvas');
+    let speedMult = 0.5;
+    document.querySelectorAll('.speed-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.speed-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      speedMult = parseFloat(b.dataset.speed);
+    }));
+
+    const stackCatalog = [
+      { label: 'TypeScript', color: '#38bdf8' },
+      { label: 'Python', color: '#22c55e' },
+      { label: 'JavaScript', color: '#facc15' },
+      { label: 'Angular', color: '#f43f5e' },
+      { label: 'FastAPI', color: '#2dd4bf' },
+      { label: 'LangGraph', color: '#fb923c' },
+      { label: 'DSPy', color: '#a855f7' },
+      { label: 'Next.js', color: '#fbbf24' },
+      { label: 'Docker', color: '#38bdf8' },
+      { label: 'AWS', color: '#f97316' },
+    ];
+
+    async function initBlackHole() {
+      try {
+        const THREE = await import('three');
+        const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+
+        const renderer = new THREE.WebGLRenderer({ canvas: cosmosCanvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(cosmosCanvas.clientWidth, cosmosCanvas.clientHeight);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(48, cosmosCanvas.clientWidth / cosmosCanvas.clientHeight, 0.1, 200);
+        camera.position.set(-2.2, 4.6, 16.5);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.target.set(-1.6, -0.4, 0);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.minDistance = 7;
+        controls.maxDistance = 30;
+        document.getElementById('reset-cam').addEventListener('click', () => {
+          camera.position.set(-2.2, 4.6, 16.5); controls.target.set(-1.6, -0.4, 0);
+        });
+
+        // Starfield
+        const starGeo = new THREE.BufferGeometry();
+        const starPos = new Float32Array(1400 * 3);
+        for (let i = 0; i < starPos.length; i++) starPos[i] = (Math.random() - 0.5) * 90;
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+        const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xfdba74, size: 0.13, transparent: true, opacity: 0.72 }));
+        scene.add(stars);
+
+        // Gargantua Black Hole Core
+        const bhGroup = new THREE.Group();
+        const eventHorizon = new THREE.Mesh(
+          new THREE.SphereGeometry(1.75, 48, 48),
+          new THREE.MeshBasicMaterial({ color: 0x010104 })
+        );
+        const photonRing = new THREE.Mesh(
+          new THREE.TorusGeometry(1.86, 0.06, 20, 100),
+          new THREE.MeshBasicMaterial({ color: 0xffedd5 })
+        );
+        const lensingRing = new THREE.Mesh(
+          new THREE.TorusGeometry(2.35, 0.12, 20, 100),
+          new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.72 })
+        );
+        lensingRing.rotation.x = 0.15;
+        bhGroup.add(eventHorizon, photonRing, lensingRing);
+
+        // Tilted Swirling Orange Accretion Disk Particles
+        const diskGroup = new THREE.Group();
+        diskGroup.rotation.set(Math.PI / 2 - 0.28, 0, 0.22);
+        const diskCount = 1600;
+        const diskPos = new Float32Array(diskCount * 3);
+        const diskCol = new Float32Array(diskCount * 3);
+        const diskMeta = [];
+        for (let i = 0; i < diskCount; i++) {
+          const r = 2.15 + Math.pow(Math.random(), 1.4) * 3.8;
+          const ang = Math.random() * Math.PI * 2;
+          diskMeta.push({ r, ang, spd: (2.8 / (r * 0.7)) });
+          diskPos[i * 3] = Math.cos(ang) * r;
+          diskPos[i * 3 + 1] = Math.sin(ang) * r;
+          diskPos[i * 3 + 2] = (Math.random() - 0.5) * 0.18;
+          const heat = 1.0 - (r - 2.15) / 3.8;
+          diskCol[i * 3] = 1.0;
+          diskCol[i * 3 + 1] = 0.35 + heat * 0.55;
+          diskCol[i * 3 + 2] = heat * 0.35;
+        }
+        const diskGeo = new THREE.BufferGeometry();
+        diskGeo.setAttribute('position', new THREE.BufferAttribute(diskPos, 3));
+        diskGeo.setAttribute('color', new THREE.BufferAttribute(diskCol, 3));
+        const diskPoints = new THREE.Points(diskGeo, new THREE.PointsMaterial({ size: 0.12, vertexColors: true, transparent: true, opacity: 0.92 }));
+        diskGroup.add(diskPoints);
+        bhGroup.add(diskGroup);
+        scene.add(bhGroup);
+
+        // Spiraling Technology Orbs Consumed by Black Hole
+        function makeBadgeSprite(text, color) {
+          const c = document.createElement('canvas'); c.width = 220; c.height = 64;
+          const cx = c.getContext('2d');
+          cx.fillStyle = 'rgba(10, 15, 30, 0.88)';
+          cx.strokeStyle = color; cx.lineWidth = 4;
+          cx.beginPath(); cx.roundRect(6, 8, 208, 48, 24); cx.fill(); cx.stroke();
+          cx.fillStyle = '#f8fafc';
+          cx.font = 'bold 24px "JetBrains Mono", monospace';
+          cx.textAlign = 'center'; cx.fillText(text, 110, 40);
+          const tex = new THREE.CanvasTexture(c);
+          const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
+          sp.scale.set(1.9, 0.55, 1);
+          return sp;
+        }
+
+        const consumedTech = [];
+        function spawnTechOrb(item, u = 0) {
+          const sp = makeBadgeSprite(item.label, item.color);
+          sp.userData = { u, startAng: Math.random() * Math.PI * 2, tilt: (Math.random() - 0.5) * 0.45 };
+          scene.add(sp);
+          consumedTech.push(sp);
+        }
+        stackCatalog.forEach((item, idx) => spawnTechOrb(item, idx / stackCatalog.length));
+
+        document.getElementById('feed-bh').addEventListener('click', () => {
+          for (let i = 0; i < 4; i++) spawnTechOrb(stackCatalog[Math.floor(Math.random() * stackCatalog.length)], 0);
+        });
+
+        // Orbiting Project Planets
+        const planetMeshes = [];
+        const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
+        const tooltip = document.getElementById('planet-tooltip');
+        const list = (DATA.flagships || []).length ? DATA.flagships : [];
+        list.forEach((proj, idx) => {
+          const ringRadius = 6.4 + (idx % 3) * 1.9;
+          const orbitGroup = new THREE.Group();
+          orbitGroup.rotation.set(((idx % 3) - 1) * 0.22, 0, (idx % 2) ? 0.14 : -0.14);
+          const ringGeo = new THREE.RingGeometry(ringRadius - 0.015, ringRadius + 0.015, 96);
+          ringGeo.rotateX(Math.PI / 2);
+          orbitGroup.add(new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: proj.accent || '#fb923c', side: THREE.DoubleSide, transparent: true, opacity: 0.2 })));
+          const planet = new THREE.Mesh(new THREE.SphereGeometry(0.38, 22, 22), new THREE.MeshBasicMaterial({ color: proj.accent || '#38bdf8' }));
+          planet.add(new THREE.Mesh(new THREE.SphereGeometry(0.54, 14, 14), new THREE.MeshBasicMaterial({ color: proj.accent || '#38bdf8', wireframe: true, transparent: true, opacity: 0.35 })));
+          planet.userData = { proj, ringRadius, angle: (idx / list.length) * Math.PI * 2, speed: 0.25 / (1 + (idx % 3) * 0.3) };
+          orbitGroup.add(planet); scene.add(orbitGroup); planetMeshes.push(planet);
+        });
+
+        cosmosCanvas.addEventListener('pointermove', e => {
+          const rect = cosmosCanvas.getBoundingClientRect();
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointer, camera);
+          const hits = raycaster.intersectObjects(planetMeshes, false);
+          if (hits.length) {
+            const p = hits[0].object.userData.proj;
+            tooltip.style.display = 'block'; tooltip.style.left = `${e.clientX + 14}px`; tooltip.style.top = `${e.clientY + 14}px`;
+            tooltip.innerHTML = `<div class="mono" style="font-size:0.7rem;color:${p.accent || '#fb923c'}">${p.category || ''}</div><div style="font-weight:700">${p.title}</div><div style="font-size:0.78rem;color:var(--subtext)">Click to inspect</div>`;
+            cosmosCanvas.style.cursor = 'pointer';
+          } else {
+            tooltip.style.display = 'none'; cosmosCanvas.style.cursor = 'grab';
+          }
+        });
+        cosmosCanvas.addEventListener('click', e => {
+          const rect = cosmosCanvas.getBoundingClientRect();
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointer, camera);
+          const hits = raycaster.intersectObjects(planetMeshes, false);
+          if (hits.length) openInspector(hits[0].object.userData.proj);
+          else spawnTechOrb(stackCatalog[Math.floor(Math.random() * stackCatalog.length)], 0);
+        });
+
+        window.addEventListener('resize', () => {
+          camera.aspect = cosmosCanvas.clientWidth / cosmosCanvas.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(cosmosCanvas.clientWidth, cosmosCanvas.clientHeight);
+          drawSkyline(); drawDonut();
+        });
+
+        let last = performance.now();
+        function animate(now) {
+          const dt = Math.min(0.05, (now - last) / 1000); last = now;
+          photonRing.lookAt(camera.position);
+          const pArr = diskGeo.attributes.position.array;
+          for (let i = 0; i < diskCount; i++) {
+            diskMeta[i].ang += dt * diskMeta[i].spd * speedMult;
+            pArr[i * 3] = Math.cos(diskMeta[i].ang) * diskMeta[i].r;
+            pArr[i * 3 + 1] = Math.sin(diskMeta[i].ang) * diskMeta[i].r;
+          }
+          diskGeo.attributes.position.needsUpdate = true;
+          stars.rotation.y += dt * 0.03 * speedMult;
+
+          consumedTech.forEach(sp => {
+            sp.userData.u = (sp.userData.u + dt * 0.095 * speedMult) % 1;
+            const u = sp.userData.u;
+            const r = 6.2 * (1 - 0.72 * Math.pow(u, 0.85));
+            const ang = sp.userData.startAng + u * Math.PI * 4.5;
+            sp.position.set(Math.cos(ang) * r, Math.sin(ang) * r * sp.userData.tilt, Math.sin(ang) * r * 0.85);
+            const sc = Math.max(0.2, 1 - 0.8 * Math.pow(u, 1.4));
+            sp.scale.set(1.9 * sc, 0.55 * sc, 1);
+            sp.material.opacity = Math.min(1, u * 5) * (1 - Math.max(0, (u - 0.75) / 0.25));
+          });
+
+          planetMeshes.forEach(pm => {
+            pm.userData.angle += dt * pm.userData.speed * speedMult;
+            pm.position.set(Math.cos(pm.userData.angle) * pm.userData.ringRadius, Math.sin(pm.userData.angle * 2) * 0.25, Math.sin(pm.userData.angle) * pm.userData.ringRadius);
+          });
+          controls.update();
+          renderer.render(scene, camera);
+          requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+      } catch (err) {
+        console.warn('Engaging 2D Black Hole fallback:', err);
+        init2DBlackHoleFallback();
+      }
+    }
+
+    function init2DBlackHoleFallback() {
+      const ctx = cosmosCanvas.getContext('2d');
+      let t = 0;
+      const items = stackCatalog.map((s, i) => ({ ...s, u: i / stackCatalog.length, startAng: i * 0.9 }));
+      document.getElementById('feed-bh').addEventListener('click', () => {
+        const s = stackCatalog[Math.floor(Math.random() * stackCatalog.length)];
+        items.push({ ...s, u: 0, startAng: Math.random() * Math.PI * 2 });
+      });
+      function loop() {
+        const dpr = window.devicePixelRatio || 1;
+        const w = cosmosCanvas.clientWidth, h = cosmosCanvas.clientHeight;
+        if (cosmosCanvas.width !== w * dpr || cosmosCanvas.height !== h * dpr) { cosmosCanvas.width = w * dpr; cosmosCanvas.height = h * dpr; }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        const cx = w * 0.62, cy = h * 0.48;
+        const g = ctx.createRadialGradient(cx, cy, 42, cx, cy, 230);
+        g.addColorStop(0, '#000'); g.addColorStop(0.24, 'rgba(249, 115, 22, 0.72)'); g.addColorStop(1, 'transparent');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 230, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.ellipse(cx, cy, 175, 48, -0.22, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#010205'; ctx.beginPath(); ctx.arc(cx, cy, 46, 0, Math.PI * 2); ctx.fill();
+        t += 0.008 * speedMult;
+        items.forEach(it => {
+          it.u = (it.u + 0.0025 * speedMult) % 1;
+          const r = 210 * (1 - 0.78 * it.u);
+          const ang = it.startAng + it.u * 12 + t;
+          const px = cx + Math.cos(ang) * r, py = cy + Math.sin(ang) * r * 0.56;
+          ctx.globalAlpha = Math.max(0.1, 1 - it.u);
+          ctx.fillStyle = it.color;
+          ctx.font = 'bold 12px "JetBrains Mono", monospace';
+          ctx.fillText(it.label, px, py);
+          ctx.globalAlpha = 1;
+        });
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
+    initBlackHole();
   </script>
 </body>
 </html>

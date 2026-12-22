@@ -1,8 +1,8 @@
-name: Sync Profile, Skills & Projects
+name: Sync Animated Profile & Auto-Append Projects
 
 on:
   schedule:
-    # Off-peak once-daily sync for profile, skill map, exploration notes & projects.
+    # Off-peak once-daily sync for live SVGs, 3D Skyline, Snake & project catalog.
     # (Daily README Pulse runs separately 2x/day under the same concurrency group.)
     - cron: "11 6 * * *"
   workflow_dispatch:
@@ -33,11 +33,30 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate Profile, Skills, Timeline & Project Assets
+      - name: Generate 3D, Heartbeat, Timeline & Project SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_METRICS_TOKEN: ${{ secrets.GH_METRICS_TOKEN }}
         run: python scripts/generate_profile.py
+
+      - name: Generate Contribution Snake SVGs
+        continue-on-error: true
+        uses: Platane/snk@v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake.svg
+            dist/github-snake-dark.svg?palette=github-dark
+
+      - name: Generate 3D Isometric Contribution Skyline
+        continue-on-error: true
+        uses: yoshi389111/github-profile-3d-contrib@v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      - name: Enforce Distinct Python vs TypeScript Colors in 3D Skyline
+        run: python scripts/generate_profile.py --postprocess-only
 
       - name: Commit and push updated profile assets
         shell: bash
@@ -45,12 +64,12 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/ data/ docs/data.json
+          git add README.md assets/ data/ docs/data.json dist/ profile-3d-contrib/
           if git diff --cached --quiet; then
             echo "No profile asset changes to commit."
             exit 0
           fi
-          git commit -m "chore(profile): sync profile, skills & projects [skip ci]"
+          git commit -m "chore(profile): auto-sync animated SVGs & projects [skip ci]"
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then
               exit 0

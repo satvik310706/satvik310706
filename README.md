@@ -1,19 +1,22 @@
 <div align="center">
 
-<!-- PERSONAL PROFILE HERO -->
-<a href="https://satvik310706.github.io/satvik310706/#about">
+<!-- INTERACTIVE ORANGE BLACK HOLE HERO BANNER -->
+<a href="https://satvik310706.github.io/satvik310706/#blackhole">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-  <img src="./assets/hero-dark.svg" alt="Pedamallu Satvik — education, current role, location, and learning interests" width="100%">
+  <img src="./assets/hero-dark.svg" alt="Pedamallu Satvik - Orange-Lit Black Hole Interactive Hero" width="100%">
 </picture>
 </a>
 
 <br/>
 
 <!-- ACTION COMMAND BAR -->
-<a href="https://satvik310706.github.io/satvik310706/#skills">
-  <img src="https://img.shields.io/badge/Explore%20My%20Skills-%E2%86%97%20Search%20%26%20Drag-0ea5e9?style=for-the-badge" alt="Explore and build a skills toolkit"/>
+<a href="https://satvik310706.github.io/satvik310706/">
+  <img src="https://img.shields.io/badge/Interactive%20Black%20Hole%20%26%20Snake%20Lab-%F0%9F%94%A5%20Launch%203D%20Arena-f97316?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Interactive 3D Lab"/>
+</a>
+<a href="https://satvik310706.github.io/satvik310706/#snake">
+  <img src="https://img.shields.io/badge/Play%20Contribution%20Snake-%F0%9F%8E%AE%20Arrow%20Keys-22c55e?style=for-the-badge" alt="Play Snake"/>
 </a>
 <a href="https://glittery-brioche-9bea1e.netlify.app/">
   <img src="https://img.shields.io/badge/Portfolio-glittery--brioche-a855f7?style=for-the-badge&logo=netlify&logoColor=white" alt="Portfolio"/>
@@ -38,70 +41,85 @@
 
 - 🎓 **BSc Computer Science @ BITS Pilani** (`2024 – Present`) & Full-Stack Engineering @ **NIAT**, Hyderabad
 - 💼 **Full-Stack Developer Intern — Angular & FastAPI** — shipped production dashboards, auth systems, async APIs & real-world client commerce platforms
-- 🧠 **Generative AI & Agents** — exploring **LLMs, prompt engineering, LangChain, LangGraph, DSPy, RAG, AI agents, MCP, Gemini API, Groq API, Hugging Face, embeddings & vector databases**
-- 🧩 **Full-Stack Engineering** — building across **Angular, React, Next.js, FastAPI, Flask, Node.js, Spring Boot fundamentals, PostgreSQL, MySQL, MongoDB, Redis, Docker, Git & CI/CD fundamentals**
+- 🧠 **GenAI & Agentic AI Engineer** — building multi-agent workflows & evaluation pipelines with **LangChain, LangGraph, LangSmith, DSPy, CrewAI, FAISS, ChromaDB, MCP, Gemini & Ollama**
+- ☁️ **Full-Stack, Mobile & Cloud** — architecting end-to-end systems across **Angular, Next.js 16, React 19, FastAPI, Spring Boot, Flutter, PostgreSQL/Prisma, MongoDB, Redis, AWS, Docker, Vercel, Render & Cloudflare R2**
 
 ---
 
-### 🧰 Technical Skills — Search, Explore & Build a Toolkit
+### ❤️ Synchronized 1-2-3 Coding Heartbeat (`TypeScript ↔ Python ↔ GenAI`)
 
 <div align="center">
-<a href="https://satvik310706.github.io/satvik310706/#skills">
+<a href="https://satvik310706.github.io/satvik310706/#heartbeat">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/skills-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/skills-light.svg">
-  <img src="./assets/skills-dark.svg" alt="Pedamallu Satvik’s technical skills across ten labeled areas" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/heartbeat-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/heartbeat-light.svg">
+  <img src="./assets/heartbeat-dark.svg" alt="1-2-3 Intersecting Coding Heartbeat ECG" width="100%">
 </picture>
 </a>
 <br/>
-<sub><i>Click to open the live skills explorer. Search and filter skills, then click or drag them into a personal toolkit →</i></sub>
+<sub><i>Click above to open the live interactive 1-2-3 oscilloscope &amp; toggle language channels →</i></sub>
 </div>
 
-<details>
-<summary><b>Open the complete skills list</b></summary>
+---
 
-#### Programming Languages
-`Python`, `C++`, `JavaScript`, `TypeScript`, `SQL`, `HTML5`, `CSS3`
+### 🧊 Interactive 3D Isometric Contribution Skyline & Playable Snake Arena
 
-#### Frontend Development
-`Angular`, `React`, `Next.js`, `Bootstrap`, `Responsive Web Design`, `Component-Based Development`, `UI Integration`
+<div align="center">
+<a href="https://satvik310706.github.io/satvik310706/#skyline">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-view.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-green-animate.svg">
+  <img src="./profile-3d-contrib/profile-night-view.svg" alt="3D Isometric Contribution Graph" width="100%">
+</picture>
+</a>
+<br/>
+<sub><i>🧊 Distinct colors: TypeScript (Cyan) vs Python (Emerald) • <a href="https://satvik310706.github.io/satvik310706/#skyline"><b>Click to hover every 3D pillar &amp; inspect daily commit counts →</b></a></i></sub>
 
-#### Backend Development
-`Python FastAPI`, `Flask`, `Node.js`, `RESTful API Development`, `JWT Authentication`, `Role-Based Access Control`, `API Integration`
+<br/><br/>
 
-#### Java Backend Technologies
-`Java`, `Spring Boot fundamentals`, `Spring MVC`, `Spring Data JPA concepts`, `Hibernate concepts`
-
-#### Databases
-`MongoDB`, `PostgreSQL`, `MySQL`, `Redis fundamentals`, `Database Design`, `SQL Queries`, `Database Normalization`
-
-#### AI & Generative AI
-`Generative AI`, `Large Language Models (LLMs)`, `Prompt Engineering`, `LangChain`, `LangGraph`, `DSPy`, `RAG`, `AI Agents`, `MCP`, `Gemini API`, `Groq API`, `Hugging Face`, `Embeddings`, `Vector Databases (ChromaDB, FAISS)`
-
-#### DevOps & Cloud
-`Docker`, `Docker Compose`, `Git`, `GitHub`, `GitLab`, `CI/CD fundamentals`, `Linux`, `Ubuntu`, `WSL2`, `Render`, `Vercel`
-
-#### Distributed Systems
-`Microservices Architecture fundamentals`, `Apache Kafka concepts`, `Event-Driven Architecture`, `Redis and Celery fundamentals`
-
-#### Data Analysis & Visualization
-`Pandas`, `NumPy`, `Matplotlib`, `Tkinter`, `Excel`, `CSV Processing`, `Data Visualization`
-
-#### Core Computer Science
-`Data Structures and Algorithms`, `Object-Oriented Programming`, `DBMS`, `Operating Systems`, `Computer Networks`, `SOLID Principles`, `Design Patterns`, `Low-Level Design`
-
-</details>
+<a href="https://satvik310706.github.io/satvik310706/#snake">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./dist/github-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./dist/github-snake.svg">
+  <img src="./dist/github-snake-dark.svg" alt="GitHub Contribution Snake" width="100%">
+</picture>
+</a>
+<br/>
+<sub><i>🎮 <a href="https://satvik310706.github.io/satvik310706/#snake"><b>Click to play the Interactive Arrow-Key Snake Game on my real commit graph →</b></a></i></sub>
+</div>
 
 ---
 
 ### ⏳ Journey Timeline — From First Code to 7-Agent AI Swarms
 
 <div align="center">
-<a href="https://satvik310706.github.io/satvik310706/#journey">
+<a href="https://satvik310706.github.io/satvik310706/#timeline">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/timeline-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/timeline-light.svg">
   <img src="./assets/timeline-dark.svg" alt="Slow-Motion Engineering Journey Timeline" width="100%">
+</picture>
+</a>
+</div>
+
+---
+
+### 🪐 3D Orbiting Tech Constellation & Language Telemetry
+
+<div align="center">
+<a href="https://satvik310706.github.io/satvik310706/#stack">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-universe-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/tech-universe-light.svg">
+  <img src="./assets/tech-universe-dark.svg" alt="3D Orbiting Tech Stack Constellation" width="100%">
+</picture>
+</a>
+<br/><br/>
+<a href="https://satvik310706.github.io/satvik310706/#skyline">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/lang-bars-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/lang-bars-light.svg">
+  <img src="./assets/lang-bars-dark.svg" alt="Language Telemetry &amp; Multi-Runtime Breakdown" width="100%">
 </picture>
 </a>
 </div>
@@ -216,13 +234,13 @@
 
 ---
 
-### 🔎 What I’m Exploring — Learning in Public
+### 📡 Curiosity Radar — Always Learning Next
 
 <div align="center">
-  <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/exploration-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/exploration-light.svg">
-  <img src="./assets/exploration-dark.svg" alt="Pedamallu Satvik’s current learning interests in AI, distributed systems, and full-stack engineering" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/radar-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/radar-light.svg">
+  <img src="./assets/radar-dark.svg" alt="Always Curious Radar" width="100%">
 </picture>
 </div>
 
@@ -257,5 +275,5 @@
 </div>
 
 <p align="center">
-  <sub>⚡ Profile, projects, skills, and exploration notes are kept current with GitHub Actions • Last generated: <code>2026-12-22 09:03 UTC</code> • Tag any new repo with <code>featured</code> to auto-promote it.</sub>
+  <sub>⚡ Auto-synced &amp; animated via Orange Black Hole 3D Engine + GitHub Actions • Last generated: <code>2026-12-22 06:37 UTC</code> • Tag any new repo with <code>featured</code> to auto-promote it.</sub>
 </p>
