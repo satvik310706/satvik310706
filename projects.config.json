@@ -295,5 +295,97 @@
     { "label": "LLM Eval & Observability (LangSmith)", "angle": 195, "dist": 0.80, "color": "#22c55e" },
     { "label": "Distributed Cloud & gRPC Systems", "angle": 270, "dist": 0.65, "color": "#f59e0b" },
     { "label": "High-Scale Angular & FastAPI", "angle": 325, "dist": 0.48, "color": "#ec4899" }
+  ],
+  "technicalSkills": [
+    {
+      "id": "languages",
+      "category": "Programming Languages",
+      "short": "Languages",
+      "icon": "code",
+      "color": "#38bdf8",
+      "summary": "Core languages for web apps, APIs, databases, and DSA.",
+      "items": ["Python", "C++", "JavaScript", "TypeScript", "SQL", "HTML5", "CSS3"]
+    },
+    {
+      "id": "frontend",
+      "category": "Frontend Development",
+      "short": "Frontend",
+      "icon": "layout",
+      "color": "#f43f5e",
+      "summary": "Responsive, component-driven web interfaces and UI integration.",
+      "items": ["Angular", "React", "Next.js", "Bootstrap", "Responsive Web Design", "Component-Based Development", "UI Integration"]
+    },
+    {
+      "id": "backend",
+      "category": "Backend Development",
+      "short": "Backend",
+      "icon": "server",
+      "color": "#22c55e",
+      "summary": "Async REST APIs, authentication, RBAC, and service integrations.",
+      "items": ["Python FastAPI", "Flask", "Node.js", "RESTful API Development", "JWT Authentication", "Role-Based Access Control", "API Integration"]
+    },
+    {
+      "id": "java-backend",
+      "category": "Java Backend Technologies",
+      "short": "Java Backend",
+      "icon": "coffee",
+      "color": "#f97316",
+      "summary": "Object-oriented backend foundations with Java and Spring.",
+      "items": ["Java", "Spring Boot fundamentals", "Spring MVC", "Spring Data JPA concepts", "Hibernate concepts"]
+    },
+    {
+      "id": "databases",
+      "category": "Databases",
+      "short": "Databases",
+      "icon": "database",
+      "color": "#a855f7",
+      "summary": "Relational, document, and in-memory data modeling & querying.",
+      "items": ["MongoDB", "PostgreSQL", "MySQL", "Redis fundamentals", "Database Design", "SQL Queries", "Database Normalization"]
+    },
+    {
+      "id": "ai-genai",
+      "category": "AI & Generative AI",
+      "short": "AI & GenAI",
+      "icon": "sparkles",
+      "color": "#2dd4bf",
+      "summary": "LLM apps, agent workflows, RAG pipelines, and vector search.",
+      "items": ["Generative AI", "Large Language Models (LLMs)", "Prompt Engineering", "LangChain", "LangGraph", "DSPy", "RAG", "AI Agents", "MCP", "Gemini API", "Groq API", "Hugging Face", "Embeddings", "Vector Databases (ChromaDB, FAISS)"]
+    },
+    {
+      "id": "devops-cloud",
+      "category": "DevOps & Cloud",
+      "short": "DevOps & Cloud",
+      "icon": "cloud",
+      "color": "#06b6d4",
+      "summary": "Containers, version control, CI/CD, Linux environments, and deploys.",
+      "items": ["Docker", "Docker Compose", "Git", "GitHub", "GitLab", "CI/CD fundamentals", "Linux", "Ubuntu", "WSL2", "Render", "Vercel"]
+    },
+    {
+      "id": "distributed",
+      "category": "Distributed Systems",
+      "short": "Distributed",
+      "icon": "network",
+      "color": "#f59e0b",
+      "summary": "Async task queues, messaging concepts, and service architecture.",
+      "items": ["Microservices Architecture fundamentals", "Apache Kafka concepts", "Event-Driven Architecture", "Redis and Celery fundamentals"]
+    },
+    {
+      "id": "data-analysis",
+      "category": "Data Analysis & Visualization",
+      "short": "Data Analysis",
+      "icon": "chart",
+      "color": "#ec4899",
+      "summary": "Data wrangling, plotting, spreadsheet automation, and desktop tools.",
+      "items": ["Pandas", "NumPy", "Matplotlib", "Tkinter", "Excel", "CSV Processing", "Data Visualization"]
+    },
+    {
+      "id": "core-cs",
+      "category": "Core Computer Science",
+      "short": "Core CS",
+      "icon": "cpu",
+      "color": "#818cf8",
+      "summary": "Foundations in algorithms, systems, OOP, and software design.",
+      "items": ["Data Structures and Algorithms", "Object-Oriented Programming", "DBMS", "Operating Systems", "Computer Networks", "SOLID Principles", "Design Patterns", "Low-Level Design"]
+    }
   ]
 }

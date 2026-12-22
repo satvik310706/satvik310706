@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pedamallu Satvik — Interactive Black Hole, Playable Snake &amp; 3D Lab</title>
-  <meta name="description" content="Interactive Orange-Lit Black Hole, Playable GitHub Snake Game, 1-2-3 Intersecting Heartbeat, and Hover-Interactive 3D Contribution Skyline for Pedamallu Satvik." />
+  <title>Pedamallu Satvik — Full-Stack Developer &amp; GenAI Engineer</title>
+  <meta name="description" content="Interactive portfolio for Pedamallu Subramanya Satvik — BSc CS at BITS Pilani, Angular &amp; FastAPI Developer Intern, Generative AI &amp; Distributed Systems builder." />
   <link rel="icon" href="data:," />
   <script type="importmap">
     {
@@ -21,7 +21,9 @@
     :root {
       --bg: #050814;
       --bg2: #0b1224;
-      --card: rgba(15, 23, 42, 0.82);
+      --surface: rgba(11, 18, 36, 0.88);
+      --card: rgba(15, 23, 42, 0.84);
+      --chip-bg: rgba(22, 32, 54, 0.92);
       --border: rgba(249, 115, 22, 0.28);
       --border-cool: rgba(56, 189, 248, 0.22);
       --text: #f8fafc;
@@ -31,12 +33,15 @@
       --emerald: #22c55e;
       --amber: #f59e0b;
       --orange: #f97316;
+      --rose: #f43f5e;
     }
     [data-theme="light"] {
       --bg: #f1f5f9;
-      --bg2: #e0e7ff;
-      --card: rgba(255, 255, 255, 0.9);
-      --border: rgba(234, 88, 12, 0.28);
+      --bg2: #e2e8f0;
+      --surface: rgba(248, 250, 252, 0.94);
+      --card: rgba(255, 255, 255, 0.92);
+      --chip-bg: rgba(241, 245, 249, 0.96);
+      --border: rgba(234, 88, 12, 0.30);
       --border-cool: rgba(2, 132, 199, 0.24);
       --text: #0f172a;
       --subtext: #475569;
@@ -45,25 +50,28 @@
       --emerald: #16a34a;
       --amber: #d97706;
       --orange: #ea580c;
+      --rose: #e11d48;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', system-ui, sans-serif;
-      background: radial-gradient(circle at 65% 18%, rgba(249, 115, 22, 0.14), transparent 45%), radial-gradient(circle at 18% 12%, var(--bg2), var(--bg) 68%);
+      background:
+        radial-gradient(circle at 68% 16%, rgba(249, 115, 22, 0.14), transparent 44%),
+        radial-gradient(circle at 18% 12%, var(--bg2), var(--bg) 68%);
       color: var(--text);
       overflow-x: hidden;
       min-height: 100vh;
     }
     .mono { font-family: 'JetBrains Mono', monospace; }
 
-    /* Top Nav HUD */
+    /* Top Nav */
     .hud-nav {
       position: fixed;
       top: 14px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(1240px, calc(100% - 28px));
+      width: min(1260px, calc(100% - 28px));
       z-index: 50;
       display: flex;
       align-items: center;
@@ -74,17 +82,17 @@
       background: var(--card);
       backdrop-filter: blur(16px);
       border: 1px solid var(--border-cool);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.98rem; letter-spacing: -0.02em; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.96rem; letter-spacing: -0.02em; white-space: nowrap; }
     .pulse-led {
       width: 9px; height: 9px; border-radius: 50%;
       background: var(--orange);
       box-shadow: 0 0 12px var(--orange);
-      animation: pulseLed 1.7s infinite;
+      animation: pulseLed 2.1s infinite;
     }
-    @keyframes pulseLed { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.45; } }
-    .nav-links { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    @keyframes pulseLed { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.45; } }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .btn {
       border: 1px solid var(--border-cool);
       background: rgba(56, 189, 248, 0.08);
@@ -95,18 +103,22 @@
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .btn:hover { transform: translateY(-1px); border-color: var(--orange); background: rgba(249, 115, 22, 0.16); }
+    .btn:hover { transform: translateY(-1px); border-color: var(--orange); background: rgba(249, 115, 22, 0.15); }
     .btn.primary { background: linear-gradient(135deg, var(--orange), var(--amber)); border: none; color: #fff; }
     .btn.cyan { background: linear-gradient(135deg, var(--cyan), var(--violet)); border: none; color: #fff; }
+    .btn.active { background: var(--orange); color: #fff; border-color: transparent; }
 
-    /* Hero Black Hole Arena */
-    #blackhole {
+    /* Hero */
+    #overview {
       position: relative;
       width: 100%;
       height: 100vh;
-      min-height: 650px;
+      min-height: 640px;
       overflow: hidden;
     }
     #cosmos-canvas {
@@ -121,8 +133,8 @@
     .hero-hud {
       position: absolute;
       left: clamp(18px, 4.5vw, 64px);
-      bottom: clamp(26px, 6.5vh, 66px);
-      max-width: 560px;
+      bottom: clamp(28px, 7vh, 72px);
+      max-width: 590px;
       z-index: 15;
       pointer-events: none;
     }
@@ -140,33 +152,33 @@
       backdrop-filter: blur(10px);
     }
     .hero-title {
-      font-size: clamp(2rem, 4.3vw, 3.4rem);
+      font-size: clamp(2.1rem, 4.4vw, 3.5rem);
       font-weight: 900;
-      line-height: 1.05;
+      line-height: 1.04;
       letter-spacing: -0.03em;
       background: linear-gradient(90deg, var(--cyan), var(--orange), var(--amber));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 10px;
     }
-    .hero-sub { color: var(--subtext); font-size: 0.96rem; line-height: 1.55; margin-bottom: 16px; }
+    .hero-sub { color: var(--subtext); font-size: 0.96rem; line-height: 1.6; margin-bottom: 18px; }
+    .hero-sub strong { color: var(--text); }
     .hud-controls {
       position: absolute;
       right: clamp(18px, 4vw, 48px);
-      bottom: clamp(26px, 6.5vh, 66px);
+      bottom: clamp(28px, 7vh, 72px);
       z-index: 15;
       display: flex;
       flex-direction: column;
       gap: 8px;
       align-items: flex-end;
     }
-    .speed-bar {
+    .ctrl-bar {
       display: flex; gap: 6px; padding: 6px; border-radius: 12px;
       background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(12px); flex-wrap: wrap;
     }
-    .speed-btn.active { background: var(--orange); color: #fff; border-color: transparent; }
 
-    /* Floating Tooltips & Inspector */
+    /* Tooltips & Inspector */
     #planet-tooltip, #skyline-tooltip {
       position: fixed;
       z-index: 60;
@@ -184,7 +196,7 @@
       position: fixed;
       right: 20px;
       top: 84px;
-      width: min(380px, calc(100% - 40px));
+      width: min(390px, calc(100% - 40px));
       z-index: 55;
       padding: 20px;
       border-radius: 18px;
@@ -196,10 +208,10 @@
     }
 
     /* Sections */
-    .section { width: min(1240px, calc(100% - 28px)); margin: 64px auto; }
-    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
-    .section-title { font-size: 1.68rem; font-weight: 800; letter-spacing: -0.02em; }
-    .section-sub { color: var(--subtext); font-size: 0.9rem; margin-top: 4px; }
+    .section { width: min(1260px, calc(100% - 28px)); margin: 64px auto; }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+    .section-title { font-size: 1.72rem; font-weight: 800; letter-spacing: -0.025em; }
+    .section-sub { color: var(--subtext); font-size: 0.91rem; margin-top: 4px; max-width: 720px; line-height: 1.45; }
     .panel {
       background: var(--card);
       border: 1px solid var(--border-cool);
@@ -208,7 +220,175 @@
       backdrop-filter: blur(14px);
     }
 
-    /* 3D Skyline Layout */
+    /* Interactive Draggable Technical Skills Playground */
+    .skills-toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--border-cool);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      min-width: 240px;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+    .search-input:focus { border-color: var(--orange); }
+    .skills-filters {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-cool);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .cat-pill:hover { border-color: var(--orange); }
+    .cat-pill.active { background: rgba(249, 115, 22, 0.18); border-color: var(--orange); }
+    .cat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    .skills-arena-wrap {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 16px;
+      align-items: start;
+    }
+    .skills-stage {
+      position: relative;
+      width: 100%;
+      height: 760px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.08), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(249, 115, 22, 0.08), transparent 42%),
+        var(--surface);
+      border: 1px solid var(--border-cool);
+      background-image: radial-gradient(rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+      background-size: 26px 26px;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+    }
+    #skills-links {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .domain-zone {
+      position: absolute;
+      border-radius: 14px;
+      border: 1px dashed rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.22);
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.25s ease, border-color 0.25s ease;
+    }
+    [data-theme="light"] .domain-zone {
+      background: rgba(226, 232, 240, 0.35);
+      border-color: rgba(100, 116, 139, 0.3);
+    }
+    [data-theme="light"] .domain-zone-label {
+      filter: brightness(0.66) saturate(1.35);
+    }
+    .domain-zone-label {
+      position: absolute;
+      top: 7px;
+      left: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      opacity: 0.88;
+    }
+    .skill-chip {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--chip-bg);
+      border: 1px solid var(--border-cool);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: grab;
+      z-index: 3;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      transition: box-shadow 0.16s ease, opacity 0.18s ease, border-color 0.16s ease;
+      will-change: transform;
+      touch-action: none;
+    }
+    .skill-chip svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .skill-chip:hover {
+      z-index: 15;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+    }
+    .skill-chip.dragging {
+      cursor: grabbing;
+      z-index: 40;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
+    }
+    .skill-chip.selected {
+      z-index: 25;
+      box-shadow: 0 0 0 2px var(--orange), 0 10px 26px rgba(249, 115, 22, 0.28);
+    }
+    .skill-chip.dimmed {
+      opacity: 0.18;
+      filter: grayscale(0.6);
+    }
+    .skill-detail-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-cool);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: sticky;
+      top: 84px;
+    }
+    .mini-list { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; }
+    .mini-item {
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-cool);
+      background: var(--card);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s ease;
+      display: block;
+    }
+    .mini-item:hover { border-color: var(--orange); }
+
+    /* Activity Grid */
     .skyline-grid {
       display: grid;
       grid-template-columns: 1.7fr 1fr;
@@ -219,16 +399,16 @@
     .donut-wrap { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
     #donut-canvas { width: 100%; height: 220px; display: block; }
 
-    /* Playable Snake Arena */
+    /* Contribution Game */
     .snake-layout {
       display: grid;
-      grid-template-columns: 1fr 270px;
+      grid-template-columns: 1fr 260px;
       gap: 18px;
       align-items: center;
     }
     #snake-canvas {
       width: 100%;
-      height: 310px;
+      height: 300px;
       display: block;
       border-radius: 14px;
       background: rgba(5, 8, 20, 0.85);
@@ -236,22 +416,10 @@
       outline: none;
     }
     #snake-canvas:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25); }
-    .dpad {
-      display: grid;
-      grid-template-columns: repeat(3, 52px);
-      gap: 8px;
-      justify-content: center;
-      margin: 12px 0;
-    }
+    .dpad { display: grid; grid-template-columns: repeat(3, 50px); gap: 8px; justify-content: center; margin: 10px 0; }
     .dpad button {
-      height: 46px;
-      border-radius: 10px;
-      border: 1px solid var(--border-cool);
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--text);
-      font-size: 1.1rem;
-      font-weight: 800;
-      cursor: pointer;
+      height: 44px; border-radius: 10px; border: 1px solid var(--border-cool);
+      background: rgba(56, 189, 248, 0.12); color: var(--text); font-size: 1.05rem; font-weight: 800; cursor: pointer;
     }
     .dpad button:active { background: var(--emerald); color: #050814; }
 
@@ -271,7 +439,13 @@
     .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
     .tag { font-size: 0.72rem; padding: 4px 9px; border-radius: 7px; background: rgba(56, 189, 248, 0.1); border: 1px solid var(--border-cool); color: var(--text); }
     .timeline-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-    footer { text-align: center; padding: 40px 16px; color: var(--subtext); font-size: 0.85rem; border-top: 1px solid var(--border-cool); }
+    footer { text-align: center; padding: 42px 16px; color: var(--subtext); font-size: 0.86rem; border-top: 1px solid var(--border-cool); }
+
+    @media (max-width: 1020px) {
+      .skills-arena-wrap { grid-template-columns: 1fr; }
+      .skill-detail-panel { position: static; }
+      .skills-stage { height: 880px; }
+    }
     @media (max-width: 900px) {
       .skyline-grid, .snake-layout { grid-template-columns: 1fr; }
       .hud-controls, .nav-links .hide-mobile { display: none; }
@@ -282,46 +456,49 @@
   <nav class="hud-nav">
     <div class="brand">
       <span class="pulse-led"></span>
-      <span>SATVIK <span style="color:var(--orange)" class="mono">SINGULARITY</span></span>
+      <span>Pedamallu Satvik</span>
     </div>
     <div class="nav-links">
-      <a href="#blackhole" class="btn hide-mobile">Black Hole</a>
-      <a href="#heartbeat" class="btn hide-mobile">1-2-3 Pulse</a>
-      <a href="#skyline" class="btn hide-mobile">3D Commits</a>
-      <a href="#snake" class="btn hide-mobile">Play Snake</a>
+      <a href="#overview" class="btn hide-mobile">Overview</a>
+      <a href="#skills" class="btn hide-mobile">Skills</a>
+      <a href="#activity" class="btn hide-mobile">Activity</a>
+      <a href="#journey" class="btn hide-mobile">Journey</a>
       <a href="#projects" class="btn hide-mobile">Projects</a>
+      <a href="#exploring" class="btn hide-mobile">Exploring</a>
       <button id="theme-toggle" class="btn">Theme</button>
-      <a href="https://github.com/satvik310706" class="btn primary">GitHub Profile</a>
+      <a href="https://github.com/satvik310706" class="btn primary">GitHub</a>
     </div>
   </nav>
 
-  <!-- 1. INTERACTIVE ORANGE-LIT BLACK HOLE -->
-  <section id="blackhole">
+  <!-- 1. PORTFOLIO OVERVIEW HERO -->
+  <section id="overview">
     <canvas id="cosmos-canvas"></canvas>
 
     <div class="hero-hud">
       <div class="pill mono">
         <span class="pulse-led"></span>
-        <span>EVENT HORIZON • CONSUMING TS · PYTHON · JS · GENAI · CLOUD</span>
+        <span>BITS PILANI BSc CS × NIAT  •  HYDERABAD, INDIA</span>
       </div>
       <h1 class="hero-title">Pedamallu Satvik</h1>
       <p class="hero-sub">
-        Interactive Black Hole powered by <strong>TypeScript, Python, JavaScript, Angular, FastAPI, LangChain, LangGraph, LangSmith &amp; DSPy</strong>.
-        Drag to orbit in 3D, click anywhere to feed stacks into the orange singularity, or click an orbiting project planet.
+        <strong>Full-Stack Developer Intern (Angular &amp; FastAPI)</strong> building production web platforms, backend APIs, and
+        <strong>Generative AI &amp; multi-agent systems</strong>.
+        Drag the view to explore, click orbiting projects to inspect them, or jump straight to my draggable skills board.
       </p>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button id="feed-bh" class="btn primary">🌀 Feed Stack Into Black Hole</button>
-        <a href="#snake" class="btn cyan">🎮 Play Snake Game</a>
-        <a href="#skyline" class="btn">🧊 3D Commit Explorer</a>
+        <a href="#skills" class="btn primary">Drag &amp; Explore Skills</a>
+        <a href="#projects" class="btn cyan">Selected Projects</a>
+        <a href="#activity" class="btn">Contribution Activity</a>
       </div>
     </div>
 
     <div class="hud-controls">
-      <div class="pill mono" style="margin-bottom:0;">Drag 3D • Scroll zoom • Click planet or void</div>
-      <div class="speed-bar">
-        <button class="btn speed-btn active" data-speed="0.5">Slow-Mo</button>
-        <button class="btn speed-btn" data-speed="1.1">Normal</button>
-        <button class="btn speed-btn" data-speed="2.5">Singularity</button>
+      <div class="pill mono" style="margin-bottom:0;">Drag to orbit • Scroll to zoom • Click a project node</div>
+      <div class="ctrl-bar">
+        <button class="btn speed-btn active" data-speed="0.45">Slow</button>
+        <button class="btn speed-btn" data-speed="1.0">Normal</button>
+        <button class="btn speed-btn" data-speed="2.2">Fast</button>
+        <button id="feed-bh" class="btn">Add Stack Node</button>
         <button id="reset-cam" class="btn">Reset View</button>
       </div>
     </div>
@@ -342,50 +519,82 @@
     <div id="ins-links" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
   </aside>
 
-  <!-- 2. SYNCHRONIZED 1-2-3 INTERSECTING HEARTBEAT -->
-  <section id="heartbeat" class="section">
+  <!-- 2. INTERACTIVE DRAGGABLE TECHNICAL SKILLS BOARD -->
+  <section id="skills" class="section">
     <div class="section-head">
       <div>
-        <h2 class="section-title">Synchronized 1-2-3 Intersecting Heartbeat</h2>
-        <p class="section-sub mono">Cycles rhythmically: [1] TypeScript (Cyan) → [2] Python (Emerald) → [3] GenAI &amp; Cloud (Violet)</p>
+        <h2 class="section-title">Technical Skills — Interactive Draggable Board</h2>
+        <p class="section-sub" id="skills-subtitle">
+          Drag any skill icon and label freely across the board, switch between clustered zones or freeform arrangement, filter by domain, or click a skill to see related projects.
+        </p>
       </div>
-      <div class="speed-bar" style="padding:5px;">
-        <button class="btn hb-mode active" data-hb="all">All 1-2-3</button>
-        <button class="btn hb-mode" data-hb="0">1 • TypeScript</button>
-        <button class="btn hb-mode" data-hb="1">2 • Python</button>
-        <button class="btn hb-mode" data-hb="2">3 • GenAI</button>
+      <div class="ctrl-bar" style="padding:5px;">
+        <button class="btn layout-btn active" data-layout="clusters">Clusters</button>
+        <button class="btn layout-btn" data-layout="freeform">Freeform</button>
+        <button class="btn layout-btn" data-layout="grid">Grid</button>
       </div>
     </div>
+
     <div class="panel">
-      <canvas id="ecg-canvas" style="width:100%; height:220px; display:block; border-radius:12px;"></canvas>
+      <div class="skills-toolbar">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <input id="skills-search" class="search-input" type="search" placeholder="Search skills (e.g. FastAPI, LangGraph, Kafka)..." aria-label="Search technical skills" />
+          <span class="mono" style="font-size:0.78rem; color:var(--subtext);" id="skills-count-label">10 domains • 77 skills</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="skills-shuffle" class="btn">Shuffle Positions</button>
+          <button id="skills-reset" class="btn">Reset Layout</button>
+        </div>
+      </div>
+
+      <div class="skills-filters" id="skills-filter-bar"></div>
+
+      <div class="skills-arena-wrap">
+        <div class="skills-stage" id="skills-stage" aria-label="Draggable technical skills workspace">
+          <svg id="skills-links"></svg>
+        </div>
+
+        <aside class="skill-detail-panel" id="skill-detail">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span class="mono" style="font-size:0.72rem; font-weight:700; color:var(--orange);" id="sd-cat">SKILL INSPECTOR</span>
+            <span class="mono" style="font-size:0.7rem; color:var(--subtext);" id="sd-pos">Ready</span>
+          </div>
+          <h3 style="font-size:1.2rem; font-weight:800;" id="sd-title">Pick or Drag Any Skill</h3>
+          <p style="font-size:0.86rem; color:var(--subtext); line-height:1.5;" id="sd-desc">
+            Every skill from my profile is live here. Grab a chip to move it anywhere on the board (your custom arrangement saves automatically in this browser), or click it to view matching projects and repositories.
+          </p>
+          <div class="mono" style="font-size:0.73rem; color:var(--cyan); font-weight:700; margin-top:4px;" id="sd-match-label">HIGHLIGHTED WORK</div>
+          <div class="mini-list" id="sd-projects"></div>
+        </aside>
+      </div>
     </div>
   </section>
 
-  <!-- 3. INTERACTIVE 3D ISOMETRIC CONTRIBUTION SKYLINE + DISTINCT DONUT -->
-  <section id="skyline" class="section">
+  <!-- 3. ACTIVITY & CONTRIBUTION HISTORY -->
+  <section id="activity" class="section">
     <div class="section-head">
       <div>
-        <h2 class="section-title">Interactive 3D Commit Skyline &amp; Language Telemetry</h2>
-        <p class="section-sub">Hover any 3D pillar to inspect the exact date &amp; commit count • Distinct TypeScript (Cyan) vs Python (Emerald)</p>
+        <h2 class="section-title">Activity &amp; Contribution History</h2>
+        <p class="section-sub">Hover any day to inspect exact commit counts • Language share compares TypeScript (Cyan) and Python (Emerald)</p>
       </div>
-      <div class="speed-bar" style="padding:5px;">
-        <button class="btn sky-angle active" data-tilt="0.48">Isometric 30°</button>
-        <button class="btn sky-angle" data-tilt="0.68">High View</button>
-        <button class="btn sky-angle" data-tilt="0.28">Low Skyline</button>
+      <div class="ctrl-bar" style="padding:5px;">
+        <button class="btn sky-angle active" data-tilt="0.48">Balanced</button>
+        <button class="btn sky-angle" data-tilt="0.68">Top View</button>
+        <button class="btn sky-angle" data-tilt="0.28">Horizon</button>
       </div>
     </div>
     <div class="skyline-grid">
       <div class="panel">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
-          <span class="mono" style="font-size:0.8rem; color:var(--cyan); font-weight:700;" id="skyline-hud">Hover any pillar for exact daily commits</span>
-          <span class="mono" style="font-size:0.78rem; color:var(--subtext);" id="skyline-summary">381 Contributions</span>
+          <span class="mono" style="font-size:0.8rem; color:var(--cyan); font-weight:700;" id="skyline-hud">Hover any column for date &amp; commit count</span>
+          <span class="mono" style="font-size:0.78rem; color:var(--subtext);" id="skyline-summary">GitHub Contributions</span>
         </div>
         <canvas id="skyline-canvas"></canvas>
       </div>
       <div class="panel donut-wrap">
         <div>
           <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:4px;">Language Breakdown</h3>
-          <p class="mono" style="font-size:0.76rem; color:var(--subtext);">TypeScript (Cyan) vs Python (Emerald) vs JS (Yellow)</p>
+          <p class="mono" style="font-size:0.76rem; color:var(--subtext);">Repository code share across public builds</p>
         </div>
         <canvas id="donut-canvas"></canvas>
         <div id="donut-legend" style="display:flex; flex-direction:column; gap:7px;"></div>
@@ -393,94 +602,134 @@
     </div>
   </section>
 
-  <!-- 4. PLAYABLE ARROW-KEY CONTRIBUTION SNAKE GAME -->
+  <!-- 4. INTERACTIVE CONTRIBUTION CALENDAR GAME -->
   <section id="snake" class="section">
     <div class="section-head">
       <div>
-        <h2 class="section-title">Playable GitHub Contribution Snake</h2>
-        <p class="section-sub">Use your <b>Arrow Keys (↑ ↓ ← →)</b> or <b>WASD</b> (or the pad) to eat Satvik's real commit squares &amp; tech orbs!</p>
+        <h2 class="section-title">Interactive Contribution Calendar Game</h2>
+        <p class="section-sub">Use Arrow Keys (↑ ↓ ← →) or WASD to collect contribution squares and stack badges from my GitHub year.</p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button id="snake-start" class="btn primary">▶ Start / Restart</button>
         <button id="snake-pause" class="btn">⏸ Pause</button>
-        <select id="snake-speed" class="btn" aria-label="Snake speed">
-          <option value="145">Chill Speed</option>
-          <option value="105" selected>Classic Speed</option>
-          <option value="72">Turbo Speed</option>
+        <select id="snake-speed" class="btn" aria-label="Game speed">
+          <option value="145">Relaxed</option>
+          <option value="105" selected>Standard</option>
+          <option value="72">Fast</option>
         </select>
       </div>
     </div>
     <div class="panel snake-layout">
       <div>
         <canvas id="snake-canvas" tabindex="0"></canvas>
-        <p class="mono" style="font-size:0.75rem; color:var(--subtext); margin-top:8px;" id="snake-log">Click inside the game board or press Start, then steer with Arrow Keys ↑ ↓ ← →</p>
+        <p class="mono" style="font-size:0.75rem; color:var(--subtext); margin-top:8px;" id="snake-log">Click inside the board or press Start, then steer with Arrow Keys ↑ ↓ ← →</p>
       </div>
       <div style="display:flex; flex-direction:column; gap:10px;">
         <div class="card" style="padding:14px;">
           <div class="mono" style="font-size:0.74rem; color:var(--subtext);">SCORE / BEST</div>
           <div style="font-size:1.7rem; font-weight:900; color:var(--emerald);"><span id="snake-score">0</span> <span style="font-size:1rem; color:var(--subtext);">/ <span id="snake-best">0</span></span></div>
-          <div class="mono" style="font-size:0.76rem; color:var(--orange); margin-top:4px;">Commits Eaten: <span id="snake-eaten">0</span></div>
+          <div class="mono" style="font-size:0.76rem; color:var(--orange); margin-top:4px;">Squares Collected: <span id="snake-eaten">0</span></div>
         </div>
         <div class="dpad">
           <div></div><button data-dir="UP" aria-label="Up">↑</button><div></div>
           <button data-dir="LEFT" aria-label="Left">←</button><button data-dir="DOWN" aria-label="Down">↓</button><button data-dir="RIGHT" aria-label="Right">→</button>
         </div>
         <label class="mono" style="font-size:0.78rem; display:flex; align-items:center; gap:8px; justify-content:center; cursor:pointer;">
-          <input type="checkbox" id="snake-wrap" checked /> Wrap around edges (Arcade Mode)
+          <input type="checkbox" id="snake-wrap" checked /> Wrap around edges
         </label>
       </div>
     </div>
   </section>
 
-  <!-- 5. EVOLUTION TIMELINE -->
-  <section id="timeline" class="section">
+  <!-- 5. EXPERIENCE & LEARNING JOURNEY -->
+  <section id="journey" class="section">
     <div class="section-head">
       <div>
-        <h2 class="section-title">Evolution Timeline</h2>
-        <p class="section-sub">From C++ DSA &amp; BITS Pilani foundations to Angular/FastAPI internship &amp; 7-agent GenAI swarms</p>
+        <h2 class="section-title">Experience &amp; Learning Journey</h2>
+        <p class="section-sub">From BSc Computer Science foundations at BITS Pilani to production Angular/FastAPI internship and Generative AI platforms</p>
       </div>
     </div>
     <div id="timeline-grid" class="timeline-grid"></div>
   </section>
 
-  <!-- 6. FLAGSHIP SYSTEMS -->
+  <!-- 6. SELECTED PROJECTS -->
   <section id="projects" class="section">
     <div class="section-head">
       <div>
-        <h2 class="section-title">Flagship Systems &amp; Auto-Synced Vault</h2>
-        <p class="section-sub">TSport Tourism, Telangana Boat Tourism, Poornami Hotels, Om Naturals, MyHostel &amp; live GitHub repos</p>
+        <h2 class="section-title">Selected Projects &amp; Production Work</h2>
+        <p class="section-sub">Client platforms, internship work, multi-agent AI applications, and backend engineering repositories</p>
       </div>
     </div>
     <div class="filters" id="filter-bar"></div>
     <div class="grid" id="project-grid"></div>
   </section>
 
-  <!-- 7. TECH ARSENAL -->
-  <section id="stack" class="section">
+  <!-- 7. CURRENTLY EXPLORING -->
+  <section id="exploring" class="section">
     <div class="section-head">
       <div>
-        <h2 class="section-title">GenAI, Internship Core &amp; Cloud Matrix</h2>
-        <p class="section-sub">LangChain · LangGraph · LangSmith · DSPy · Angular · FastAPI · Next.js · Flutter · AWS · Docker</p>
+        <h2 class="section-title">Currently Exploring</h2>
+        <p class="section-sub">Topics I am actively building with, researching, and deepening next</p>
       </div>
     </div>
-    <div class="grid" id="stack-grid"></div>
+    <div class="grid" id="exploring-grid"></div>
   </section>
 
   <footer>
-    <p class="mono">Pedamallu Subramanya Satvik • Auto-Synced via GitHub Actions &amp; <code>docs/data.json</code></p>
+    <p class="mono">Pedamallu Subramanya Satvik • BITS Pilani BSc CS × NIAT • Hyderabad, India • Synced via GitHub Actions</p>
   </footer>
 
   <script type="module">
+    const FALLBACK_SKILLS = [
+      { id: 'languages', category: 'Programming Languages', short: 'Languages', icon: 'code', color: '#38bdf8', summary: 'Core languages for web apps, APIs, databases, and DSA.', items: ['Python', 'C++', 'JavaScript', 'TypeScript', 'SQL', 'HTML5', 'CSS3'] },
+      { id: 'frontend', category: 'Frontend Development', short: 'Frontend', icon: 'layout', color: '#f43f5e', summary: 'Responsive, component-driven web interfaces and UI integration.', items: ['Angular', 'React', 'Next.js', 'Bootstrap', 'Responsive Web Design', 'Component-Based Development', 'UI Integration'] },
+      { id: 'backend', category: 'Backend Development', short: 'Backend', icon: 'server', color: '#22c55e', summary: 'Async REST APIs, authentication, RBAC, and service integrations.', items: ['Python FastAPI', 'Flask', 'Node.js', 'RESTful API Development', 'JWT Authentication', 'Role-Based Access Control', 'API Integration'] },
+      { id: 'java-backend', category: 'Java Backend Technologies', short: 'Java Backend', icon: 'coffee', color: '#f97316', summary: 'Object-oriented backend foundations with Java and Spring.', items: ['Java', 'Spring Boot fundamentals', 'Spring MVC', 'Spring Data JPA concepts', 'Hibernate concepts'] },
+      { id: 'databases', category: 'Databases', short: 'Databases', icon: 'database', color: '#a855f7', summary: 'Relational, document, and in-memory data modeling & querying.', items: ['MongoDB', 'PostgreSQL', 'MySQL', 'Redis fundamentals', 'Database Design', 'SQL Queries', 'Database Normalization'] },
+      { id: 'ai-genai', category: 'AI & Generative AI', short: 'AI & GenAI', icon: 'sparkles', color: '#2dd4bf', summary: 'LLM apps, agent workflows, RAG pipelines, and vector search.', items: ['Generative AI', 'Large Language Models (LLMs)', 'Prompt Engineering', 'LangChain', 'LangGraph', 'DSPy', 'RAG', 'AI Agents', 'MCP', 'Gemini API', 'Groq API', 'Hugging Face', 'Embeddings', 'Vector Databases (ChromaDB, FAISS)'] },
+      { id: 'devops-cloud', category: 'DevOps & Cloud', short: 'DevOps & Cloud', icon: 'cloud', color: '#06b6d4', summary: 'Containers, version control, CI/CD, Linux environments, and deploys.', items: ['Docker', 'Docker Compose', 'Git', 'GitHub', 'GitLab', 'CI/CD fundamentals', 'Linux', 'Ubuntu', 'WSL2', 'Render', 'Vercel'] },
+      { id: 'distributed', category: 'Distributed Systems', short: 'Distributed', icon: 'network', color: '#f59e0b', summary: 'Async task queues, messaging concepts, and service architecture.', items: ['Microservices Architecture fundamentals', 'Apache Kafka concepts', 'Event-Driven Architecture', 'Redis and Celery fundamentals'] },
+      { id: 'data-analysis', category: 'Data Analysis & Visualization', short: 'Data Analysis', icon: 'chart', color: '#ec4899', summary: 'Data wrangling, plotting, spreadsheet automation, and desktop tools.', items: ['Pandas', 'NumPy', 'Matplotlib', 'Tkinter', 'Excel', 'CSV Processing', 'Data Visualization'] },
+      { id: 'core-cs', category: 'Core Computer Science', short: 'Core CS', icon: 'cpu', color: '#818cf8', summary: 'Foundations in algorithms, systems, OOP, and software design.', items: ['Data Structures and Algorithms', 'Object-Oriented Programming', 'DBMS', 'Operating Systems', 'Computer Networks', 'SOLID Principles', 'Design Patterns', 'Low-Level Design'] },
+    ];
+
+    function escHtml(v) {
+      return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function safeUrl(raw) {
+      const s = String(raw || '').trim();
+      return (s.startsWith('https://') || s.startsWith('http://')) ? s : '';
+    }
+
+    // Backwards-compatible hash routing for older links
+    const hashMap = { '#blackhole': '#overview', '#heartbeat': '#skills', '#skyline': '#activity', '#timeline': '#journey', '#stack': '#exploring' };
+    if (hashMap[location.hash]) {
+      history.replaceState(null, '', hashMap[location.hash]);
+      setTimeout(() => document.querySelector(hashMap[location.hash])?.scrollIntoView({ behavior: 'auto' }), 80);
+    }
+
     let DATA = {
-      metrics: { total_repos: 35, total_contributions: 381, flagship_count: 16 },
+      metrics: { total_repos: 35, total_contributions: 386, flagship_count: 16 },
       flagships: [], additionalProjects: [], timeline: [],
       techUniverse: { genai: [], fullstack: [], cloudAndData: [] },
+      technicalSkills: FALLBACK_SKILLS,
+      curiosityTopics: [
+        { label: 'Agentic Workflows (LangGraph & DSPy)', color: '#38bdf8' },
+        { label: 'MCP Tool Swarms & Memory', color: '#a855f7' },
+        { label: 'LLM Eval & Observability (LangSmith)', color: '#22c55e' },
+        { label: 'Distributed Cloud & gRPC Systems', color: '#f59e0b' },
+        { label: 'High-Scale Angular & FastAPI', color: '#ec4899' },
+      ],
       languages: [], dailyContributions: [], repositories: []
     };
     try {
       const res = await fetch('./data.json', { cache: 'no-store' });
-      if (res.ok) DATA = await res.json();
-    } catch (e) { console.warn('Fallback data active', e); }
+      if (res.ok) {
+        const fetched = await res.json();
+        DATA = { ...DATA, ...fetched };
+        if (!Array.isArray(DATA.technicalSkills) || !DATA.technicalSkills.length) DATA.technicalSkills = FALLBACK_SKILLS;
+      }
+    } catch (e) { console.warn('Using fallback profile data', e); }
 
     const root = document.documentElement;
     document.getElementById('theme-toggle').addEventListener('click', () => {
@@ -493,35 +742,38 @@
     document.getElementById('ins-close').addEventListener('click', () => inspector.style.display = 'none');
     function openInspector(proj) {
       document.getElementById('ins-cat').textContent = (proj.category || 'PROJECT').toUpperCase();
-      document.getElementById('ins-title').textContent = proj.title;
+      document.getElementById('ins-title').textContent = proj.title || '';
       document.getElementById('ins-sub').textContent = proj.subtitle || '';
       document.getElementById('ins-desc').textContent = proj.description || '';
-      document.getElementById('ins-tags').innerHTML = (proj.stack || []).map(s => `<span class="tag mono">${s}</span>`).join('');
+      document.getElementById('ins-tags').innerHTML = (proj.stack || []).map(s => `<span class="tag mono">${escHtml(s)}</span>`).join('');
       const btns = [];
-      if (proj.url && proj.url !== 'https://github.com/satvik310706' && proj.url !== proj.repoUrl) {
-        btns.push(`<a class="btn primary" href="${proj.url}" target="_blank" rel="noopener">Open Live ↗</a>`);
+      const u = safeUrl(proj.url);
+      const ru = safeUrl(proj.repoUrl);
+      if (u && u !== 'https://github.com/satvik310706' && u !== ru) {
+        btns.push(`<a class="btn primary" href="${escHtml(u)}" target="_blank" rel="noopener">Open Live ↗</a>`);
       }
-      if (proj.repoUrl) btns.push(`<a class="btn cyan" href="${proj.repoUrl}" target="_blank" rel="noopener">GitHub Repo</a>`);
+      if (ru) btns.push(`<a class="btn cyan" href="${escHtml(ru)}" target="_blank" rel="noopener">GitHub Repo</a>`);
       document.getElementById('ins-links').innerHTML = btns.join('');
       inspector.style.display = 'block';
     }
 
-    // Timeline & Projects
+    // Journey cards
     const tlGrid = document.getElementById('timeline-grid');
     (DATA.timeline || []).forEach(item => {
       const el = document.createElement('div');
       el.className = 'card';
       el.style.borderTop = `3px solid ${item.color || '#38bdf8'}`;
-      el.innerHTML = `<div class="mono" style="font-size:0.76rem; color:${item.color || '#38bdf8'}; font-weight:700; margin-bottom:6px;">${item.period}</div>
-        <h3 style="font-size:1.05rem; font-weight:700; margin-bottom:6px;">${item.title}</h3>
-        <p style="font-size:0.85rem; color:var(--subtext); line-height:1.45;">${item.detail}</p>`;
+      el.innerHTML = `<div class="mono" style="font-size:0.76rem; color:${escHtml(item.color || '#38bdf8')}; font-weight:700; margin-bottom:6px;">${escHtml(item.period)}</div>
+        <h3 style="font-size:1.05rem; font-weight:700; margin-bottom:6px;">${escHtml(item.title)}</h3>
+        <p style="font-size:0.85rem; color:var(--subtext); line-height:1.45;">${escHtml(item.detail)}</p>`;
       tlGrid.appendChild(el);
     });
 
-    const allCards = [...(DATA.flagships || []), ...(DATA.additionalProjects || []).map(p => ({ ...p, status: 'LOCAL / TEAM', accent: '#818cf8' }))];
+    // Projects
+    const allCards = [...(DATA.flagships || []), ...(DATA.additionalProjects || []).map(p => ({ ...p, status: 'BUILD', accent: '#818cf8' }))];
     function bucketCat(raw) {
       const c = (raw || '').toLowerCase();
-      if (c.includes('genai') || c.includes('agent')) return 'GenAI & Agents';
+      if (c.includes('genai') || c.includes('agent')) return 'AI & Agents';
       if (c.includes('internship') || c.includes('saas') || c.includes('mobile')) return 'Internship, SaaS & Mobile';
       if (c.includes('cloud') || c.includes('commerce') || c.includes('automation')) return 'Full-Stack & Cloud';
       return 'Systems & Academic';
@@ -534,18 +786,18 @@
         const el = document.createElement('div');
         el.className = 'card'; el.style.cursor = 'pointer';
         el.innerHTML = `<div style="display:flex; justify-content:space-between; margin-bottom:10px;">
-            <span class="mono" style="font-size:0.72rem; color:${p.accent || '#38bdf8'}; font-weight:700;">${(p.category || '').toUpperCase()}</span>
-            <span class="mono" style="font-size:0.7rem; color:var(--emerald); font-weight:700;">● ${p.status || 'SHIPPED'}</span>
+            <span class="mono" style="font-size:0.72rem; color:${escHtml(p.accent || '#38bdf8')}; font-weight:700;">${escHtml((p.category || '').toUpperCase())}</span>
+            <span class="mono" style="font-size:0.7rem; color:var(--emerald); font-weight:700;">● ${escHtml(p.status || 'SHIPPED')}</span>
           </div>
-          <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:4px;">${p.title}</h3>
-          ${p.subtitle ? `<div class="mono" style="font-size:0.78rem; color:var(--subtext); margin-bottom:8px;">${p.subtitle}</div>` : ''}
-          <p style="font-size:0.86rem; color:var(--subtext); line-height:1.5;">${p.description}</p>
-          <div class="tag-row">${(p.stack || []).slice(0, 5).map(t => `<span class="tag mono">${t}</span>`).join('')}</div>`;
+          <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:4px;">${escHtml(p.title)}</h3>
+          ${p.subtitle ? `<div class="mono" style="font-size:0.78rem; color:var(--subtext); margin-bottom:8px;">${escHtml(p.subtitle)}</div>` : ''}
+          <p style="font-size:0.86rem; color:var(--subtext); line-height:1.5;">${escHtml(p.description)}</p>
+          <div class="tag-row">${(p.stack || []).slice(0, 5).map(t => `<span class="tag mono">${escHtml(t)}</span>`).join('')}</div>`;
         el.addEventListener('click', () => openInspector(p));
         projGrid.appendChild(el);
       });
     }
-    ['All', 'GenAI & Agents', 'Full-Stack & Cloud', 'Internship, SaaS & Mobile', 'Systems & Academic'].forEach((c, i) => {
+    ['All', 'AI & Agents', 'Full-Stack & Cloud', 'Internship, SaaS & Mobile', 'Systems & Academic'].forEach((c, i) => {
       const b = document.createElement('button');
       b.className = 'btn filter-btn' + (i === 0 ? ' active' : '');
       b.textContent = c;
@@ -557,104 +809,406 @@
     });
     renderCards('All');
 
-    const stackGrid = document.getElementById('stack-grid');
-    [
-      { title: 'GenAI, Agents & Eval', color: '#38bdf8', items: DATA.techUniverse?.genai || [] },
-      { title: 'Full-Stack, Internship & Mobile', color: '#a855f7', items: DATA.techUniverse?.fullstack || [] },
-      { title: 'Cloud, Data & Distributed', color: '#22c55e', items: DATA.techUniverse?.cloudAndData || [] },
-    ].forEach(g => {
-      const el = document.createElement('div'); el.className = 'card';
-      el.innerHTML = `<h3 style="font-size:1.1rem; font-weight:800; color:${g.color}; margin-bottom:10px;">${g.title}</h3>
-        <div class="tag-row">${g.items.map(i => `<span class="tag mono">${i}</span>`).join('')}</div>`;
-      stackGrid.appendChild(el);
+    // Currently Exploring cards
+    const expGrid = document.getElementById('exploring-grid');
+    const expDescriptions = {
+      'Agentic Workflows (LangGraph & DSPy)': 'Building stateful multi-agent pipelines with verifier gates, checkpointing, and metric-driven prompt optimization.',
+      'MCP Tool Swarms & Memory': 'Designing narrow, composable Model Context Protocol tools with persistent retrieval and safe execution budgets.',
+      'LLM Eval & Observability (LangSmith)': 'Separating retrieval recall from generation faithfulness using structured eval datasets and trace inspection.',
+      'Distributed Cloud & gRPC Systems': 'Exploring service boundaries, event-driven queues, RPC deadlines, Redis caching, and fault-tolerant workers.',
+      'High-Scale Angular & FastAPI': 'Delivering responsive dashboards, Signals-based UI updates, async FastAPI services, and clean API contracts.',
+    };
+    const topicsList = (DATA.curiosityTopics || []).length ? DATA.curiosityTopics : Object.keys(expDescriptions).map(label => ({ label, color: '#38bdf8' }));
+    topicsList.forEach(tp => {
+      const el = document.createElement('div');
+      el.className = 'card';
+      el.style.borderTop = `3px solid ${tp.color || '#38bdf8'}`;
+      el.innerHTML = `<div class="mono" style="font-size:0.72rem; color:${escHtml(tp.color || '#38bdf8')}; font-weight:700; margin-bottom:6px;">ACTIVE EXPLORATION</div>
+        <h3 style="font-size:1.06rem; font-weight:800; margin-bottom:8px;">${escHtml(tp.label)}</h3>
+        <p style="font-size:0.86rem; color:var(--subtext); line-height:1.5;">${escHtml(expDescriptions[tp.label] || 'Actively prototyping and deepening hands-on engineering fluency.')}</p>`;
+      expGrid.appendChild(el);
     });
 
     // =========================================================================
-    // 2. SYNCHRONIZED 1-2-3 INTERSECTING HEARTBEAT OSCILLOSCOPE
+    // 2. INTERACTIVE DRAGGABLE TECHNICAL SKILLS BOARD
     // =========================================================================
-    const ecgCanvas = document.getElementById('ecg-canvas');
-    const ectx = ecgCanvas.getContext('2d');
-    let hbFocus = 'all';
-    document.querySelectorAll('.hb-mode').forEach(b => b.addEventListener('click', () => {
-      document.querySelectorAll('.hb-mode').forEach(x => x.classList.remove('active'));
-      b.classList.add('active');
-      hbFocus = b.dataset.hb;
-    }));
-    let ecgPhase = 0;
-    const channels = [
-      { idx: 0, name: '1 • TypeScript', color: '#38bdf8', phase: 0 },
-      { idx: 1, name: '2 • Python', color: '#22c55e', phase: (2 * Math.PI) / 3 },
-      { idx: 2, name: '3 • GenAI & Cloud', color: '#a855f7', phase: (4 * Math.PI) / 3 },
-    ];
-    function drawECG() {
-      const dpr = window.devicePixelRatio || 1;
-      const w = ecgCanvas.clientWidth, h = ecgCanvas.clientHeight;
-      if (ecgCanvas.width !== w * dpr || ecgCanvas.height !== h * dpr) { ecgCanvas.width = w * dpr; ecgCanvas.height = h * dpr; }
-      ectx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ectx.clearRect(0, 0, w, h);
+    const ICONS = {
+      code: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+      layout: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>`,
+      server: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><circle cx="6" cy="7" r="1" fill="${c}"/><circle cx="6" cy="17" r="1" fill="${c}"/></svg>`,
+      coffee: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="5"/><line x1="10" y1="2" x2="10" y2="5"/><line x1="14" y1="2" x2="14" y2="5"/></svg>`,
+      database: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>`,
+      sparkles: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/><circle cx="19" cy="5" r="1.2" fill="${c}"/></svg>`,
+      cloud: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"><path d="M17.5 19H9a5 5 0 0 1-.8-9.9A6 6 0 0 1 19.8 11a4 4 0 0 1-2.3 8Z"/></svg>`,
+      network: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><line x1="10.8" y1="7.2" x2="6.2" y2="15.8"/><line x1="13.2" y1="7.2" x2="17.8" y2="15.8"/><line x1="7.5" y1="18" x2="16.5" y2="18"/></svg>`,
+      chart: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><line x1="4" y1="20" x2="20" y2="20"/><rect x="5" y="12" width="3" height="8" rx="0.8" fill="${c}"/><rect x="10.5" y="8" width="3" height="12" rx="0.8" fill="${c}"/><rect x="16" y="4" width="3" height="16" rx="0.8" fill="${c}"/></svg>`,
+      cpu: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" fill="${c}" opacity="0.75"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>`,
+    };
+    const renderIcon = (name, color) => (ICONS[name] || ICONS.code)(color);
 
-      ectx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
-      ectx.lineWidth = 1;
-      for (let gx = 0; gx < w; gx += 48) { ectx.beginPath(); ectx.moveTo(gx, 0); ectx.lineTo(gx, h); ectx.stroke(); }
-      for (let gy = 0; gy < h; gy += 36) { ectx.beginPath(); ectx.moveTo(0, gy); ectx.lineTo(w, gy); ectx.stroke(); }
+    const skillCats = DATA.technicalSkills || FALLBACK_SKILLS;
+    const skillsStage = document.getElementById('skills-stage');
+    const skillsLinksSvg = document.getElementById('skills-links');
+    const skillsFilterBar = document.getElementById('skills-filter-bar');
+    const skillsSearch = document.getElementById('skills-search');
+    const STORAGE_KEY = 'satvik_skills_positions_v1';
 
-      const mid = h * 0.62;
-      const period = 420; // 3 beats of 140px = 1-2-3 cycle
-      channels.forEach(ch => {
-        if (hbFocus !== 'all' && Number(hbFocus) !== ch.idx) return;
-        ectx.beginPath();
-        for (let x = 0; x <= w; x += 2) {
-          const sx = x + ecgPhase;
-          let y = mid + 13 * Math.sin((sx / 90) + ch.phase);
-          const cyclePos = ((sx % period) + period) % period;
-          const beatCenter = ch.idx * 140 + 70;
-          const dx = cyclePos - beatCenter;
-          if (dx >= -24 && dx <= 28) {
-            if (dx < -10) y -= 7 * Math.sin(((dx + 24) / 14) * Math.PI);
-            else if (dx < -3) y += 16 * ((dx + 10) / 7);
-            else if (dx < 5) y = mid - 74 * (1 - Math.abs(dx - 1) / 4);
-            else if (dx < 14) y = mid + 28 * (1 - Math.abs(dx - 9.5) / 4.5);
-            else y -= 11 * Math.sin(((dx - 14) / 14) * Math.PI);
+    let activeCat = 'all';
+    let currentLayout = 'clusters';
+    let selectedSkillId = null;
+    const skillNodes = [];
+    const zoneEls = [];
+
+    const totalSkillsCount = skillCats.reduce((acc, c) => acc + (c.items || []).length, 0);
+    document.getElementById('skills-count-label').textContent = `${skillCats.length} domains • ${totalSkillsCount} skills`;
+
+    // Category filter bar
+    function buildSkillFilters() {
+      skillsFilterBar.innerHTML = '';
+      const allBtn = document.createElement('button');
+      allBtn.className = 'cat-pill active';
+      allBtn.innerHTML = `<span class="cat-dot" style="background:var(--orange)"></span>All (${totalSkillsCount})`;
+      allBtn.addEventListener('click', () => setActiveCat('all', allBtn));
+      skillsFilterBar.appendChild(allBtn);
+
+      skillCats.forEach(cat => {
+        const b = document.createElement('button');
+        b.className = 'cat-pill';
+        b.innerHTML = `<span class="cat-dot" style="background:${escHtml(cat.color)}"></span>${escHtml(cat.short || cat.category)} (${(cat.items || []).length})`;
+        b.addEventListener('click', () => setActiveCat(cat.id, b));
+        skillsFilterBar.appendChild(b);
+      });
+    }
+    function setActiveCat(id, btn) {
+      activeCat = id;
+      document.querySelectorAll('#skills-filter-bar .cat-pill').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      applySkillFilter();
+    }
+
+    // Build draggable DOM nodes
+    function initSkillsBoard() {
+      skillCats.forEach((cat, cIdx) => {
+        const zone = document.createElement('div');
+        zone.className = 'domain-zone';
+        zone.style.borderColor = `${cat.color}55`;
+        zone.innerHTML = `<span class="domain-zone-label mono" style="color:${escHtml(cat.color)}">${renderIcon(cat.icon, cat.color)} ${escHtml(cat.short || cat.category)}</span>`;
+        skillsStage.appendChild(zone);
+        zoneEls.push({ cat, el: zone });
+
+        (cat.items || []).forEach((label, iIdx) => {
+          const id = `${cat.id}::${iIdx}`;
+          const el = document.createElement('div');
+          el.className = 'skill-chip';
+          el.setAttribute('role', 'button');
+          el.setAttribute('tabindex', '0');
+          el.setAttribute('aria-label', `${label} (${cat.category}) — drag to move or click to inspect`);
+          el.style.borderColor = `${cat.color}66`;
+          el.innerHTML = `${renderIcon(cat.icon, cat.color)}<span>${escHtml(label)}</span>`;
+          skillsStage.appendChild(el);
+
+          const node = { id, label, cat, cIdx, iIdx, el, x: 20, y: 20, w: 110, h: 30 };
+          skillNodes.push(node);
+
+          let dragging = false, moved = false, startX = 0, startY = 0, origX = 0, origY = 0;
+          el.addEventListener('pointerdown', e => {
+            dragging = true; moved = false;
+            startX = e.clientX; startY = e.clientY;
+            origX = node.x; origY = node.y;
+            el.setPointerCapture(e.pointerId);
+            el.classList.add('dragging');
+            drawSkillLinks(node);
+          });
+          el.addEventListener('pointermove', e => {
+            if (!dragging) return;
+            const dx = e.clientX - startX, dy = e.clientY - startY;
+            if (Math.hypot(dx, dy) > 4) moved = true;
+            const sw = skillsStage.clientWidth, sh = skillsStage.clientHeight;
+            const nw = el.offsetWidth || node.w, nh = el.offsetHeight || node.h;
+            node.x = Math.max(8, Math.min(sw - nw - 8, origX + dx));
+            node.y = Math.max(8, Math.min(sh - nh - 8, origY + dy));
+            el.style.transform = `translate3d(${node.x}px, ${node.y}px, 0)`;
+            document.getElementById('sd-pos').textContent = `${Math.round(node.x)}, ${Math.round(node.y)}px`;
+            drawSkillLinks(node);
+          });
+          const endDrag = () => {
+            if (!dragging) return;
+            dragging = false;
+            el.classList.remove('dragging');
+            if (!moved) {
+              selectSkill(node);
+            } else {
+              saveSkillPositions();
+              selectSkill(node);
+            }
+          };
+          el.addEventListener('pointerup', endDrag);
+          el.addEventListener('pointercancel', endDrag);
+          el.addEventListener('pointerenter', () => { if (!dragging) drawSkillLinks(node); });
+          el.addEventListener('pointerleave', () => { if (!dragging) drawSkillLinks(selectedSkillId ? skillNodes.find(n => n.id === selectedSkillId) : null); });
+          el.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectSkill(node); }
+          });
+        });
+      });
+
+      measureNodes();
+      const saved = loadSkillPositions();
+      if (saved && Object.keys(saved).length === skillNodes.length) {
+        currentLayout = saved._layout || 'freeform';
+        document.querySelectorAll('.layout-btn').forEach(b => b.classList.toggle('active', b.dataset.layout === currentLayout));
+        const sw = skillsStage.clientWidth, sh = skillsStage.clientHeight;
+        skillNodes.forEach(n => {
+          const p = saved[n.id];
+          if (p) {
+            n.x = Math.max(8, Math.min(sw - n.w - 8, p.x));
+            n.y = Math.max(8, Math.min(sh - n.h - 8, p.y));
           }
-          if (x === 0) ectx.moveTo(x, y); else ectx.lineTo(x, y);
-        }
-        ectx.strokeStyle = ch.color;
-        ectx.lineWidth = 2.4;
-        ectx.shadowColor = ch.color;
-        ectx.shadowBlur = 8;
-        ectx.stroke();
-        ectx.shadowBlur = 0;
+        });
+        updateZonesVisibility();
+        if (currentLayout === 'clusters') computeClusterZones();
+        renderSkillPositions();
+      } else {
+        layoutSkills('clusters', false);
+      }
+      selectSkill(skillNodes.find(n => n.label.includes('LangGraph')) || skillNodes[0]);
+    }
 
-        // Flag label synced at top
-        const flagX = ((ch.idx * 140 + 70 - (ecgPhase % period) + period) % period);
-        for (let fx = flagX; fx < w - 60; fx += period) {
-          ectx.fillStyle = ch.color;
-          ectx.fillRect(fx - 1, 34, 2, mid - 108);
-          ectx.fillStyle = 'rgba(15, 23, 42, 0.9)';
-          ectx.strokeStyle = ch.color;
-          ectx.lineWidth = 1.2;
-          ectx.beginPath(); ectx.roundRect(fx - 64, 10, 128, 24, 8); ectx.fill(); ectx.stroke();
-          ectx.fillStyle = '#f8fafc';
-          ectx.font = 'bold 10.5px "JetBrains Mono", monospace';
-          ectx.textAlign = 'center';
-          ectx.fillText(ch.name, fx, 26);
+    function measureNodes() {
+      skillNodes.forEach(n => {
+        n.w = Math.max(60, n.el.offsetWidth || 100);
+        n.h = Math.max(26, n.el.offsetHeight || 30);
+      });
+    }
+
+    function computeClusterZones() {
+      const sw = skillsStage.clientWidth;
+      const sh = skillsStage.clientHeight;
+      const cols = sw < 640 ? 1 : 2;
+      const rows = Math.ceil(skillCats.length / cols);
+      const pad = 12, gap = 10;
+      const zw = (sw - pad * 2 - gap * (cols - 1)) / cols;
+      const neededRowH = [];
+
+      for (let r = 0; r < rows; r++) {
+        let maxH = 84;
+        for (let c = 0; c < cols; c++) {
+          const idx = r * cols + c;
+          if (idx >= skillCats.length) continue;
+          const cat = skillCats[idx];
+          const nodes = skillNodes.filter(n => n.cat.id === cat.id);
+          let cx = 10, cy = 28;
+          nodes.forEach(n => {
+            if (cx > 10 && cx + n.w > zw - 10) { cx = 10; cy += n.h + 7; }
+            cx += n.w + 7;
+          });
+          maxH = Math.max(maxH, cy + 40);
+        }
+        neededRowH.push(maxH);
+      }
+      const totalNeeded = neededRowH.reduce((a, b) => a + b, 0) + pad * 2 + gap * (rows - 1);
+      skillsStage.style.height = `${Math.max(660, totalNeeded)}px`;
+
+      let curY = pad;
+      for (let r = 0; r < rows; r++) {
+        const rh = neededRowH[r];
+        for (let c = 0; c < cols; c++) {
+          const idx = r * cols + c;
+          if (idx >= zoneEls.length) continue;
+          const zx = pad + c * (zw + gap);
+          const ze = zoneEls[idx].el;
+          ze.style.left = `${zx}px`;
+          ze.style.top = `${curY}px`;
+          ze.style.width = `${zw}px`;
+          ze.style.height = `${rh}px`;
+          zoneEls[idx]._box = { x: zx, y: curY, w: zw, h: rh };
+        }
+        curY += rh + gap;
+      }
+      return Math.max(660, totalNeeded, sh);
+    }
+
+    function updateZonesVisibility() {
+      const show = currentLayout === 'clusters';
+      zoneEls.forEach(z => { z.el.style.opacity = show ? '1' : '0'; });
+    }
+
+    function layoutSkills(mode, persist = true) {
+      currentLayout = mode;
+      document.querySelectorAll('.layout-btn').forEach(b => b.classList.toggle('active', b.dataset.layout === mode));
+      measureNodes();
+      const sw = skillsStage.clientWidth;
+
+      if (mode === 'clusters') {
+        computeClusterZones();
+        zoneEls.forEach(z => {
+          const box = z._box;
+          const nodes = skillNodes.filter(n => n.cat.id === z.cat.id);
+          let cx = box.x + 10, cy = box.y + 30;
+          nodes.forEach(n => {
+            if (cx > box.x + 10 && cx + n.w > box.x + box.w - 10) { cx = box.x + 10; cy += n.h + 7; }
+            n.x = cx; n.y = cy;
+            cx += n.w + 7;
+          });
+        });
+      } else if (mode === 'grid') {
+        skillsStage.style.height = `${sw < 640 ? 1120 : 620}px`;
+        let cx = 18, cy = 20;
+        skillNodes.forEach(n => {
+          if (cx > 18 && cx + n.w > sw - 18) { cx = 18; cy += n.h + 10; }
+          n.x = cx; n.y = cy;
+          cx += n.w + 10;
+        });
+        skillsStage.style.height = `${Math.max(540, cy + 58)}px`;
+      } else {
+        // Freeform organic placement seeded cleanly with gentle collision separation
+        const targetH = sw < 640 ? 960 : 680;
+        skillsStage.style.height = `${targetH}px`;
+        const placed = [];
+        const sh = targetH;
+        skillNodes.forEach(n => {
+          let bestX = 20, bestY = 20, placedOk = false;
+          for (let tries = 0; tries < 90; tries++) {
+            const tx = 14 + Math.random() * Math.max(40, sw - n.w - 28);
+            const ty = 14 + Math.random() * Math.max(40, sh - n.h - 28);
+            const collides = placed.some(p => !(tx + n.w + 8 < p.x || tx > p.x + p.w + 8 || ty + n.h + 8 < p.y || ty > p.y + p.h + 8));
+            if (!collides) { bestX = tx; bestY = ty; placedOk = true; break; }
+            if (tries === 0) { bestX = tx; bestY = ty; }
+          }
+          n.x = bestX; n.y = bestY;
+          placed.push({ x: n.x, y: n.y, w: n.w, h: n.h });
+        });
+      }
+
+      updateZonesVisibility();
+      renderSkillPositions(true);
+      drawSkillLinks(selectedSkillId ? skillNodes.find(n => n.id === selectedSkillId) : null);
+      if (persist) saveSkillPositions();
+    }
+
+    function renderSkillPositions(animate = false) {
+      skillNodes.forEach(n => {
+        n.el.style.transition = animate
+          ? 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, opacity 0.18s ease, border-color 0.16s ease'
+          : 'box-shadow 0.16s ease, opacity 0.18s ease, border-color 0.16s ease';
+        n.el.style.transform = `translate3d(${n.x}px, ${n.y}px, 0)`;
+      });
+      if (animate) {
+        setTimeout(() => skillNodes.forEach(n => { n.el.style.transition = 'box-shadow 0.16s ease, opacity 0.18s ease, border-color 0.16s ease'; }), 440);
+      }
+    }
+
+    function drawSkillLinks(focusNode) {
+      if (!focusNode) { skillsLinksSvg.innerHTML = ''; return; }
+      const sw = skillsStage.clientWidth, sh = skillsStage.clientHeight;
+      skillsLinksSvg.setAttribute('viewBox', `0 0 ${sw} ${sh}`);
+      const fx = focusNode.x + focusNode.w / 2;
+      const fy = focusNode.y + focusNode.h / 2;
+      const siblings = skillNodes.filter(n => n.cat.id === focusNode.cat.id && n.id !== focusNode.id);
+      skillsLinksSvg.innerHTML = siblings.map(s => {
+        const sx = s.x + s.w / 2, sy = s.y + s.h / 2;
+        return `<line x1="${fx}" y1="${fy}" x2="${sx}" y2="${sy}" stroke="${focusNode.cat.color}" stroke-width="1.35" stroke-opacity="0.38" stroke-dasharray="4 4"/>`;
+      }).join('');
+    }
+
+    function applySkillFilter() {
+      const q = skillsSearch.value.trim().toLowerCase();
+      let visible = 0;
+      skillNodes.forEach(n => {
+        const catOk = activeCat === 'all' || n.cat.id === activeCat;
+        const searchOk = !q || n.label.toLowerCase().includes(q) || n.cat.category.toLowerCase().includes(q);
+        const match = catOk && searchOk;
+        n.el.classList.toggle('dimmed', !match);
+        if (match) visible++;
+      });
+      document.getElementById('skills-count-label').textContent = `${visible}/${totalSkillsCount} skills highlighted`;
+    }
+
+    function selectSkill(node) {
+      if (!node) return;
+      selectedSkillId = node.id;
+      skillNodes.forEach(n => n.el.classList.toggle('selected', n.id === node.id));
+      document.getElementById('sd-cat').textContent = node.cat.category.toUpperCase();
+      document.getElementById('sd-cat').style.color = node.cat.color;
+      document.getElementById('sd-title').textContent = node.label;
+      document.getElementById('sd-desc').textContent = node.cat.summary || '';
+      document.getElementById('sd-pos').textContent = `${Math.round(node.x)}, ${Math.round(node.y)}px`;
+      drawSkillLinks(node);
+
+      // Find matching projects & repositories using flexible keyword tokens
+      const stop = new Set(['fundamentals', 'concepts', 'development', 'architecture', 'and', 'web', 'based', 'api', 'data']);
+      const tokens = node.label.toLowerCase().replace(/[^a-z0-9+#]+/g, ' ').split(' ').filter(t => t.length >= 2 && !stop.has(t));
+      const pool = [
+        ...(DATA.flagships || []).map(p => ({ title: p.title, desc: p.subtitle || p.description || '', url: p.url || p.repoUrl || '', hay: `${p.title} ${p.subtitle} ${p.description} ${(p.stack || []).join(' ')}`.toLowerCase() })),
+        ...(DATA.additionalProjects || []).map(p => ({ title: p.title, desc: p.description || '', url: 'https://github.com/satvik310706', hay: `${p.title} ${p.description} ${(p.stack || []).join(' ')}`.toLowerCase() })),
+        ...(DATA.repositories || []).map(r => ({ title: r.name, desc: r.description || '', url: r.url || '', hay: `${r.name} ${r.description} ${r.language}`.toLowerCase() })),
+      ];
+      const matches = [];
+      const seen = new Set();
+      pool.forEach(item => {
+        if (seen.has(item.title)) return;
+        if (tokens.some(tk => item.hay.includes(tk))) {
+          seen.add(item.title);
+          matches.push(item);
         }
       });
-      ecgPhase += 1.2;
-      requestAnimationFrame(drawECG);
+
+      const listEl = document.getElementById('sd-projects');
+      if (matches.length) {
+        document.getElementById('sd-match-label').textContent = `USED IN (${matches.length} MATCH${matches.length === 1 ? '' : 'ES'})`;
+        listEl.innerHTML = matches.slice(0, 6).map(m => {
+          const href = safeUrl(m.url) || 'https://github.com/satvik310706';
+          return `<a class="mini-item" href="${escHtml(href)}" target="_blank" rel="noopener">
+            <div style="font-weight:700; font-size:0.86rem;">${escHtml(m.title)} ↗</div>
+            <div style="font-size:0.74rem; color:var(--subtext); margin-top:2px;">${escHtml(m.desc.slice(0, 90))}</div>
+          </a>`;
+        }).join('');
+      } else {
+        document.getElementById('sd-match-label').textContent = 'DOMAIN CONTEXT';
+        listEl.innerHTML = `<div class="mini-item">
+          <div style="font-weight:700; font-size:0.84rem;">${escHtml(node.cat.category)}</div>
+          <div style="font-size:0.76rem; color:var(--subtext); margin-top:2px;">Part of my core toolkit — drag this chip next to related tools or filter this category above.</div>
+        </div>`;
+      }
     }
-    drawECG();
+
+    function saveSkillPositions() {
+      try {
+        const obj = { _layout: currentLayout };
+        skillNodes.forEach(n => { obj[n.id] = { x: Math.round(n.x), y: Math.round(n.y) }; });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+      } catch (_e) {}
+    }
+    function loadSkillPositions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_e) { return null; }
+    }
+
+    document.querySelectorAll('.layout-btn').forEach(b => b.addEventListener('click', () => layoutSkills(b.dataset.layout, true)));
+    document.getElementById('skills-shuffle').addEventListener('click', () => layoutSkills('freeform', true));
+    document.getElementById('skills-reset').addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_e) {}
+      activeCat = 'all';
+      skillsSearch.value = '';
+      document.querySelectorAll('#skills-filter-bar .cat-pill').forEach((x, i) => x.classList.toggle('active', i === 0));
+      applySkillFilter();
+      layoutSkills('clusters', false);
+    });
+    skillsSearch.addEventListener('input', applySkillFilter);
+
+    buildSkillFilters();
+    initSkillsBoard();
 
     // =========================================================================
-    // 3. INTERACTIVE 3D ISOMETRIC CONTRIBUTION SKYLINE + DISTINCT DONUT
+    // 3. CONTRIBUTION ACTIVITY SKYLINE + LANGUAGE BREAKDOWN
     // =========================================================================
     const skyCanvas = document.getElementById('skyline-canvas');
     const sctx = skyCanvas.getContext('2d');
     const skyTip = document.getElementById('skyline-tooltip');
     const skyHud = document.getElementById('skyline-hud');
-    let skyTilt = 0.48;
-    let skyHoverIdx = -1;
-    let skyBarHitboxes = [];
+    let skyTilt = 0.48, skyHoverIdx = -1, skyBarHitboxes = [];
 
     document.querySelectorAll('.sky-angle').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('.sky-angle').forEach(x => x.classList.remove('active'));
@@ -665,14 +1219,8 @@
 
     const days = (DATA.dailyContributions || []).length
       ? DATA.dailyContributions
-      : Array.from({ length: 364 }, (_, i) => ({
-          date: `Day ${i + 1}`,
-          week: Math.floor(i / 7),
-          day: i % 7,
-          level: (i * 7) % 5,
-          count: ((i * 13) % 12)
-        }));
-    document.getElementById('skyline-summary').textContent = `${DATA.metrics?.total_contributions || days.reduce((a, b) => a + b.count, 0)} Total Contributions`;
+      : Array.from({ length: 364 }, (_, i) => ({ date: `Day ${i + 1}`, week: Math.floor(i / 7), day: i % 7, level: (i * 7) % 5, count: (i * 13) % 12 }));
+    document.getElementById('skyline-summary').textContent = `${DATA.metrics?.total_contributions || days.reduce((a, b) => a + b.count, 0)} Annual Contributions`;
 
     function drawSkyline() {
       const dpr = window.devicePixelRatio || 1;
@@ -686,10 +1234,8 @@
       const maxCount = Math.max(...days.map(d => d.count), 10);
       const cellW = Math.min(13.5, w / (maxWeeks + 11));
       const cellD = cellW * skyTilt;
-      const originX = w * 0.13;
-      const originY = h * 0.38;
+      const originX = w * 0.13, originY = h * 0.38;
       skyBarHitboxes = [];
-
       const levelColors = [
         ['#1e293b', '#0f172a', '#090d1a'],
         ['#0284c7', '#0369a1', '#075985'],
@@ -697,8 +1243,6 @@
         ['#22c55e', '#16a34a', '#15803d'],
         ['#f97316', '#ea580c', '#c2410c'],
       ];
-
-      // Draw back-to-front (increasing week + day)
       const sorted = days.map((d, idx) => ({ ...d, _idx: idx })).sort((a, b) => (a.week + a.day) - (b.week + b.day));
       sorted.forEach(d => {
         const barH = d.count === 0 ? 4 : Math.min(115, 8 + Math.sqrt(d.count / maxCount) * 102);
@@ -707,39 +1251,16 @@
         const hw = cellW * 0.85, hd = cellD * 0.85;
         const isHover = d._idx === skyHoverIdx;
         const [cTop, cLeft, cRight] = isHover ? ['#ffedd5', '#fb923c', '#ea580c'] : levelColors[Math.min(4, d.level || 0)];
-
-        // Top face
-        sctx.beginPath();
-        sctx.moveTo(ix, iy - barH);
-        sctx.lineTo(ix + hw, iy + hd - barH);
-        sctx.lineTo(ix, iy + 2 * hd - barH);
-        sctx.lineTo(ix - hw, iy + hd - barH);
-        sctx.closePath();
+        sctx.beginPath(); sctx.moveTo(ix, iy - barH); sctx.lineTo(ix + hw, iy + hd - barH); sctx.lineTo(ix, iy + 2 * hd - barH); sctx.lineTo(ix - hw, iy + hd - barH); sctx.closePath();
         sctx.fillStyle = cTop; sctx.fill();
-        if (isHover) { sctx.strokeStyle = '#ffffff'; sctx.lineWidth = 1.5; sctx.stroke(); }
-
-        // Left face
-        sctx.beginPath();
-        sctx.moveTo(ix - hw, iy + hd - barH);
-        sctx.lineTo(ix, iy + 2 * hd - barH);
-        sctx.lineTo(ix, iy + 2 * hd);
-        sctx.lineTo(ix - hw, iy + hd);
-        sctx.closePath();
+        if (isHover) { sctx.strokeStyle = '#fff'; sctx.lineWidth = 1.5; sctx.stroke(); }
+        sctx.beginPath(); sctx.moveTo(ix - hw, iy + hd - barH); sctx.lineTo(ix, iy + 2 * hd - barH); sctx.lineTo(ix, iy + 2 * hd); sctx.lineTo(ix - hw, iy + hd); sctx.closePath();
         sctx.fillStyle = cLeft; sctx.fill();
-
-        // Right face
-        sctx.beginPath();
-        sctx.moveTo(ix, iy + 2 * hd - barH);
-        sctx.lineTo(ix + hw, iy + hd - barH);
-        sctx.lineTo(ix + hw, iy + hd);
-        sctx.lineTo(ix, iy + 2 * hd);
-        sctx.closePath();
+        sctx.beginPath(); sctx.moveTo(ix, iy + 2 * hd - barH); sctx.lineTo(ix + hw, iy + hd - barH); sctx.lineTo(ix + hw, iy + hd); sctx.lineTo(ix, iy + 2 * hd); sctx.closePath();
         sctx.fillStyle = cRight; sctx.fill();
-
         skyBarHitboxes.push({ idx: d._idx, data: d, minX: ix - hw, maxX: ix + hw, minY: iy - barH, maxY: iy + 2 * hd });
       });
     }
-
     skyCanvas.addEventListener('pointermove', e => {
       const rect = skyCanvas.getBoundingClientRect();
       const mx = e.clientX - rect.left, my = e.clientY - rect.top;
@@ -754,20 +1275,15 @@
         skyTip.style.display = 'block';
         skyTip.style.left = `${e.clientX + 14}px`;
         skyTip.style.top = `${e.clientY + 14}px`;
-        skyTip.innerHTML = `<div class="mono" style="font-size:0.75rem;color:var(--orange);font-weight:700;">📅 ${d.date}</div>
-          <div style="font-size:1rem;font-weight:800;">${d.count} Contribution${d.count === 1 ? '' : 's'}</div>
-          <div class="mono" style="font-size:0.72rem;color:var(--subtext);">Level ${d.level} Activity</div>`;
-        skyHud.textContent = `${d.date} • ${d.count} commit${d.count === 1 ? '' : 's'} (Level ${d.level})`;
+        skyTip.innerHTML = `<div class="mono" style="font-size:0.75rem;color:var(--orange);font-weight:700;">${escHtml(d.date)}</div><div style="font-size:1rem;font-weight:800;">${d.count} Contribution${d.count === 1 ? '' : 's'}</div><div class="mono" style="font-size:0.72rem;color:var(--subtext);">Activity Level ${d.level}</div>`;
+        skyHud.textContent = `${d.date} • ${d.count} contribution${d.count === 1 ? '' : 's'}`;
         drawSkyline();
       } else if (skyHoverIdx !== -1) {
-        skyHoverIdx = -1;
-        skyTip.style.display = 'none';
-        drawSkyline();
+        skyHoverIdx = -1; skyTip.style.display = 'none'; drawSkyline();
       }
     });
     skyCanvas.addEventListener('pointerleave', () => { skyHoverIdx = -1; skyTip.style.display = 'none'; drawSkyline(); });
 
-    // Distinct Language Donut
     const donutCanvas = document.getElementById('donut-canvas');
     const dctx = donutCanvas.getContext('2d');
     function drawDonut() {
@@ -777,7 +1293,6 @@
       if (donutCanvas.width !== w * dpr || donutCanvas.height !== h * dpr) { donutCanvas.width = w * dpr; donutCanvas.height = h * dpr; }
       dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       dctx.clearRect(0, 0, w, h);
-
       const langs = (DATA.languages || []).length ? DATA.languages.slice(0, 5) : [
         { name: 'TypeScript', bytes: 3806609, color: '#38bdf8' },
         { name: 'Python', bytes: 588000, color: '#22c55e' },
@@ -790,77 +1305,51 @@
       let start = -Math.PI / 2;
       langs.forEach(l => {
         const ang = (l.bytes / total) * Math.PI * 2;
-        dctx.beginPath();
-        dctx.arc(cx, cy, r, start, start + ang);
-        dctx.strokeStyle = l.color;
-        dctx.lineWidth = 24;
-        dctx.stroke();
+        dctx.beginPath(); dctx.arc(cx, cy, r, start, start + ang);
+        dctx.strokeStyle = l.color; dctx.lineWidth = 24; dctx.stroke();
         start += ang;
       });
       dctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text');
-      dctx.font = 'bold 14px "JetBrains Mono", monospace';
+      dctx.font = 'bold 13px "JetBrains Mono", monospace';
       dctx.textAlign = 'center';
-      dctx.fillText('TS vs PY', cx, cy + 5);
-
+      dctx.fillText('LANGUAGES', cx, cy + 5);
       document.getElementById('donut-legend').innerHTML = langs.map(l => {
         const pct = ((l.bytes / total) * 100).toFixed(1);
         return `<div style="display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;" class="mono">
-          <span style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:3px;background:${l.color};display:inline-block;"></span>${l.name}</span>
-          <span style="color:var(--subtext);">${pct}%</span>
-        </div>`;
+          <span style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:3px;background:${escHtml(l.color)};display:inline-block;"></span>${escHtml(l.name)}</span>
+          <span style="color:var(--subtext);">${pct}%</span></div>`;
       }).join('');
     }
     drawSkyline();
     drawDonut();
 
     // =========================================================================
-    // 4. PLAYABLE ARROW-KEY CONTRIBUTION SNAKE GAME
+    // 4. INTERACTIVE CONTRIBUTION CALENDAR GAME
     // =========================================================================
     const snakeCanvas = document.getElementById('snake-canvas');
     const snkCtx = snakeCanvas.getContext('2d');
     const COLS = 36, ROWS = 12;
     let snake = [{ x: 6, y: 6 }, { x: 5, y: 6 }, { x: 4, y: 6 }];
     let dir = { x: 1, y: 0 }, nextDir = { x: 1, y: 0 };
-    let snakeRunning = false, snakePaused = false;
-    let score = 0, eatenCount = 0;
+    let snakeRunning = false, snakePaused = false, score = 0, eatenCount = 0;
     let bestScore = parseInt(localStorage.getItem('satvik_snake_best') || '0', 10);
     document.getElementById('snake-best').textContent = bestScore;
-
-    // Seed grid food using Satvik's real commit levels
     let boardFood = [];
-    const bonusTags = ['TS', 'PY', 'AI', 'FAST', 'DSPY'];
+    const bonusTags = ['TS', 'PY', 'AI', 'API', 'SQL'];
     function seedBoard() {
       boardFood = [];
       for (let i = 0; i < 16; i++) {
-        const d = days[(i * 19 + 5) % days.length] || { date: '2026-12-17', count: 5, level: 2 };
-        boardFood.push({
-          x: Math.floor(Math.random() * COLS),
-          y: Math.floor(Math.random() * ROWS),
-          level: Math.max(1, d.level || ((i % 4) + 1)),
-          date: d.date,
-          commits: Math.max(1, d.count || ((i % 6) + 1)),
-          bonus: i % 5 === 0 ? bonusTags[(i / 5) % bonusTags.length] : null
-        });
+        const d = days[(i * 19 + 5) % days.length] || { date: '2026-12-22', count: 2, level: 2 };
+        boardFood.push({ x: Math.floor(Math.random() * COLS), y: Math.floor(Math.random() * ROWS), level: Math.max(1, d.level || ((i % 4) + 1)), date: d.date, commits: Math.max(1, d.count || ((i % 6) + 1)), bonus: i % 5 === 0 ? bonusTags[(i / 5) % bonusTags.length] : null });
       }
     }
     seedBoard();
-
     function spawnOneFood() {
-      const d = days[Math.floor(Math.random() * days.length)] || { date: '2026-12-17', count: 4, level: 2 };
+      const d = days[Math.floor(Math.random() * days.length)] || { date: '2026-12-22', count: 2, level: 2 };
       let fx, fy;
-      do {
-        fx = Math.floor(Math.random() * COLS);
-        fy = Math.floor(Math.random() * ROWS);
-      } while (snake.some(s => s.x === fx && s.y === fy));
-      boardFood.push({
-        x: fx, y: fy,
-        level: Math.max(1, d.level || 2),
-        date: d.date,
-        commits: Math.max(1, d.count || 3),
-        bonus: Math.random() < 0.25 ? bonusTags[Math.floor(Math.random() * bonusTags.length)] : null
-      });
+      do { fx = Math.floor(Math.random() * COLS); fy = Math.floor(Math.random() * ROWS); } while (snake.some(s => s.x === fx && s.y === fy));
+      boardFood.push({ x: fx, y: fy, level: Math.max(1, d.level || 2), date: d.date, commits: Math.max(1, d.count || 2), bonus: Math.random() < 0.25 ? bonusTags[Math.floor(Math.random() * bonusTags.length)] : null });
     }
-
     function setSnakeDir(newDir) {
       if (newDir === 'UP' && dir.y !== 1) nextDir = { x: 0, y: -1 };
       if (newDir === 'DOWN' && dir.y !== -1) nextDir = { x: 0, y: 1 };
@@ -868,18 +1357,15 @@
       if (newDir === 'RIGHT' && dir.x !== -1) nextDir = { x: 1, y: 0 };
       if (!snakeRunning) startSnake();
     }
-
     function startSnake() {
       snake = [{ x: 6, y: 6 }, { x: 5, y: 6 }, { x: 4, y: 6 }];
       dir = { x: 1, y: 0 }; nextDir = { x: 1, y: 0 };
-      score = 0; eatenCount = 0; snakeRunning = true; snakePaused = false;
-      seedBoard();
+      score = 0; eatenCount = 0; snakeRunning = true; snakePaused = false; seedBoard();
       document.getElementById('snake-score').textContent = '0';
       document.getElementById('snake-eaten').textContent = '0';
-      document.getElementById('snake-log').textContent = 'Game Live! Steer with Arrow Keys ↑ ↓ ← → or WASD';
+      document.getElementById('snake-log').textContent = 'Running — steer with Arrow Keys ↑ ↓ ← → or WASD';
       snakeCanvas.focus();
     }
-
     document.getElementById('snake-start').addEventListener('click', startSnake);
     document.getElementById('snake-pause').addEventListener('click', () => {
       if (!snakeRunning) return;
@@ -887,18 +1373,12 @@
       document.getElementById('snake-pause').textContent = snakePaused ? '▶ Resume' : '⏸ Pause';
     });
     document.querySelectorAll('.dpad button').forEach(b => b.addEventListener('click', () => setSnakeDir(b.dataset.dir)));
-
     window.addEventListener('keydown', e => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
       const keys = { ArrowUp: 'UP', ArrowDown: 'DOWN', ArrowLeft: 'LEFT', ArrowRight: 'RIGHT', w: 'UP', s: 'DOWN', a: 'LEFT', d: 'RIGHT', W: 'UP', S: 'DOWN', A: 'LEFT', D: 'RIGHT' };
-      if (keys[e.key]) {
-        if (document.activeElement === snakeCanvas || snakeRunning) e.preventDefault();
-        setSnakeDir(keys[e.key]);
-      } else if (e.key === ' ' && document.activeElement === snakeCanvas) {
-        e.preventDefault();
-        snakePaused = !snakePaused;
-      }
+      if (keys[e.key] && (document.activeElement === snakeCanvas || snakeRunning)) { e.preventDefault(); setSnakeDir(keys[e.key]); }
+      else if (e.key === ' ' && document.activeElement === snakeCanvas) { e.preventDefault(); snakePaused = !snakePaused; }
     });
-
     function drawSnake() {
       const dpr = window.devicePixelRatio || 1;
       const w = snakeCanvas.clientWidth, h = snakeCanvas.clientHeight;
@@ -906,261 +1386,165 @@
       if (snakeCanvas.width !== w * dpr || snakeCanvas.height !== h * dpr) { snakeCanvas.width = w * dpr; snakeCanvas.height = h * dpr; }
       snkCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       snkCtx.clearRect(0, 0, w, h);
-
-      const cw = w / COLS, ch = h / ROWS;
-      const pad = 2.5;
-      // Draw faint GitHub calendar grid
-      for (let gx = 0; gx < COLS; gx++) {
-        for (let gy = 0; gy < ROWS; gy++) {
-          snkCtx.fillStyle = 'rgba(30, 41, 59, 0.55)';
-          snkCtx.beginPath();
-          snkCtx.roundRect(gx * cw + pad, gy * ch + pad, cw - pad * 2, ch - pad * 2, 4);
-          snkCtx.fill();
-        }
+      const cw = w / COLS, ch = h / ROWS, pad = 2.5;
+      for (let gx = 0; gx < COLS; gx++) for (let gy = 0; gy < ROWS; gy++) {
+        snkCtx.fillStyle = 'rgba(30, 41, 59, 0.55)';
+        snkCtx.beginPath(); snkCtx.roundRect(gx * cw + pad, gy * ch + pad, cw - pad * 2, ch - pad * 2, 4); snkCtx.fill();
       }
-      // Draw commit food squares
       const foodColors = ['#166534', '#16a34a', '#22c55e', '#38bdf8'];
       boardFood.forEach(f => {
         snkCtx.fillStyle = f.bonus ? '#f97316' : foodColors[Math.min(3, f.level - 1)];
-        snkCtx.beginPath();
-        snkCtx.roundRect(f.x * cw + pad, f.y * ch + pad, cw - pad * 2, ch - pad * 2, 4);
-        snkCtx.fill();
-        if (f.bonus) {
-          snkCtx.fillStyle = '#fff';
-          snkCtx.font = 'bold 8px "JetBrains Mono", monospace';
-          snkCtx.textAlign = 'center';
-          snkCtx.fillText(f.bonus, f.x * cw + cw / 2, f.y * ch + ch / 2 + 3);
-        }
+        snkCtx.beginPath(); snkCtx.roundRect(f.x * cw + pad, f.y * ch + pad, cw - pad * 2, ch - pad * 2, 4); snkCtx.fill();
+        if (f.bonus) { snkCtx.fillStyle = '#fff'; snkCtx.font = 'bold 8px "JetBrains Mono", monospace'; snkCtx.textAlign = 'center'; snkCtx.fillText(f.bonus, f.x * cw + cw / 2, f.y * ch + ch / 2 + 3); }
       });
-      // Draw Snake
       snake.forEach((seg, idx) => {
         snkCtx.fillStyle = idx === 0 ? '#fbbf24' : (idx % 2 === 0 ? '#a855f7' : '#818cf8');
-        snkCtx.beginPath();
-        snkCtx.roundRect(seg.x * cw + 1.5, seg.y * ch + 1.5, cw - 3, ch - 3, 5);
-        snkCtx.fill();
+        snkCtx.beginPath(); snkCtx.roundRect(seg.x * cw + 1.5, seg.y * ch + 1.5, cw - 3, ch - 3, 5); snkCtx.fill();
       });
-
       if (!snakeRunning) {
-        snkCtx.fillStyle = 'rgba(5, 8, 20, 0.62)';
-        snkCtx.fillRect(0, 0, w, h);
-        snkCtx.fillStyle = '#f8fafc';
-        snkCtx.font = 'bold 16px "JetBrains Mono", monospace';
-        snkCtx.textAlign = 'center';
-        snkCtx.fillText('PRESS ARROW KEYS OR CLICK ▶ START TO PLAY', w / 2, h / 2);
+        snkCtx.fillStyle = 'rgba(5, 8, 20, 0.62)'; snkCtx.fillRect(0, 0, w, h);
+        snkCtx.fillStyle = '#f8fafc'; snkCtx.font = 'bold 15px "JetBrains Mono", monospace'; snkCtx.textAlign = 'center';
+        snkCtx.fillText('CLICK ▶ START TO PLAY', w / 2, h / 2);
       }
     }
-
     let lastStep = 0;
     function snakeLoop(ts) {
       const interval = parseInt(document.getElementById('snake-speed').value, 10);
       if (snakeRunning && !snakePaused && ts - lastStep >= interval) {
-        lastStep = ts;
-        dir = nextDir;
+        lastStep = ts; dir = nextDir;
         let nx = snake[0].x + dir.x, ny = snake[0].y + dir.y;
         const wrap = document.getElementById('snake-wrap').checked;
-        if (wrap) {
-          nx = (nx + COLS) % COLS;
-          ny = (ny + ROWS) % ROWS;
-        } else if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) {
-          snakeRunning = false;
-          document.getElementById('snake-log').textContent = `Game Over! Final Score: ${score}. Press ▶ Start or Arrow Key!`;
-        }
+        if (wrap) { nx = (nx + COLS) % COLS; ny = (ny + ROWS) % ROWS; }
+        else if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) { snakeRunning = false; document.getElementById('snake-log').textContent = `Game Over — Score: ${score}. Press ▶ Start to replay.`; }
         if (snakeRunning) {
-          if (snake.some(s => s.x === nx && s.y === ny)) {
-            snakeRunning = false;
-            document.getElementById('snake-log').textContent = `Self-collision! Final Score: ${score}. Press ▶ Start!`;
-          } else {
+          if (snake.some(s => s.x === nx && s.y === ny)) { snakeRunning = false; document.getElementById('snake-log').textContent = `Collision — Score: ${score}. Press ▶ Start to replay.`; }
+          else {
             snake.unshift({ x: nx, y: ny });
             const fIdx = boardFood.findIndex(f => f.x === nx && f.y === ny);
             if (fIdx !== -1) {
-              const eaten = boardFood[fIdx];
-              boardFood.splice(fIdx, 1);
-              spawnOneFood();
-              const pts = eaten.bonus ? 40 : eaten.level * 10;
-              score += pts; eatenCount += 1;
+              const eaten = boardFood[fIdx]; boardFood.splice(fIdx, 1); spawnOneFood();
+              const pts = eaten.bonus ? 40 : eaten.level * 10; score += pts; eatenCount += 1;
               if (score > bestScore) { bestScore = score; localStorage.setItem('satvik_snake_best', String(bestScore)); }
               document.getElementById('snake-score').textContent = String(score);
               document.getElementById('snake-best').textContent = String(bestScore);
               document.getElementById('snake-eaten').textContent = String(eatenCount);
-              document.getElementById('snake-log').textContent = eaten.bonus
-                ? `Consumed ${eaten.bonus} Tech Orb (+40 pts) on ${eaten.date}!`
-                : `Ate ${eaten.date} (${eaten.commits} commits, +${pts} pts)!`;
-            } else {
-              snake.pop();
-            }
+              document.getElementById('snake-log').textContent = eaten.bonus ? `Collected ${eaten.bonus} badge (+40 pts) • ${eaten.date}` : `Collected ${eaten.date} (${eaten.commits} commits, +${pts} pts)`;
+            } else snake.pop();
           }
         }
       }
-      drawSnake();
-      requestAnimationFrame(snakeLoop);
+      drawSnake(); requestAnimationFrame(snakeLoop);
     }
     requestAnimationFrame(snakeLoop);
 
     // =========================================================================
-    // 1. THREE.JS INTERACTIVE ORANGE-LIT BLACK HOLE CONSUMING TECH STACKS
+    // 1. HERO VISUAL: ORANGE BLACK HOLE WITH ORBITING STACK & PROJECT NODES
     // =========================================================================
     const cosmosCanvas = document.getElementById('cosmos-canvas');
-    let speedMult = 0.5;
+    let speedMult = 0.45;
     document.querySelectorAll('.speed-btn').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('.speed-btn').forEach(x => x.classList.remove('active'));
-      b.classList.add('active');
-      speedMult = parseFloat(b.dataset.speed);
+      b.classList.add('active'); speedMult = parseFloat(b.dataset.speed);
     }));
-
     const stackCatalog = [
-      { label: 'TypeScript', color: '#38bdf8' },
-      { label: 'Python', color: '#22c55e' },
-      { label: 'JavaScript', color: '#facc15' },
-      { label: 'Angular', color: '#f43f5e' },
-      { label: 'FastAPI', color: '#2dd4bf' },
-      { label: 'LangGraph', color: '#fb923c' },
-      { label: 'DSPy', color: '#a855f7' },
-      { label: 'Next.js', color: '#fbbf24' },
-      { label: 'Docker', color: '#38bdf8' },
-      { label: 'AWS', color: '#f97316' },
+      { label: 'TypeScript', color: '#38bdf8' }, { label: 'Python', color: '#22c55e' },
+      { label: 'JavaScript', color: '#facc15' }, { label: 'Angular', color: '#f43f5e' },
+      { label: 'FastAPI', color: '#2dd4bf' }, { label: 'LangGraph', color: '#fb923c' },
+      { label: 'DSPy', color: '#a855f7' }, { label: 'Docker', color: '#06b6d4' },
     ];
 
-    async function initBlackHole() {
+    async function initHeroCanvas() {
       try {
         const THREE = await import('three');
         const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
-
         const renderer = new THREE.WebGLRenderer({ canvas: cosmosCanvas, antialias: true, alpha: true });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         renderer.setSize(cosmosCanvas.clientWidth, cosmosCanvas.clientHeight);
-
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(48, cosmosCanvas.clientWidth / cosmosCanvas.clientHeight, 0.1, 200);
         camera.position.set(-2.2, 4.6, 16.5);
-
         const controls = new OrbitControls(camera, renderer.domElement);
-        controls.target.set(-1.6, -0.4, 0);
-        controls.enableDamping = true;
-        controls.dampingFactor = 0.05;
-        controls.minDistance = 7;
-        controls.maxDistance = 30;
-        document.getElementById('reset-cam').addEventListener('click', () => {
-          camera.position.set(-2.2, 4.6, 16.5); controls.target.set(-1.6, -0.4, 0);
-        });
+        controls.target.set(-1.6, -0.4, 0); controls.enableDamping = true; controls.dampingFactor = 0.05;
+        controls.minDistance = 7; controls.maxDistance = 30;
+        document.getElementById('reset-cam').addEventListener('click', () => { camera.position.set(-2.2, 4.6, 16.5); controls.target.set(-1.6, -0.4, 0); });
 
-        // Starfield
         const starGeo = new THREE.BufferGeometry();
-        const starPos = new Float32Array(1400 * 3);
+        const starPos = new Float32Array(1300 * 3);
         for (let i = 0; i < starPos.length; i++) starPos[i] = (Math.random() - 0.5) * 90;
         starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
         const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xfdba74, size: 0.13, transparent: true, opacity: 0.72 }));
         scene.add(stars);
 
-        // Gargantua Black Hole Core
         const bhGroup = new THREE.Group();
-        const eventHorizon = new THREE.Mesh(
-          new THREE.SphereGeometry(1.75, 48, 48),
-          new THREE.MeshBasicMaterial({ color: 0x010104 })
-        );
-        const photonRing = new THREE.Mesh(
-          new THREE.TorusGeometry(1.86, 0.06, 20, 100),
-          new THREE.MeshBasicMaterial({ color: 0xffedd5 })
-        );
-        const lensingRing = new THREE.Mesh(
-          new THREE.TorusGeometry(2.35, 0.12, 20, 100),
-          new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.72 })
-        );
+        const eventHorizon = new THREE.Mesh(new THREE.SphereGeometry(1.75, 48, 48), new THREE.MeshBasicMaterial({ color: 0x010104 }));
+        const photonRing = new THREE.Mesh(new THREE.TorusGeometry(1.86, 0.06, 20, 100), new THREE.MeshBasicMaterial({ color: 0xffedd5 }));
+        const lensingRing = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.12, 20, 100), new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.72 }));
         lensingRing.rotation.x = 0.15;
         bhGroup.add(eventHorizon, photonRing, lensingRing);
 
-        // Tilted Swirling Orange Accretion Disk Particles
         const diskGroup = new THREE.Group();
         diskGroup.rotation.set(Math.PI / 2 - 0.28, 0, 0.22);
-        const diskCount = 1600;
-        const diskPos = new Float32Array(diskCount * 3);
-        const diskCol = new Float32Array(diskCount * 3);
-        const diskMeta = [];
+        const diskCount = 1500, diskPos = new Float32Array(diskCount * 3), diskCol = new Float32Array(diskCount * 3), diskMeta = [];
         for (let i = 0; i < diskCount; i++) {
-          const r = 2.15 + Math.pow(Math.random(), 1.4) * 3.8;
-          const ang = Math.random() * Math.PI * 2;
-          diskMeta.push({ r, ang, spd: (2.8 / (r * 0.7)) });
-          diskPos[i * 3] = Math.cos(ang) * r;
-          diskPos[i * 3 + 1] = Math.sin(ang) * r;
-          diskPos[i * 3 + 2] = (Math.random() - 0.5) * 0.18;
+          const r = 2.15 + Math.pow(Math.random(), 1.4) * 3.8, ang = Math.random() * Math.PI * 2;
+          diskMeta.push({ r, ang, spd: 2.8 / (r * 0.7) });
+          diskPos[i * 3] = Math.cos(ang) * r; diskPos[i * 3 + 1] = Math.sin(ang) * r; diskPos[i * 3 + 2] = (Math.random() - 0.5) * 0.18;
           const heat = 1.0 - (r - 2.15) / 3.8;
-          diskCol[i * 3] = 1.0;
-          diskCol[i * 3 + 1] = 0.35 + heat * 0.55;
-          diskCol[i * 3 + 2] = heat * 0.35;
+          diskCol[i * 3] = 1.0; diskCol[i * 3 + 1] = 0.35 + heat * 0.55; diskCol[i * 3 + 2] = heat * 0.35;
         }
         const diskGeo = new THREE.BufferGeometry();
         diskGeo.setAttribute('position', new THREE.BufferAttribute(diskPos, 3));
         diskGeo.setAttribute('color', new THREE.BufferAttribute(diskCol, 3));
-        const diskPoints = new THREE.Points(diskGeo, new THREE.PointsMaterial({ size: 0.12, vertexColors: true, transparent: true, opacity: 0.92 }));
-        diskGroup.add(diskPoints);
-        bhGroup.add(diskGroup);
-        scene.add(bhGroup);
+        diskGroup.add(new THREE.Points(diskGeo, new THREE.PointsMaterial({ size: 0.12, vertexColors: true, transparent: true, opacity: 0.92 })));
+        bhGroup.add(diskGroup); scene.add(bhGroup);
 
-        // Spiraling Technology Orbs Consumed by Black Hole
         function makeBadgeSprite(text, color) {
           const c = document.createElement('canvas'); c.width = 220; c.height = 64;
           const cx = c.getContext('2d');
-          cx.fillStyle = 'rgba(10, 15, 30, 0.88)';
-          cx.strokeStyle = color; cx.lineWidth = 4;
+          cx.fillStyle = 'rgba(10, 15, 30, 0.88)'; cx.strokeStyle = color; cx.lineWidth = 4;
           cx.beginPath(); cx.roundRect(6, 8, 208, 48, 24); cx.fill(); cx.stroke();
-          cx.fillStyle = '#f8fafc';
-          cx.font = 'bold 24px "JetBrains Mono", monospace';
-          cx.textAlign = 'center'; cx.fillText(text, 110, 40);
-          const tex = new THREE.CanvasTexture(c);
-          const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
-          sp.scale.set(1.9, 0.55, 1);
-          return sp;
+          cx.fillStyle = '#f8fafc'; cx.font = 'bold 24px "JetBrains Mono", monospace'; cx.textAlign = 'center'; cx.fillText(text, 110, 40);
+          const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true }));
+          sp.scale.set(1.9, 0.55, 1); return sp;
         }
-
         const consumedTech = [];
         function spawnTechOrb(item, u = 0) {
           const sp = makeBadgeSprite(item.label, item.color);
-          sp.userData = { u, startAng: Math.random() * Math.PI * 2, tilt: (Math.random() - 0.5) * 0.45 };
-          scene.add(sp);
-          consumedTech.push(sp);
+          sp.userData = { u, startAng: Math.random() * Math.PI * 2, tilt: (Math.random() - 0.5) * 0.42 };
+          scene.add(sp); consumedTech.push(sp);
         }
         stackCatalog.forEach((item, idx) => spawnTechOrb(item, idx / stackCatalog.length));
+        document.getElementById('feed-bh').addEventListener('click', () => { for (let i = 0; i < 3; i++) spawnTechOrb(stackCatalog[Math.floor(Math.random() * stackCatalog.length)], 0); });
 
-        document.getElementById('feed-bh').addEventListener('click', () => {
-          for (let i = 0; i < 4; i++) spawnTechOrb(stackCatalog[Math.floor(Math.random() * stackCatalog.length)], 0);
-        });
-
-        // Orbiting Project Planets
-        const planetMeshes = [];
-        const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
+        const planetMeshes = [], raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
         const tooltip = document.getElementById('planet-tooltip');
-        const list = (DATA.flagships || []).length ? DATA.flagships : [];
+        const list = (DATA.flagships || []);
         list.forEach((proj, idx) => {
           const ringRadius = 6.4 + (idx % 3) * 1.9;
           const orbitGroup = new THREE.Group();
           orbitGroup.rotation.set(((idx % 3) - 1) * 0.22, 0, (idx % 2) ? 0.14 : -0.14);
-          const ringGeo = new THREE.RingGeometry(ringRadius - 0.015, ringRadius + 0.015, 96);
-          ringGeo.rotateX(Math.PI / 2);
+          const ringGeo = new THREE.RingGeometry(ringRadius - 0.015, ringRadius + 0.015, 96); ringGeo.rotateX(Math.PI / 2);
           orbitGroup.add(new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: proj.accent || '#fb923c', side: THREE.DoubleSide, transparent: true, opacity: 0.2 })));
           const planet = new THREE.Mesh(new THREE.SphereGeometry(0.38, 22, 22), new THREE.MeshBasicMaterial({ color: proj.accent || '#38bdf8' }));
           planet.add(new THREE.Mesh(new THREE.SphereGeometry(0.54, 14, 14), new THREE.MeshBasicMaterial({ color: proj.accent || '#38bdf8', wireframe: true, transparent: true, opacity: 0.35 })));
-          planet.userData = { proj, ringRadius, angle: (idx / list.length) * Math.PI * 2, speed: 0.25 / (1 + (idx % 3) * 0.3) };
+          planet.userData = { proj, ringRadius, angle: (idx / Math.max(1, list.length)) * Math.PI * 2, speed: 0.25 / (1 + (idx % 3) * 0.3) };
           orbitGroup.add(planet); scene.add(orbitGroup); planetMeshes.push(planet);
         });
-
         cosmosCanvas.addEventListener('pointermove', e => {
           const rect = cosmosCanvas.getBoundingClientRect();
-          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1; pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
           raycaster.setFromCamera(pointer, camera);
           const hits = raycaster.intersectObjects(planetMeshes, false);
           if (hits.length) {
             const p = hits[0].object.userData.proj;
             tooltip.style.display = 'block'; tooltip.style.left = `${e.clientX + 14}px`; tooltip.style.top = `${e.clientY + 14}px`;
-            tooltip.innerHTML = `<div class="mono" style="font-size:0.7rem;color:${p.accent || '#fb923c'}">${p.category || ''}</div><div style="font-weight:700">${p.title}</div><div style="font-size:0.78rem;color:var(--subtext)">Click to inspect</div>`;
+            tooltip.innerHTML = `<div class="mono" style="font-size:0.7rem;color:${escHtml(p.accent || '#fb923c')}">${escHtml(p.category || '')}</div><div style="font-weight:700">${escHtml(p.title)}</div><div style="font-size:0.78rem;color:var(--subtext)">Click for details</div>`;
             cosmosCanvas.style.cursor = 'pointer';
-          } else {
-            tooltip.style.display = 'none'; cosmosCanvas.style.cursor = 'grab';
-          }
+          } else { tooltip.style.display = 'none'; cosmosCanvas.style.cursor = 'grab'; }
         });
         cosmosCanvas.addEventListener('click', e => {
           const rect = cosmosCanvas.getBoundingClientRect();
-          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1; pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
           raycaster.setFromCamera(pointer, camera);
           const hits = raycaster.intersectObjects(planetMeshes, false);
           if (hits.length) openInspector(hits[0].object.userData.proj);
@@ -1168,15 +1552,21 @@
         });
 
         window.addEventListener('resize', () => {
-          camera.aspect = cosmosCanvas.clientWidth / cosmosCanvas.clientHeight;
-          camera.updateProjectionMatrix();
+          camera.aspect = cosmosCanvas.clientWidth / cosmosCanvas.clientHeight; camera.updateProjectionMatrix();
           renderer.setSize(cosmosCanvas.clientWidth, cosmosCanvas.clientHeight);
           drawSkyline(); drawDonut();
+          if (currentLayout === 'clusters') layoutSkills('clusters', false);
         });
+
+        let heroVisible = true;
+        new IntersectionObserver(entries => {
+          heroVisible = entries[0]?.isIntersecting ?? true;
+        }, { threshold: 0.05 }).observe(document.getElementById('overview'));
 
         let last = performance.now();
         function animate(now) {
           const dt = Math.min(0.05, (now - last) / 1000); last = now;
+          if (!heroVisible) { requestAnimationFrame(animate); return; }
           photonRing.lookAt(camera.position);
           const pArr = diskGeo.attributes.position.array;
           for (let i = 0; i < diskCount; i++) {
@@ -1186,71 +1576,52 @@
           }
           diskGeo.attributes.position.needsUpdate = true;
           stars.rotation.y += dt * 0.03 * speedMult;
-
           consumedTech.forEach(sp => {
-            sp.userData.u = (sp.userData.u + dt * 0.095 * speedMult) % 1;
-            const u = sp.userData.u;
-            const r = 6.2 * (1 - 0.72 * Math.pow(u, 0.85));
-            const ang = sp.userData.startAng + u * Math.PI * 4.5;
+            sp.userData.u = (sp.userData.u + dt * 0.08 * speedMult) % 1;
+            const u = sp.userData.u, r = 6.2 * (1 - 0.72 * Math.pow(u, 0.85)), ang = sp.userData.startAng + u * Math.PI * 4.5;
             sp.position.set(Math.cos(ang) * r, Math.sin(ang) * r * sp.userData.tilt, Math.sin(ang) * r * 0.85);
-            const sc = Math.max(0.2, 1 - 0.8 * Math.pow(u, 1.4));
+            const sc = Math.max(0.24, 1 - 0.76 * Math.pow(u, 1.4));
             sp.scale.set(1.9 * sc, 0.55 * sc, 1);
             sp.material.opacity = Math.min(1, u * 5) * (1 - Math.max(0, (u - 0.75) / 0.25));
           });
-
           planetMeshes.forEach(pm => {
             pm.userData.angle += dt * pm.userData.speed * speedMult;
             pm.position.set(Math.cos(pm.userData.angle) * pm.userData.ringRadius, Math.sin(pm.userData.angle * 2) * 0.25, Math.sin(pm.userData.angle) * pm.userData.ringRadius);
           });
-          controls.update();
-          renderer.render(scene, camera);
-          requestAnimationFrame(animate);
+          controls.update(); renderer.render(scene, camera); requestAnimationFrame(animate);
         }
         requestAnimationFrame(animate);
       } catch (err) {
-        console.warn('Engaging 2D Black Hole fallback:', err);
-        init2DBlackHoleFallback();
-      }
-    }
-
-    function init2DBlackHoleFallback() {
-      const ctx = cosmosCanvas.getContext('2d');
-      let t = 0;
-      const items = stackCatalog.map((s, i) => ({ ...s, u: i / stackCatalog.length, startAng: i * 0.9 }));
-      document.getElementById('feed-bh').addEventListener('click', () => {
-        const s = stackCatalog[Math.floor(Math.random() * stackCatalog.length)];
-        items.push({ ...s, u: 0, startAng: Math.random() * Math.PI * 2 });
-      });
-      function loop() {
-        const dpr = window.devicePixelRatio || 1;
-        const w = cosmosCanvas.clientWidth, h = cosmosCanvas.clientHeight;
-        if (cosmosCanvas.width !== w * dpr || cosmosCanvas.height !== h * dpr) { cosmosCanvas.width = w * dpr; cosmosCanvas.height = h * dpr; }
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, w, h);
-        const cx = w * 0.62, cy = h * 0.48;
-        const g = ctx.createRadialGradient(cx, cy, 42, cx, cy, 230);
-        g.addColorStop(0, '#000'); g.addColorStop(0.24, 'rgba(249, 115, 22, 0.72)'); g.addColorStop(1, 'transparent');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 230, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 5;
-        ctx.beginPath(); ctx.ellipse(cx, cy, 175, 48, -0.22, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = '#010205'; ctx.beginPath(); ctx.arc(cx, cy, 46, 0, Math.PI * 2); ctx.fill();
-        t += 0.008 * speedMult;
-        items.forEach(it => {
-          it.u = (it.u + 0.0025 * speedMult) % 1;
-          const r = 210 * (1 - 0.78 * it.u);
-          const ang = it.startAng + it.u * 12 + t;
-          const px = cx + Math.cos(ang) * r, py = cy + Math.sin(ang) * r * 0.56;
-          ctx.globalAlpha = Math.max(0.1, 1 - it.u);
-          ctx.fillStyle = it.color;
-          ctx.font = 'bold 12px "JetBrains Mono", monospace';
-          ctx.fillText(it.label, px, py);
-          ctx.globalAlpha = 1;
+        console.warn('2D hero fallback active:', err);
+        const ctx = cosmosCanvas.getContext('2d');
+        let t = 0;
+        const items = stackCatalog.map((s, i) => ({ ...s, u: i / stackCatalog.length, startAng: i * 0.9 }));
+        document.getElementById('feed-bh').addEventListener('click', () => {
+          const s = stackCatalog[Math.floor(Math.random() * stackCatalog.length)]; items.push({ ...s, u: 0, startAng: Math.random() * Math.PI * 2 });
         });
-        requestAnimationFrame(loop);
+        function loop() {
+          const dpr = window.devicePixelRatio || 1, w = cosmosCanvas.clientWidth, h = cosmosCanvas.clientHeight;
+          if (cosmosCanvas.width !== w * dpr || cosmosCanvas.height !== h * dpr) { cosmosCanvas.width = w * dpr; cosmosCanvas.height = h * dpr; }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+          const cx = w * 0.62, cy = h * 0.48;
+          const g = ctx.createRadialGradient(cx, cy, 42, cx, cy, 230);
+          g.addColorStop(0, '#000'); g.addColorStop(0.24, 'rgba(249, 115, 22, 0.72)'); g.addColorStop(1, 'transparent');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 230, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(cx, cy, 175, 48, -0.22, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = '#010205'; ctx.beginPath(); ctx.arc(cx, cy, 46, 0, Math.PI * 2); ctx.fill();
+          t += 0.008 * speedMult;
+          items.forEach(it => {
+            it.u = (it.u + 0.0022 * speedMult) % 1;
+            const r = 210 * (1 - 0.78 * it.u), ang = it.startAng + it.u * 12 + t;
+            ctx.globalAlpha = Math.max(0.1, 1 - it.u); ctx.fillStyle = it.color; ctx.font = 'bold 12px "JetBrains Mono", monospace';
+            ctx.fillText(it.label, cx + Math.cos(ang) * r, cy + Math.sin(ang) * r * 0.56); ctx.globalAlpha = 1;
+          });
+          requestAnimationFrame(loop);
+        }
+        loop();
       }
-      loop();
     }
-    initBlackHole();
+    initHeroCanvas();
   </script>
 </body>
 </html>

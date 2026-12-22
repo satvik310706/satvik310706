@@ -12,8 +12,8 @@
   </defs>
 
   <rect width="1200" height="302" rx="20" fill="url(#lbBg)" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="48" y="38" class="sans" font-size="18" font-weight="800" fill="#0f172a">LANGUAGE TELEMETRY &amp; MULTI-RUNTIME COVERAGE</text>
-  <text x="48" y="56" class="mono" font-size="11" fill="#475569">Distinct TypeScript (Cyan) vs Python (Emerald) • Aggregated byte share + local/client runtimes</text>
+  <text x="48" y="38" class="sans" font-size="18" font-weight="800" fill="#0f172a">LANGUAGE BREAKDOWN &amp; RUNTIMES</text>
+  <text x="48" y="56" class="mono" font-size="11" fill="#475569">TypeScript (Cyan) vs Python (Emerald) • Public repositories plus mobile, data &amp; systems stacks</text>
 
   <g clip-path="url(#barClip)"><rect x="48.0" y="76" width="478.1" height="12" fill="#38bdf8"/><rect x="526.1" y="76" width="78.5" height="12" fill="#22c55e"/><rect x="604.6" y="76" width="68.0" height="12" fill="#facc15"/><rect x="672.6" y="76" width="53.2" height="12" fill="#a855f7"/><rect x="725.8" y="76" width="18.5" height="12" fill="#f43f5e"/><rect x="744.3" y="76" width="8.0" height="12" fill="#f97316"/></g>
   

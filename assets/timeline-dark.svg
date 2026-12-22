@@ -16,8 +16,8 @@
   </defs>
 
   <rect width="1200" height="350" rx="20" fill="url(#tlBg)" stroke="#1e293b" stroke-width="1.5"/>
-  <text x="44" y="38" class="sans" font-size="18" font-weight="800" fill="#f8fafc">JOURNEY TIMELINE — STUDENT TO AI &amp; FULL-STACK ARCHITECT</text>
-  <text x="44" y="56" class="mono" font-size="11" fill="#94a3b8">Slow-motion chronological signal • Automatically appends newly pushed projects</text>
+  <text x="44" y="38" class="sans" font-size="18" font-weight="800" fill="#f8fafc">EXPERIENCE &amp; LEARNING JOURNEY</text>
+  <text x="44" y="56" class="mono" font-size="11" fill="#94a3b8">BITS Pilani foundations, internship work, client builds &amp; AI systems • Auto-updates with new repositories</text>
 
   <path d="M 75 185 C 240 165, 390 205, 580 185 C 770 165, 930 205, 1125 185" fill="none" stroke="url(#spineGrad)" stroke-width="3" stroke-opacity="0.45"/>
   <path d="M 75 185 C 240 165, 390 205, 580 185 C 770 165, 930 205, 1125 185" fill="none" stroke="#f8fafc" stroke-width="1.5" stroke-dasharray="10 18" stroke-opacity="0.35">

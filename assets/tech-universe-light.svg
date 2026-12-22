@@ -16,15 +16,15 @@
   </defs>
 
   <rect width="1200" height="530" rx="20" fill="url(#tuBg)" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="44" y="38" class="sans" font-size="18" font-weight="800" fill="#0f172a">3D TECH CONSTELLATION &amp; ENGINEERING ARSENAL</text>
-  <text x="44" y="56" class="mono" font-size="11" fill="#475569">Slow-motion concentric orbits • GenAI (LangChain, LangGraph, LangSmith, DSPy) + Internship Stack + Cloud</text>
+  <text x="44" y="38" class="sans" font-size="18" font-weight="800" fill="#0f172a">TECHNOLOGY ECOSYSTEM &amp; FOCUS AREAS</text>
+  <text x="44" y="56" class="mono" font-size="11" fill="#475569">Core stacks across Generative AI, Full-Stack Web &amp; Mobile, Cloud &amp; Distributed Systems</text>
 
   <circle cx="302" cy="295" r="110" fill="url(#sunGlow)"/>
   <circle cx="302" cy="295" r="42" fill="#f8fafc" stroke="#ea580c" stroke-width="2">
     <animate attributeName="r" values="40;44;40" dur="4s" repeatCount="indefinite"/>
   </circle>
-  <text x="302" y="291" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#ea580c">AI + CODE</text>
-  <text x="302" y="307" text-anchor="middle" class="mono" font-size="9.5" fill="#475569">CORE LAB</text>
+  <text x="302" y="291" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#ea580c">SATVIK</text>
+  <text x="302" y="307" text-anchor="middle" class="mono" font-size="9.5" fill="#475569">CS • AI</text>
 
   <g transform="translate(302 295) rotate(-12)"><ellipse cx="0" cy="0" rx="96" ry="48" fill="none" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.48"/>
       <g>
