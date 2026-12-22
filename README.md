@@ -280,16 +280,16 @@
 <table>
   <tr>
     <td align="left" width="60%">
-      <b>☀️ Morning Pulse</b> • <code>Day 356/365</code> • <b>Edition 1/2</b><br/>
-      <sub><b>CI/CD Tip:</b> Set a shared <code>concurrency</code> group on bot workflows that push to <code>main</code> so parallel runs serialize cleanly without non-fast-forward failures.</sub>
+      <b>🌙 Evening Pulse</b> • <code>Day 356/365</code> • <b>Edition 2/2</b><br/>
+      <sub><b>AI Agents Tip:</b> Put hard step budgets, tool allowlists, and human-in-the-loop approval gates around any agent action that mutates external state.</sub>
     </td>
     <td align="left" width="40%">
-      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706/whatsapp-automation"><b>WhatsApp AI Assistant</b></a><br/>
-      <sub>Gemini + FAISS RAG Cloud Bot • <i>FastAPI · Gemini 1.5 · FAISS RAG</i></sub>
+      <b>🔦 Spotlight:</b> <a href="https://employees-dashboard-angular.vercel.app/"><b>Enterprise Angular + FastAPI</b></a><br/>
+      <sub>Internship Stack &amp; Cloud Microservices • <i>Angular · FastAPI · TypeScript</i></sub>
     </td>
   </tr>
 </table>
-<sub>🕒 Last pulse: <code>2026-12-22 12:10 IST</code> (<code>06:40 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
+<sub>🕒 Last pulse: <code>2026-12-23 01:31 IST</code> (<code>20:01 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
 </div>
 <!-- DAILY-PULSE:END -->
 
