@@ -4,12 +4,9 @@ Satvik GitHub Profile Generator (100% Python Standard Library)
 -------------------------------------------------------------
 Fetches live GitHub repository & contribution data (GraphQL when authenticated,
 REST + public calendar + local snapshot fallback), merges with projects.config.json,
-generates Orange-Lit Black Hole 3D, synchronized 1-2-3 intersecting Heartbeat ECG,
-slow-motion Timeline, 3D Orbiting Tech Constellation, Language Telemetry & Clickable
-Project Bento SVGs for Dark and Light GitHub themes, post-processes 3D Skyline
-colors so Python & TypeScript are completely distinct, updates README.md, and
-writes docs/data.json (including 365-day daily commit counts for the interactive
-Playable Snake & Interactive 3D Isometric Skyline).
+generates a personal profile banner, categorized skills map, exploration notes,
+timeline and clickable project cards for Dark and Light GitHub themes, updates
+README.md, and writes the data used by the interactive GitHub Pages portfolio.
 """
 
 from __future__ import annotations
@@ -442,7 +439,7 @@ def build_blackhole_elements(cx: float, cy: float, t: dict[str, str]) -> str:
   </g>'''
 
 
-def build_hero_svg(t: dict[str, str], profile: dict[str, Any], metrics: dict[str, Any]) -> str:
+def build_legacy_blackhole_hero_svg(t: dict[str, str], profile: dict[str, Any], metrics: dict[str, Any]) -> str:
     blackhole = build_blackhole_elements(972, 195, t)
     particles = []
     rng_points = [
@@ -593,6 +590,164 @@ def build_hero_svg(t: dict[str, str], profile: dict[str, Any], metrics: dict[str
 
   <rect x="48" y="346" width="160" height="2" rx="1" fill="{t['orange']}" class="scanline"/>
   <text x="48" y="365" class="mono" font-size="11" fill="{t['muted']}">"{esc(profile['bioManifesto'])}"</text>
+</svg>'''
+
+
+def build_hero_svg(t: dict[str, str], profile: dict[str, Any], metrics: dict[str, Any], topics: list[dict[str, Any]]) -> str:
+    explorations = []
+    is_light = t["bg1"] == THEMES["light"]["bg1"]
+    for idx, topic in enumerate(topics[:5], start=1):
+        y = 101 + (idx - 1) * 49
+        color = topic.get("lightColor" if is_light else "color", t["cyan"])
+        detail = textwrap.wrap(topic.get("detail", "Currently exploring this area."), width=48)[:2]
+        detail_1 = esc(detail[0]) if detail else ""
+        detail_2 = esc(detail[1]) if len(detail) > 1 else ""
+        explorations.append(
+            f'<rect x="748" y="{y - 20}" width="410" height="43" rx="10" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<rect x="748" y="{y - 20}" width="3" height="43" rx="1.5" fill="{color}"/>'
+            f'<text x="763" y="{y - 3}" class="mono" font-size="9.5" font-weight="700" fill="{color}">{idx:02d}</text>'
+            f'<text x="790" y="{y - 4}" class="sans" font-size="12.2" font-weight="700" fill="{t["text"]}">{esc(topic["label"])}</text>'
+            f'<text x="790" y="{y + 12}" class="sans" font-size="9.6" fill="{t["subtext"]}">{detail_1}</text>'
+            + (f'<text x="790" y="{y + 22}" class="sans" font-size="9.6" fill="{t["subtext"]}">{detail_2}</text>' if detail_2 else "")
+        )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" width="100%" height="100%" role="img" aria-labelledby="heroTitle heroDesc">
+  <title id="heroTitle">Pedamallu Satvik — Full-Stack Developer and Computer Science Student</title>
+  <desc id="heroDesc">Personal profile with education, internship, location, and current areas of exploration.</desc>
+  <defs>
+    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{t['bg1']}"/><stop offset="100%" stop-color="{t['bg2']}"/>
+    </linearGradient>
+    <linearGradient id="heroAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{t['cyan']}"/><stop offset="100%" stop-color="{t['violet']}"/>
+    </linearGradient>
+    <pattern id="heroDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="{t['grid']}" opacity="0.6"/>
+    </pattern>
+    <style>
+      .mono {{ font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }}
+      .sans {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif; }}
+    </style>
+  </defs>
+  <rect width="1200" height="390" rx="22" fill="url(#heroBg)"/>
+  <rect width="1200" height="390" rx="22" fill="url(#heroDots)" opacity="0.35"/>
+  <rect x="1" y="1" width="1198" height="388" rx="21" fill="none" stroke="{t['border']}" stroke-width="1.5"/>
+
+  <rect x="42" y="32" width="642" height="326" rx="18" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.2"/>
+  <rect x="42" y="32" width="642" height="4" rx="2" fill="url(#heroAccent)"/>
+  <text x="66" y="68" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="{t['cyan']}">COMPUTER SCIENCE • FULL-STACK • GENERATIVE AI</text>
+  <text x="64" y="122" class="sans" font-size="43" font-weight="800" letter-spacing="-1.1" fill="{t['text']}">{esc(profile['displayName'])}</text>
+  <text x="66" y="153" class="sans" font-size="16" font-weight="700" fill="{t['subtext']}">Full-Stack Developer Intern • Angular &amp; FastAPI</text>
+
+  <rect x="64" y="177" width="598" height="54" rx="11" fill="{t['bg2']}" stroke="{t['border']}" stroke-width="1"/>
+  <circle cx="84" cy="194" r="4" fill="{t['cyan']}"/>
+  <text x="98" y="198" class="mono" font-size="9.5" font-weight="700" fill="{t['muted']}">EDUCATION</text>
+  <text x="98" y="217" class="sans" font-size="11.8" font-weight="600" fill="{t['text']}">{esc(profile['education'])}</text>
+
+  <rect x="64" y="243" width="289" height="65" rx="11" fill="{t['bg2']}" stroke="{t['border']}" stroke-width="1"/>
+  <circle cx="84" cy="262" r="4" fill="{t['violet']}"/>
+  <text x="98" y="266" class="mono" font-size="9.5" font-weight="700" fill="{t['muted']}">CURRENT ROLE</text>
+  <text x="80" y="288" class="sans" font-size="12" font-weight="600" fill="{t['text']}">Angular &amp; FastAPI developer intern</text>
+
+  <rect x="365" y="243" width="297" height="65" rx="11" fill="{t['bg2']}" stroke="{t['border']}" stroke-width="1"/>
+  <circle cx="385" cy="262" r="4" fill="{t['emerald']}"/>
+  <text x="399" y="266" class="mono" font-size="9.5" font-weight="700" fill="{t['muted']}">BASED IN</text>
+  <text x="381" y="288" class="sans" font-size="12" font-weight="600" fill="{t['text']}">{esc(profile.get('location', 'Hyderabad, India'))}</text>
+  <text x="66" y="335" class="sans" font-size="11.4" fill="{t['subtext']}">“{esc(profile['bioManifesto'])}”</text>
+
+  <rect x="708" y="32" width="450" height="326" rx="18" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.2"/>
+  <text x="732" y="66" class="mono" font-size="10.5" font-weight="700" letter-spacing="1" fill="{t['violet']}">CURRENT EXPLORATION</text>
+  <text x="732" y="86" class="sans" font-size="13" font-weight="700" fill="{t['text']}">Questions I’m learning through</text>
+  {''.join(explorations)}
+</svg>'''
+
+
+def _skill_mark(label: str) -> str:
+    marks = {
+        "C++": "C+", "JavaScript": "JS", "TypeScript": "TS", "HTML5": "H5", "CSS3": "C3",
+        "Next.js": "NX", "Node.js": "ND", "Python FastAPI": "FA", "Large Language Models (LLMs)": "LLM",
+        "Spring Boot fundamentals": "SB", "Spring Data JPA concepts": "JPA", "JWT Authentication": "JWT",
+        "Role-Based Access Control": "RB", "Microservices Architecture fundamentals": "MS",
+        "Apache Kafka concepts": "KF", "Event-Driven Architecture": "EDA", "Redis and Celery fundamentals": "RC",
+        "Data Structures and Algorithms": "DSA", "Object-Oriented Programming": "OOP", "Operating Systems": "OS",
+        "Computer Networks": "CN", "SOLID Principles": "S", "Design Patterns": "DP", "Low-Level Design": "LLD",
+    }
+    if label in marks:
+        return marks[label]
+    pieces = re.findall(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[0-9]+", label)
+    if len(pieces) > 1:
+        return "".join(piece[0] for piece in pieces[:3]).upper()
+    return (pieces[0][:2] if pieces else label[:2]).upper()
+
+
+def build_skills_svg(t: dict[str, str], profile: dict[str, Any], groups: list[dict[str, Any]]) -> str:
+    col_x = [26, 614]
+    col_w = 560
+    y_cursor = [146, 146]
+    cards: list[str] = []
+    total = sum(len(group.get("items", [])) for group in groups)
+
+    is_light = t["bg1"] == THEMES["light"]["bg1"]
+    for group in groups:
+        items = group.get("items", [])
+        chip_rows: list[list[tuple[str, float]]] = [[]]
+        row_used = 0.0
+        max_inner = col_w - 38
+        for item in items:
+            chip_w = min(max_inner, max(90.0, 36.0 + len(item) * 7.1))
+            if row_used and row_used + chip_w + 8 > max_inner:
+                chip_rows.append([])
+                row_used = 0.0
+            chip_rows[-1].append((item, chip_w))
+            row_used += chip_w + 8
+
+        col = 0 if y_cursor[0] <= y_cursor[1] else 1
+        x = col_x[col]
+        y = y_cursor[col]
+        color = group.get("lightColor" if is_light else "color", t["cyan"])
+        card_h = 62 + max(1, len(chip_rows)) * 36
+        count = len(items)
+        chips = []
+        for row_idx, row in enumerate(chip_rows):
+            cx = x + 18
+            cy = y + 50 + row_idx * 36
+            for item, chip_w in row:
+                mark = esc(_skill_mark(item))
+                label = esc(item)
+                chips.append(
+                    f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{chip_w:.1f}" height="28" rx="7" fill="{t["bg2"]}" stroke="{t["border"]}" stroke-width="1"/>'
+                    f'<rect x="{cx + 5:.1f}" y="{cy + 5:.1f}" width="22" height="18" rx="5" fill="{color}" fill-opacity="0.2"/>'
+                    f'<text x="{cx + 16:.1f}" y="{cy + 18:.1f}" text-anchor="middle" class="mono" font-size="8" font-weight="700" fill="{color}">{mark}</text>'
+                    f'<text x="{cx + 34:.1f}" y="{cy + 18.5:.1f}" class="sans" font-size="11.5" font-weight="600" fill="{t["text"]}">{label}</text>'
+                )
+                cx += chip_w + 8
+
+        icon = esc(group.get("icon", "•"))
+        cards.append(
+            f'<rect x="{x}" y="{y}" width="{col_w}" height="{card_h}" rx="13" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1.2"/>'
+            f'<rect x="{x}" y="{y}" width="4" height="{card_h}" rx="2" fill="{color}"/>'
+            f'<rect x="{x + 17}" y="{y + 11}" width="27" height="27" rx="8" fill="{color}" fill-opacity="0.16" stroke="{color}" stroke-opacity="0.42"/>'
+            f'<text x="{x + 30.5}" y="{y + 29.5}" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="{color}">{icon}</text>'
+            f'<text x="{x + 54}" y="{y + 29}" class="sans" font-size="14" font-weight="750" fill="{t["text"]}">{esc(group["title"])}</text>'
+            f'<text x="{x + col_w - 16}" y="{y + 28}" text-anchor="end" class="mono" font-size="9" fill="{t["subtext"]}">{count:02d} SKILLS</text>'
+            + "".join(chips)
+        )
+        y_cursor[col] += card_h + 14
+
+    height = max(y_cursor) + 8
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 {height}" width="100%" height="100%" role="img" aria-labelledby="skillsTitle skillsDesc">
+  <title id="skillsTitle">Technical skills of Pedamallu Satvik</title>
+  <desc id="skillsDesc">{total} skills across {len(groups)} labeled areas, including programming, frontend, backend, AI, cloud, data, and computer science.</desc>
+  <defs>
+    <linearGradient id="skillsBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="{t['bg1']}"/><stop offset="100%" stop-color="{t['bg2']}"/></linearGradient>
+    <style>.mono {{ font-family: 'JetBrains Mono', Consolas, monospace; }} .sans {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif; }}</style>
+  </defs>
+  <rect width="1200" height="{height}" rx="20" fill="url(#skillsBg)" stroke="{t['border']}" stroke-width="1.5"/>
+  <text x="28" y="38" class="mono" font-size="10" font-weight="700" letter-spacing="1" fill="{t['cyan']}">PEDAMALLU SATVIK • TECHNICAL TOOLKIT</text>
+  <text x="28" y="75" class="sans" font-size="25" font-weight="800" fill="{t['text']}">Skills I use to build interfaces, APIs, AI systems &amp; data tools</text>
+  <text x="28" y="101" class="sans" font-size="12" fill="{t['subtext']}">{esc(profile['education'])} • {esc(profile['internship'])} • {esc(profile['location'])}</text>
+  <rect x="28" y="116" width="1144" height="1" fill="{t['border']}"/>
+  {''.join(cards)}
 </svg>'''
 
 
@@ -1108,7 +1263,7 @@ def build_project_card_svg(t: dict[str, str], proj: dict[str, Any], idx: int) ->
 </svg>'''
 
 
-def build_radar_svg(t: dict[str, str], topics: list[dict[str, Any]]) -> str:
+def build_legacy_radar_svg(t: dict[str, str], topics: list[dict[str, Any]]) -> str:
     rcx, rcy, max_r = 165, 138, 94
     blips = []
     list_rows = []
@@ -1179,6 +1334,36 @@ def build_radar_svg(t: dict[str, str], topics: list[dict[str, Any]]) -> str:
 </svg>'''
 
 
+def build_exploration_svg(t: dict[str, str], topics: list[dict[str, Any]], profile: dict[str, Any]) -> str:
+    rows = []
+    is_light = t["bg1"] == THEMES["light"]["bg1"]
+    for idx, topic in enumerate(topics[:8]):
+        y = 113 + idx * 59
+        color = topic.get("lightColor" if is_light else "color", t["cyan"])
+        rows.append(
+            f'<rect x="28" y="{y}" width="1144" height="49" rx="11" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<rect x="28" y="{y}" width="4" height="49" rx="2" fill="{color}"/>'
+            f'<circle cx="53" cy="{y + 24.5}" r="11" fill="{color}" fill-opacity="0.17" stroke="{color}" stroke-opacity="0.45"/>'
+            f'<text x="53" y="{y + 28}" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="{color}">{idx + 1:02d}</text>'
+            f'<text x="78" y="{y + 21}" class="sans" font-size="12.2" font-weight="750" fill="{t["text"]}">{esc(topic["label"])}</text>'
+            f'<text x="78" y="{y + 38}" class="sans" font-size="10.7" fill="{t["subtext"]}">{esc(topic.get("detail", "A current learning focus."))}</text>'
+            f'<text x="1148" y="{y + 28}" text-anchor="end" class="mono" font-size="8.5" font-weight="700" fill="{color}">LEARNING</text>'
+        )
+    height = 128 + len(rows) * 59
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 {height}" width="100%" height="100%" role="img" aria-labelledby="exploreTitle exploreDesc">
+  <title id="exploreTitle">What {esc(profile['displayName'])} is exploring</title>
+  <desc id="exploreDesc">Five current learning interests across AI agents, evaluation, distributed systems, and full-stack engineering.</desc>
+  <defs>
+    <linearGradient id="exploreBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="{t['bg1']}"/><stop offset="100%" stop-color="{t['bg2']}"/></linearGradient>
+    <style>.mono {{ font-family: 'JetBrains Mono', Consolas, monospace; }} .sans {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif; }}</style>
+  </defs>
+  <rect width="1200" height="{height}" rx="20" fill="url(#exploreBg)" stroke="{t['border']}" stroke-width="1.5"/>
+  <text x="28" y="39" class="mono" font-size="10" font-weight="700" letter-spacing="1" fill="{t['violet']}">{esc(profile['displayName']).upper()} • WHAT I’M EXPLORING</text>
+  <text x="28" y="70" class="sans" font-size="21" font-weight="800" fill="{t['text']}">Current questions, experiments, and learning goals</text>
+  {''.join(rows)}
+</svg>'''
+
+
 def build_footer_svg(t: dict[str, str]) -> str:
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 130" width="100%" height="100%">
   <defs>
@@ -1215,7 +1400,7 @@ def build_footer_svg(t: dict[str, str]) -> str:
   </g>
   <rect x="1" y="1" width="1198" height="128" rx="17" fill="none" stroke="{t['border']}" stroke-width="1.2"/>
   <text x="600" y="54" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="{t['text']}">BUILT WITH CURIOSITY  •  PEDAMALLU SUBRAMANYA SATVIK  •  HYDERABAD</text>
-  <text x="600" y="76" text-anchor="middle" class="mono" font-size="11" fill="{t['subtext']}">Self-evolving profile powered by Black Hole 3D Engine &amp; GitHub Actions</text>
+  <text x="600" y="76" text-anchor="middle" class="mono" font-size="11" fill="{t['subtext']}">Full-stack engineering • AI systems • learning in public</text>
 </svg>'''
 
 
@@ -1360,7 +1545,7 @@ def picture_tag(rel_dark: str, rel_light: str, alt: str, width: str = "100%") ->
 def render_readme(config: dict[str, Any], flagships: list[dict[str, Any]], repos: list[dict[str, Any]], metrics: dict[str, Any]) -> str:
     prof = config["profile"]
     soc = prof["socials"]
-    base_3d = soc["showcase3d"].rstrip("/")
+    base_pages = soc["pages"].rstrip("/")
     excludes = set(config.get("excludeRepos", []))
     known_flagship_repos = {p["repoName"] for p in flagships if p.get("repoName")}
 
@@ -1456,21 +1641,23 @@ def render_readme(config: dict[str, Any], flagships: list[dict[str, Any]], repos
         "</details>",
     ])
 
+    skills_markdown = "\n\n".join(
+        f"#### {group['title']}\n" + ", ".join(f"`{item}`" for item in group.get("items", []))
+        for group in config.get("technicalSkills", [])
+    )
+
     readme = f'''<div align="center">
 
-<!-- INTERACTIVE ORANGE BLACK HOLE HERO BANNER -->
-<a href="{esc(base_3d)}/#blackhole">
-{picture_tag("./assets/hero-dark.svg", "./assets/hero-light.svg", "Pedamallu Satvik - Orange-Lit Black Hole Interactive Hero")}
+<!-- PERSONAL PROFILE HERO -->
+<a href="{esc(base_pages)}/#about">
+{picture_tag("./assets/hero-dark.svg", "./assets/hero-light.svg", "Pedamallu Satvik — education, current role, location, and learning interests")}
 </a>
 
 <br/>
 
 <!-- ACTION COMMAND BAR -->
-<a href="{esc(base_3d)}/">
-  <img src="https://img.shields.io/badge/Interactive%20Black%20Hole%20%26%20Snake%20Lab-%F0%9F%94%A5%20Launch%203D%20Arena-f97316?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Interactive 3D Lab"/>
-</a>
-<a href="{esc(base_3d)}/#snake">
-  <img src="https://img.shields.io/badge/Play%20Contribution%20Snake-%F0%9F%8E%AE%20Arrow%20Keys-22c55e?style=for-the-badge" alt="Play Snake"/>
+<a href="{esc(base_pages)}/#skills">
+  <img src="https://img.shields.io/badge/Explore%20My%20Skills-%E2%86%97%20Search%20%26%20Drag-0ea5e9?style=for-the-badge" alt="Explore and build a skills toolkit"/>
 </a>
 <a href="{esc(soc['portfolio'])}">
   <img src="https://img.shields.io/badge/Portfolio-glittery--brioche-a855f7?style=for-the-badge&logo=netlify&logoColor=white" alt="Portfolio"/>
@@ -1495,70 +1682,35 @@ def render_readme(config: dict[str, Any], flagships: list[dict[str, Any]], repos
 
 - 🎓 **BSc Computer Science @ BITS Pilani** (`2024 – Present`) & Full-Stack Engineering @ **NIAT**, Hyderabad
 - 💼 **Full-Stack Developer Intern — Angular & FastAPI** — shipped production dashboards, auth systems, async APIs & real-world client commerce platforms
-- 🧠 **GenAI & Agentic AI Engineer** — building multi-agent workflows & evaluation pipelines with **LangChain, LangGraph, LangSmith, DSPy, CrewAI, FAISS, ChromaDB, MCP, Gemini & Ollama**
-- ☁️ **Full-Stack, Mobile & Cloud** — architecting end-to-end systems across **Angular, Next.js 16, React 19, FastAPI, Spring Boot, Flutter, PostgreSQL/Prisma, MongoDB, Redis, AWS, Docker, Vercel, Render & Cloudflare R2**
+- 🧠 **Generative AI & Agents** — exploring **LLMs, prompt engineering, LangChain, LangGraph, DSPy, RAG, AI agents, MCP, Gemini API, Groq API, Hugging Face, embeddings & vector databases**
+- 🧩 **Full-Stack Engineering** — building across **Angular, React, Next.js, FastAPI, Flask, Node.js, Spring Boot fundamentals, PostgreSQL, MySQL, MongoDB, Redis, Docker, Git & CI/CD fundamentals**
 
 ---
 
-### ❤️ Synchronized 1-2-3 Coding Heartbeat (`TypeScript ↔ Python ↔ GenAI`)
+### 🧰 Technical Skills — Search, Explore & Build a Toolkit
 
 <div align="center">
-<a href="{esc(base_3d)}/#heartbeat">
-{picture_tag("./assets/heartbeat-dark.svg", "./assets/heartbeat-light.svg", "1-2-3 Intersecting Coding Heartbeat ECG")}
+<a href="{esc(base_pages)}/#skills">
+{picture_tag("./assets/skills-dark.svg", "./assets/skills-light.svg", "Pedamallu Satvik’s technical skills across ten labeled areas")}
 </a>
 <br/>
-<sub><i>Click above to open the live interactive 1-2-3 oscilloscope &amp; toggle language channels →</i></sub>
+<sub><i>Click to open the live skills explorer. Search and filter skills, then click or drag them into a personal toolkit →</i></sub>
 </div>
 
----
+<details>
+<summary><b>Open the complete skills list</b></summary>
 
-### 🧊 Interactive 3D Isometric Contribution Skyline & Playable Snake Arena
+{skills_markdown}
 
-<div align="center">
-<a href="{esc(base_3d)}/#skyline">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-view.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-green-animate.svg">
-  <img src="./profile-3d-contrib/profile-night-view.svg" alt="3D Isometric Contribution Graph" width="100%">
-</picture>
-</a>
-<br/>
-<sub><i>🧊 Distinct colors: TypeScript (Cyan) vs Python (Emerald) • <a href="{esc(base_3d)}/#skyline"><b>Click to hover every 3D pillar &amp; inspect daily commit counts →</b></a></i></sub>
-
-<br/><br/>
-
-<a href="{esc(base_3d)}/#snake">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./dist/github-snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./dist/github-snake.svg">
-  <img src="./dist/github-snake-dark.svg" alt="GitHub Contribution Snake" width="100%">
-</picture>
-</a>
-<br/>
-<sub><i>🎮 <a href="{esc(base_3d)}/#snake"><b>Click to play the Interactive Arrow-Key Snake Game on my real commit graph →</b></a></i></sub>
-</div>
+</details>
 
 ---
 
 ### ⏳ Journey Timeline — From First Code to 7-Agent AI Swarms
 
 <div align="center">
-<a href="{esc(base_3d)}/#timeline">
+<a href="{esc(base_pages)}/#journey">
 {picture_tag("./assets/timeline-dark.svg", "./assets/timeline-light.svg", "Slow-Motion Engineering Journey Timeline")}
-</a>
-</div>
-
----
-
-### 🪐 3D Orbiting Tech Constellation & Language Telemetry
-
-<div align="center">
-<a href="{esc(base_3d)}/#stack">
-{picture_tag("./assets/tech-universe-dark.svg", "./assets/tech-universe-light.svg", "3D Orbiting Tech Stack Constellation")}
-</a>
-<br/><br/>
-<a href="{esc(base_3d)}/#skyline">
-{picture_tag("./assets/lang-bars-dark.svg", "./assets/lang-bars-light.svg", "Language Telemetry & Multi-Runtime Breakdown")}
 </a>
 </div>
 
@@ -1578,10 +1730,10 @@ def render_readme(config: dict[str, Any], flagships: list[dict[str, Any]], repos
 
 ---
 
-### 📡 Curiosity Radar — Always Learning Next
+### 🔎 What I’m Exploring — Learning in Public
 
 <div align="center">
-{picture_tag("./assets/radar-dark.svg", "./assets/radar-light.svg", "Always Curious Radar")}
+  {picture_tag("./assets/exploration-dark.svg", "./assets/exploration-light.svg", "Pedamallu Satvik’s current learning interests in AI, distributed systems, and full-stack engineering")}
 </div>
 
 ---
@@ -1595,7 +1747,7 @@ def render_readme(config: dict[str, Any], flagships: list[dict[str, Any]], repos
 </div>
 
 <p align="center">
-  <sub>⚡ Auto-synced &amp; animated via Orange Black Hole 3D Engine + GitHub Actions • Last generated: <code>{updated_date}</code> • Tag any new repo with <code>featured</code> to auto-promote it.</sub>
+  <sub>⚡ Profile, projects, skills, and exploration notes are kept current with GitHub Actions • Last generated: <code>{updated_date}</code> • Tag any new repo with <code>featured</code> to auto-promote it.</sub>
 </p>
 '''
     return readme
@@ -1604,31 +1756,9 @@ def render_readme(config: dict[str, Any], flagships: list[dict[str, Any]], repos
 def write_docs_data(
     config: dict[str, Any],
     flagships: list[dict[str, Any]],
-    repos: list[dict[str, Any]],
-    lang_bytes: dict[str, int],
     metrics: dict[str, Any],
-    daily_contributions: list[dict[str, Any]],
 ) -> None:
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
-    excludes = set(config.get("excludeRepos", []))
-    flagship_by_repo = {p["repoName"]: p for p in flagships if p.get("repoName")}
-    desc_overrides = config.get("repoDescriptions", {})
-    public_list = [
-        {
-            "name": r["name"],
-            "description": (r.get("description") or "").strip()
-            or (flagship_by_repo.get(r["name"], {}).get("description") or "").strip()
-            or desc_overrides.get(r["name"], "Engineering repository"),
-            "url": r["url"],
-            "homepage": r.get("homepage") or "",
-            "language": r.get("primary_lang") or "Code",
-            "stars": r.get("stars", 0),
-            "pushed_at": (r.get("pushed_at") or "")[:10],
-            "category": classify_repo(r, flagship_by_repo),
-        }
-        for r in repos
-        if not r["fork"] and not r["private"] and r["name"] not in excludes
-    ]
     payload = {
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "profile": config["profile"],
@@ -1636,13 +1766,8 @@ def write_docs_data(
         "flagships": flagships,
         "additionalProjects": config.get("additionalLocalAndTeamProjects", []),
         "timeline": config["timeline"],
-        "techUniverse": config["techUniverse"],
-        "languages": [
-            {"name": k, "bytes": v, "color": LANG_COLORS.get(k, "#38bdf8")}
-            for k, v in sorted(lang_bytes.items(), key=lambda kv: -kv[1])[:8]
-        ],
-        "dailyContributions": daily_contributions,
-        "repositories": public_list,
+        "technicalSkills": config.get("technicalSkills", []),
+        "curiosityTopics": config.get("curiosityTopics", []),
     }
     (DOCS_DIR / "data.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
@@ -1650,13 +1775,7 @@ def write_docs_data(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--offline", action="store_true", help="Use cached GitHub snapshot without network calls")
-    parser.add_argument("--postprocess-only", action="store_true", help="Only re-color profile-3d-contrib SVGs")
     args = parser.parse_args()
-
-    if args.postprocess_only:
-        postprocess_3d_contrib_svgs()
-        print("Post-processed 3D contribution SVG colors (TypeScript=#38bdf8, Python=#22c55e).")
-        return
 
     config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     username = config["profile"]["username"]
@@ -1665,8 +1784,6 @@ def main() -> None:
 
     extra_featured = discover_extra_featured(repos, config)
     flagships = list(config["featuredProjects"]) + extra_featured
-    lang_bytes = aggregate_languages(repos)
-
     metrics = {
         "total_repos": gh_data["total_repos"],
         "total_contributions": gh_data["total_contributions"],
@@ -1679,35 +1796,19 @@ def main() -> None:
     latest_repo = next((r for r in repos if not r["fork"] and not r["private"] and r["name"] not in set(config.get("excludeRepos", []))), None)
 
     for theme_name, theme in THEMES.items():
-        (ASSETS_DIR / f"hero-{theme_name}.svg").write_text(build_hero_svg(theme, config["profile"], metrics), encoding="utf-8")
-        (ASSETS_DIR / f"heartbeat-{theme_name}.svg").write_text(build_heartbeat_svg(theme, gh_data.get("weekly_commits", []), metrics["total_contributions"]), encoding="utf-8")
+        (ASSETS_DIR / f"hero-{theme_name}.svg").write_text(build_hero_svg(theme, config["profile"], metrics, config.get("curiosityTopics", [])), encoding="utf-8")
+        (ASSETS_DIR / f"skills-{theme_name}.svg").write_text(build_skills_svg(theme, config["profile"], config.get("technicalSkills", [])), encoding="utf-8")
         (ASSETS_DIR / f"timeline-{theme_name}.svg").write_text(build_timeline_svg(theme, config["timeline"], latest_repo), encoding="utf-8")
-        (ASSETS_DIR / f"tech-universe-{theme_name}.svg").write_text(build_tech_universe_svg(theme, config["techUniverse"]), encoding="utf-8")
-        (ASSETS_DIR / f"lang-bars-{theme_name}.svg").write_text(build_lang_bars_svg(theme, lang_bytes), encoding="utf-8")
-        (ASSETS_DIR / f"radar-{theme_name}.svg").write_text(build_radar_svg(theme, config["curiosityTopics"]), encoding="utf-8")
+        (ASSETS_DIR / f"exploration-{theme_name}.svg").write_text(build_exploration_svg(theme, config.get("curiosityTopics", []), config["profile"]), encoding="utf-8")
         (ASSETS_DIR / f"footer-{theme_name}.svg").write_text(build_footer_svg(theme), encoding="utf-8")
 
         for idx, proj in enumerate(flagships):
             (CARDS_DIR / f"card-{proj['id']}-{theme_name}.svg").write_text(build_project_card_svg(theme, proj, idx), encoding="utf-8")
 
-    skyline_dir = ROOT / "profile-3d-contrib"
-    dist_dir = ROOT / "dist"
-    skyline_dir.mkdir(parents=True, exist_ok=True)
-    dist_dir.mkdir(parents=True, exist_ok=True)
-    for fname, tname in [("profile-night-view.svg", "dark"), ("profile-green-animate.svg", "light")]:
-        fp = skyline_dir / fname
-        if not fp.exists() or "SATVIK_FALLBACK_3D" in fp.read_text(encoding="utf-8", errors="ignore"):
-            fp.write_text(build_fallback_3d_skyline_svg(THEMES[tname], gh_data.get("weekly_commits", []), metrics["total_contributions"]), encoding="utf-8")
-    for fname, tname in [("github-snake-dark.svg", "dark"), ("github-snake.svg", "light")]:
-        fp = dist_dir / fname
-        if not fp.exists() or "SATVIK_FALLBACK_SNAKE" in fp.read_text(encoding="utf-8", errors="ignore"):
-            fp.write_text(build_fallback_snake_svg(THEMES[tname], gh_data.get("weekly_commits", [])), encoding="utf-8")
-
-    postprocess_3d_contrib_svgs()
     readme_text = render_readme(config, flagships, repos, metrics)
     README_PATH.write_text(readme_text, encoding="utf-8")
-    write_docs_data(config, flagships, repos, lang_bytes, metrics, gh_data.get("daily_contributions", []))
-    print(f"Generated all dark/light SVGs ({len(flagships)} flagship cards), README.md, and docs/data.json.")
+    write_docs_data(config, flagships, metrics)
+    print(f"Generated the personal profile, skills and exploration SVGs, {len(flagships)} project cards, README.md, and docs/data.json.")
 
 
 if __name__ == "__main__":

@@ -5,14 +5,14 @@
     "displayName": "Pedamallu Satvik",
     "tagline": "BSc CS @ BITS Pilani • Full-Stack Intern (Angular & FastAPI) • GenAI & Multi-Agent Architect",
     "location": "Hyderabad, India",
-    "education": "BSc Computer Science @ BITS Pilani • NIAT",
+    "education": "BSc Computer Science @ BITS Pilani (2024–Present) • Full-Stack Engineering @ NIAT, Hyderabad",
     "internship": "Full-Stack Developer Intern — Angular & FastAPI",
     "bioManifesto": "Always curious about how AI agents reason, how distributed backends scale, and how interfaces come alive.",
     "socials": {
       "github": "https://github.com/satvik310706",
       "linkedin": "https://www.linkedin.com/in/pedamallusubramanyasatvik/",
       "portfolio": "https://glittery-brioche-9bea1e.netlify.app/",
-      "showcase3d": "https://satvik310706.github.io/satvik310706/",
+      "pages": "https://satvik310706.github.io/satvik310706/",
       "email": "mailto:satvikramanujam@gmail.com",
       "instagram": "https://www.instagram.com/sath_vik__18/profilecard/?igsh=cHFkbTYyYW5iaHF3"
     }
@@ -272,28 +272,83 @@
       "color": "#22c55e"
     }
   ],
-  "techUniverse": {
-    "genai": [
-      "LangChain", "LangGraph", "LangSmith", "DSPy",
-      "CrewAI", "Google Gemini", "FAISS", "ChromaDB",
-      "MCP Protocol", "DeepEval", "Unsloth / PyTorch", "Ollama"
-    ],
-    "fullstack": [
-      "Angular 21", "FastAPI", "Next.js 16", "React 19",
-      "TypeScript", "Python", "Spring Boot", "Flutter / Dart",
-      "Node / Express", "Java", "C++ (DSA)", "Tailwind / GSAP"
-    ],
-    "cloudAndData": [
-      "AWS", "Docker", "Vercel", "Render",
-      "Cloudflare R2", "Netlify", "GitHub Actions", "PostgreSQL / Prisma",
-      "MongoDB", "Upstash Redis", "Neo4j / DynamoDB", "gRPC / Protobuf"
-    ]
-  },
+  "technicalSkills": [
+    {
+      "title": "Programming Languages",
+      "icon": "</>",
+      "color": "#38bdf8",
+      "lightColor": "#087fa2",
+      "items": ["Python", "C++", "JavaScript", "TypeScript", "SQL", "HTML5", "CSS3"]
+    },
+    {
+      "title": "Frontend Development",
+      "icon": "UI",
+      "color": "#a855f7",
+      "lightColor": "#7542ba",
+      "items": ["Angular", "React", "Next.js", "Bootstrap", "Responsive Web Design", "Component-Based Development", "UI Integration"]
+    },
+    {
+      "title": "Backend Development",
+      "icon": "API",
+      "color": "#22c55e",
+      "lightColor": "#15835b",
+      "items": ["Python FastAPI", "Flask", "Node.js", "RESTful API Development", "JWT Authentication", "Role-Based Access Control", "API Integration"]
+    },
+    {
+      "title": "Java Backend Technologies",
+      "icon": "J",
+      "color": "#f97316",
+      "lightColor": "#b64b0a",
+      "items": ["Java", "Spring Boot fundamentals", "Spring MVC", "Spring Data JPA concepts", "Hibernate concepts"]
+    },
+    {
+      "title": "Databases",
+      "icon": "DB",
+      "color": "#14b8a6",
+      "lightColor": "#0f766e",
+      "items": ["MongoDB", "PostgreSQL", "MySQL", "Redis fundamentals", "Database Design", "SQL Queries", "Database Normalization"]
+    },
+    {
+      "title": "AI & Generative AI",
+      "icon": "AI",
+      "color": "#ec4899",
+      "lightColor": "#b42358",
+      "items": ["Generative AI", "Large Language Models (LLMs)", "Prompt Engineering", "LangChain", "LangGraph", "DSPy", "RAG", "AI Agents", "MCP", "Gemini API", "Groq API", "Hugging Face", "Embeddings", "Vector Databases (ChromaDB, FAISS)"]
+    },
+    {
+      "title": "DevOps & Cloud",
+      "icon": "☁",
+      "color": "#f59e0b",
+      "lightColor": "#9a5700",
+      "items": ["Docker", "Docker Compose", "Git", "GitHub", "GitLab", "CI/CD fundamentals", "Linux", "Ubuntu", "WSL2", "Render", "Vercel"]
+    },
+    {
+      "title": "Distributed Systems",
+      "icon": "↔",
+      "color": "#06b6d4",
+      "lightColor": "#087f9e",
+      "items": ["Microservices Architecture fundamentals", "Apache Kafka concepts", "Event-Driven Architecture", "Redis and Celery fundamentals"]
+    },
+    {
+      "title": "Data Analysis & Visualization",
+      "icon": "▤",
+      "color": "#84cc16",
+      "lightColor": "#4d7c0f",
+      "items": ["Pandas", "NumPy", "Matplotlib", "Tkinter", "Excel", "CSV Processing", "Data Visualization"]
+    },
+    {
+      "title": "Core Computer Science",
+      "icon": "⌘",
+      "color": "#818cf8",
+      "lightColor": "#5142a8",
+      "items": ["Data Structures and Algorithms", "Object-Oriented Programming", "DBMS", "Operating Systems", "Computer Networks", "SOLID Principles", "Design Patterns", "Low-Level Design"]
+    }
+  ],
   "curiosityTopics": [
-    { "label": "Agentic Workflows (LangGraph & DSPy)", "angle": 35, "dist": 0.72, "color": "#38bdf8" },
-    { "label": "MCP Tool Swarms & Memory", "angle": 110, "dist": 0.58, "color": "#a855f7" },
-    { "label": "LLM Eval & Observability (LangSmith)", "angle": 195, "dist": 0.80, "color": "#22c55e" },
-    { "label": "Distributed Cloud & gRPC Systems", "angle": 270, "dist": 0.65, "color": "#f59e0b" },
-    { "label": "High-Scale Angular & FastAPI", "angle": 325, "dist": 0.48, "color": "#ec4899" }
+    { "label": "Agentic Workflows", "detail": "Exploring how LangGraph and DSPy can make multi-agent workflows more reliable and easier to evaluate.", "angle": 35, "dist": 0.72, "color": "#38bdf8", "lightColor": "#087fa2" },
+    { "label": "MCP Tools & Agent Memory", "detail": "Learning how MCP tools and persistent memory can help agents work safely across real systems.", "angle": 110, "dist": 0.58, "color": "#a855f7", "lightColor": "#7542ba" },
+    { "label": "LLM Evaluation & Observability", "detail": "Studying traces, evaluation loops, and ways to make LLM applications easier to inspect.", "angle": 195, "dist": 0.80, "color": "#22c55e", "lightColor": "#15835b" },
+    { "label": "Distributed Cloud Systems", "detail": "Exploring service boundaries, event-driven architecture, queues, and gRPC concepts.", "angle": 270, "dist": 0.65, "color": "#f59e0b", "lightColor": "#9a5700" },
+    { "label": "Angular & FastAPI at Scale", "detail": "Building dependable APIs and responsive interfaces for production workflows.", "angle": 325, "dist": 0.48, "color": "#ec4899", "lightColor": "#b42358" }
   ]
 }

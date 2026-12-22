@@ -1,4 +1,4 @@
-name: Deploy 3D Interactive Showcase to GitHub Pages
+name: Deploy Interactive Portfolio to GitHub Pages
 
 on:
   push:
