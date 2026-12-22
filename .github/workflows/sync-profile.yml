@@ -2,7 +2,9 @@ name: Sync Animated Profile & Auto-Append Projects
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    # Off-peak once-daily sync for live SVGs, 3D Skyline, Snake & project catalog.
+    # (Daily README Pulse runs separately 2x/day under the same concurrency group.)
+    - cron: "11 6 * * *"
   workflow_dispatch:
   push:
     branches:
@@ -14,9 +16,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: readme-profile-write
+  cancel-in-progress: false
+
 jobs:
   build-profile:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -52,8 +59,24 @@ jobs:
         run: python scripts/generate_profile.py --postprocess-only
 
       - name: Commit and push updated profile assets
+        shell: bash
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md assets/ data/ docs/data.json dist/ profile-3d-contrib/
-          git diff --cached --quiet || (git commit -m "chore(profile): auto-sync animated SVGs & projects [skip ci]" && git push)
+          if git diff --cached --quiet; then
+            echo "No profile asset changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(profile): auto-sync animated SVGs & projects [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt ${attempt} failed; rebasing and retrying..."
+            git pull --rebase --autostash origin main
+            sleep $((attempt * 2))
+          done
+          echo "Failed to push after 3 attempts." >&2
+          exit 1

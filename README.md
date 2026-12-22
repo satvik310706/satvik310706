@@ -119,7 +119,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/lang-bars-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/lang-bars-light.svg">
-  <img src="./assets/lang-bars-dark.svg" alt="Language Telemetry &amp;amp; Multi-Runtime Breakdown" width="100%">
+  <img src="./assets/lang-bars-dark.svg" alt="Language Telemetry &amp; Multi-Runtime Breakdown" width="100%">
 </picture>
 </a>
 </div>
@@ -242,7 +242,31 @@
   <source media="(prefers-color-scheme: light)" srcset="./assets/radar-light.svg">
   <img src="./assets/radar-dark.svg" alt="Always Curious Radar" width="100%">
 </picture>
-<br/><br/>
+</div>
+
+---
+
+### ⚡ Daily Engineering Pulse *(Auto-Updated 2× Daily)*
+
+<!-- DAILY-PULSE:START -->
+<div align="center">
+<table>
+  <tr>
+    <td align="left" width="60%">
+      <b>☀️ Morning Pulse</b> • <code>Day 356/365</code> • <b>Edition 1/2</b><br/>
+      <sub><b>CI/CD Tip:</b> Set a shared <code>concurrency</code> group on bot workflows that push to <code>main</code> so parallel runs serialize cleanly without non-fast-forward failures.</sub>
+    </td>
+    <td align="left" width="40%">
+      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706/whatsapp-automation"><b>WhatsApp AI Assistant</b></a><br/>
+      <sub>Gemini + FAISS RAG Cloud Bot • <i>FastAPI · Gemini 1.5 · FAISS RAG</i></sub>
+    </td>
+  </tr>
+</table>
+<sub>🕒 Last pulse: <code>2026-12-22 12:05 IST</code> (<code>06:35 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
+</div>
+<!-- DAILY-PULSE:END -->
+
+<div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg">
@@ -251,5 +275,5 @@
 </div>
 
 <p align="center">
-  <sub>⚡ Auto-synced &amp; animated via Orange Black Hole 3D Engine + GitHub Actions • Last generated: <code>2026-12-22 00:01 UTC</code> • Tag any new repo with <code>featured</code> to auto-promote it.</sub>
+  <sub>⚡ Auto-synced &amp; animated via Orange Black Hole 3D Engine + GitHub Actions • Last generated: <code>2026-12-22 06:35 UTC</code> • Tag any new repo with <code>featured</code> to auto-promote it.</sub>
 </p>

@@ -1416,6 +1416,27 @@ def render_readme(config: dict[str, Any], flagships: list[dict[str, Any]], repos
 
     updated_date = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
+    daily_pulse_block = ""
+    if README_PATH.exists():
+        existing_readme = README_PATH.read_text(encoding="utf-8", errors="ignore")
+        m_pulse = re.search(
+            r"<!-- DAILY-PULSE:START -->.*?<!-- DAILY-PULSE:END -->",
+            existing_readme,
+            flags=re.DOTALL,
+        )
+        if m_pulse:
+            daily_pulse_block = m_pulse.group(0)
+    if not daily_pulse_block:
+        try:
+            import update_daily_readme
+            daily_pulse_block = update_daily_readme.build_daily_pulse_block(config, slot="morning")
+        except Exception:
+            daily_pulse_block = (
+                "<!-- DAILY-PULSE:START -->\n"
+                f"<sub>🕒 Daily Pulse initialized: <code>{updated_date}</code></sub>\n"
+                "<!-- DAILY-PULSE:END -->"
+            )
+
     vault_md = "\n".join([
         "<details>",
         f"<summary><b>🚀 Explore Full Auto-Synced Project Catalog ({metrics['total_repos']} Repositories + Client &amp; BITS Labs) — Click to Expand</b></summary>",
@@ -1537,7 +1558,7 @@ def render_readme(config: dict[str, Any], flagships: list[dict[str, Any]], repos
 </a>
 <br/><br/>
 <a href="{esc(base_3d)}/#skyline">
-{picture_tag("./assets/lang-bars-dark.svg", "./assets/lang-bars-light.svg", "Language Telemetry &amp; Multi-Runtime Breakdown")}
+{picture_tag("./assets/lang-bars-dark.svg", "./assets/lang-bars-light.svg", "Language Telemetry & Multi-Runtime Breakdown")}
 </a>
 </div>
 
@@ -1561,7 +1582,15 @@ def render_readme(config: dict[str, Any], flagships: list[dict[str, Any]], repos
 
 <div align="center">
 {picture_tag("./assets/radar-dark.svg", "./assets/radar-light.svg", "Always Curious Radar")}
-<br/><br/>
+</div>
+
+---
+
+### ⚡ Daily Engineering Pulse *(Auto-Updated 2× Daily)*
+
+{daily_pulse_block}
+
+<div align="center">
 {picture_tag("./assets/footer-dark.svg", "./assets/footer-light.svg", "Animated Neural Wave Footer")}
 </div>
 

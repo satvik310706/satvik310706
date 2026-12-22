@@ -1,0 +1,132 @@
+name: Daily README Pulse (2 Commits/Day)
+
+# Note: In public repos, GitHub auto-disables scheduled workflows after 60 days
+# with no manual repository activity. If that ever happens, re-enable it under
+# Actions -> Daily README Pulse (2 Commits/Day) -> Enable workflow.
+
+on:
+  schedule:
+    # Off-peak minutes avoid GitHub's :00 queue spikes.
+    # Both primary slots and the safety-net land on the same calendar day in UTC and IST (+05:30).
+    # 03:17 UTC = 08:47 IST (Morning Pulse - Commit 1/2)
+    - cron: "17 3 * * *"
+    # 13:43 UTC = 19:13 IST (Evening Pulse - Commit 2/2)
+    - cron: "43 13 * * *"
+    # 17:29 UTC = 22:59 IST (Safety-net catch-up: no-ops if 2 daily-pulse commits already landed today UTC)
+    - cron: "29 17 * * *"
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Pulse edition to publish (auto respects the 2 commits/day cap)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - morning
+          - evening
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-profile-write
+  cancel-in-progress: false
+
+jobs:
+  daily-pulse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      # Must match an email verified on the GitHub account so commits count on the profile graph.
+      # Override anytime in Settings -> Secrets and variables -> Actions -> Variables.
+      PROFILE_GIT_NAME: ${{ vars.GIT_AUTHOR_NAME || 'satvik310706' }}
+      PROFILE_GIT_EMAIL: ${{ vars.GIT_AUTHOR_EMAIL || 'satvikramanujam@gmail.com' }}
+      EVENT_NAME: ${{ github.event_name }}
+      INPUT_SLOT: ${{ inputs.slot || 'auto' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 50
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update README Daily Pulse & push commits (target 2/day)
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          git config user.name "$PROFILE_GIT_NAME"
+          git config user.email "$PROFILE_GIT_EMAIL"
+
+          TODAY_UTC="$(date -u +%Y-%m-%d)"
+          UTC_HOUR="$(date -u +%H)"
+          UTC_HOUR=$((10#$UTC_HOUR))
+          MAX_PER_DAY=2
+
+          commit_and_push() {
+            local slot_name="$1"
+            local msg="docs(readme): daily ${slot_name} pulse [${TODAY_UTC}] [skip ci]"
+            git add README.md
+            if git diff --cached --quiet; then
+              echo "No README changes staged for ${slot_name} pulse."
+              return 0
+            fi
+            git commit -m "$msg"
+            local attempt
+            for attempt in 1 2 3; do
+              if git push origin HEAD:main; then
+                echo "Pushed: ${msg}"
+                echo "- Committed \`${slot_name}\` pulse for \`${TODAY_UTC}\` (UTC)" >> "$GITHUB_STEP_SUMMARY"
+                return 0
+              fi
+              echo "Push attempt ${attempt} failed; rebasing and retrying..."
+              git pull --rebase --autostash origin main
+              sleep $((attempt * 2))
+            done
+            echo "Failed to push after 3 attempts." >&2
+            return 1
+          }
+
+          echo "### Daily README Pulse — ${TODAY_UTC} UTC" >> "$GITHUB_STEP_SUMMARY"
+
+          if [[ "$EVENT_NAME" == "workflow_dispatch" && "$INPUT_SLOT" != "auto" ]]; then
+            python scripts/update_daily_readme.py --slot "$INPUT_SLOT"
+            commit_and_push "$INPUT_SLOT"
+            exit 0
+          fi
+
+          COUNT="$(python scripts/update_daily_readme.py --count-today)"
+          echo "Existing daily-pulse commits for ${TODAY_UTC} UTC: ${COUNT}/${MAX_PER_DAY}"
+          echo "- Existing commits today (before run): **${COUNT}/${MAX_PER_DAY}**" >> "$GITHUB_STEP_SUMMARY"
+
+          if (( COUNT >= MAX_PER_DAY )); then
+            echo "Already reached ${MAX_PER_DAY}/${MAX_PER_DAY} daily-pulse commits for ${TODAY_UTC} UTC. Skipping."
+            echo "- Result: skipped (already at daily target)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          # Primary Morning/Evening slots commit once per trigger.
+          # The late safety-net window (UTC hour >= 16) catches up any dropped earlier slot(s) to hit exactly 2/day.
+          TARGET_RUNS=1
+          if [[ "$EVENT_NAME" == "schedule" && "$UTC_HOUR" -ge 16 ]]; then
+            TARGET_RUNS=$(( MAX_PER_DAY - COUNT ))
+          fi
+
+          for (( i=0; i<TARGET_RUNS; i++ )); do
+            SLOT="morning"
+            if (( COUNT > 0 )); then
+              SLOT="evening"
+            fi
+            python scripts/update_daily_readme.py --slot "$SLOT"
+            commit_and_push "$SLOT"
+            COUNT=$(( COUNT + 1 ))
+            if (( i + 1 < TARGET_RUNS )); then
+              sleep 2
+            fi
+          done
