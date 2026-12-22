@@ -15,37 +15,37 @@
   <text x="48" y="38" class="sans" font-size="18" font-weight="800" fill="#0f172a">LANGUAGE TELEMETRY &amp; MULTI-RUNTIME COVERAGE</text>
   <text x="48" y="56" class="mono" font-size="11" fill="#475569">Distinct TypeScript (Cyan) vs Python (Emerald) • Aggregated byte share + local/client runtimes</text>
 
-  <g clip-path="url(#barClip)"><rect x="48.0" y="76" width="479.8" height="12" fill="#38bdf8"/><rect x="527.8" y="76" width="76.3" height="12" fill="#22c55e"/><rect x="604.1" y="76" width="68.2" height="12" fill="#facc15"/><rect x="672.3" y="76" width="53.4" height="12" fill="#a855f7"/><rect x="725.8" y="76" width="18.5" height="12" fill="#f43f5e"/><rect x="744.3" y="76" width="8.0" height="12" fill="#f97316"/></g>
+  <g clip-path="url(#barClip)"><rect x="48.0" y="76" width="478.1" height="12" fill="#38bdf8"/><rect x="526.1" y="76" width="78.5" height="12" fill="#22c55e"/><rect x="604.6" y="76" width="68.0" height="12" fill="#facc15"/><rect x="672.6" y="76" width="53.2" height="12" fill="#a855f7"/><rect x="725.8" y="76" width="18.5" height="12" fill="#f43f5e"/><rect x="744.3" y="76" width="8.0" height="12" fill="#f97316"/></g>
   
     <circle cx="56" cy="117" r="4.5" fill="#38bdf8"/>
     <text x="70" y="121" class="mono" font-size="12" font-weight="600" fill="#0f172a">TypeScript</text>
     <rect x="195" y="111" width="410" height="12" rx="6" fill="#e2e8f0"/>
-    <rect x="195" y="111" width="281.0" height="12" rx="6" fill="#38bdf8">
-      <animate attributeName="width" from="0" to="281.0" dur="1.6s" begin="0.00s" fill="freeze"/>
+    <rect x="195" y="111" width="280.1" height="12" rx="6" fill="#38bdf8">
+      <animate attributeName="width" from="0" to="280.1" dur="1.6s" begin="0.00s" fill="freeze"/>
     </rect>
-    <text x="670" y="121" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#0f172a">68.5%</text>
+    <text x="670" y="121" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#0f172a">68.3%</text>
     <text x="748" y="121" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">3.63 MB</text>
     <circle cx="56" cy="147" r="4.5" fill="#22c55e"/>
     <text x="70" y="151" class="mono" font-size="12" font-weight="600" fill="#0f172a">Python</text>
     <rect x="195" y="141" width="410" height="12" rx="6" fill="#e2e8f0"/>
-    <rect x="195" y="141" width="44.7" height="12" rx="6" fill="#22c55e">
-      <animate attributeName="width" from="0" to="44.7" dur="1.6s" begin="0.25s" fill="freeze"/>
+    <rect x="195" y="141" width="46.0" height="12" rx="6" fill="#22c55e">
+      <animate attributeName="width" from="0" to="46.0" dur="1.6s" begin="0.25s" fill="freeze"/>
     </rect>
-    <text x="670" y="151" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#0f172a">10.9%</text>
-    <text x="748" y="151" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">591 KB</text>
+    <text x="670" y="151" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#0f172a">11.2%</text>
+    <text x="748" y="151" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">610 KB</text>
     <circle cx="56" cy="177" r="4.5" fill="#facc15"/>
     <text x="70" y="181" class="mono" font-size="12" font-weight="600" fill="#0f172a">JavaScript</text>
     <rect x="195" y="171" width="410" height="12" rx="6" fill="#e2e8f0"/>
-    <rect x="195" y="171" width="39.9" height="12" rx="6" fill="#facc15">
-      <animate attributeName="width" from="0" to="39.9" dur="1.6s" begin="0.50s" fill="freeze"/>
+    <rect x="195" y="171" width="39.8" height="12" rx="6" fill="#facc15">
+      <animate attributeName="width" from="0" to="39.8" dur="1.6s" begin="0.50s" fill="freeze"/>
     </rect>
     <text x="670" y="181" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#0f172a">9.7%</text>
     <text x="748" y="181" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">528 KB</text>
     <circle cx="56" cy="207" r="4.5" fill="#a855f7"/>
     <text x="70" y="211" class="mono" font-size="12" font-weight="600" fill="#0f172a">CSS</text>
     <rect x="195" y="201" width="410" height="12" rx="6" fill="#e2e8f0"/>
-    <rect x="195" y="201" width="31.3" height="12" rx="6" fill="#a855f7">
-      <animate attributeName="width" from="0" to="31.3" dur="1.6s" begin="0.75s" fill="freeze"/>
+    <rect x="195" y="201" width="31.2" height="12" rx="6" fill="#a855f7">
+      <animate attributeName="width" from="0" to="31.2" dur="1.6s" begin="0.75s" fill="freeze"/>
     </rect>
     <text x="670" y="211" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#0f172a">7.6%</text>
     <text x="748" y="211" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">414 KB</text>
