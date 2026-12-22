@@ -231,7 +231,7 @@
 
     <rect x="172" y="0" width="160" height="86" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
     <text x="188" y="22" class="mono" font-size="10" font-weight="600" fill="#64748b">ANNUAL COMMITS</text>
-    <text x="188" y="51" class="sans" font-size="25" font-weight="800" fill="#22c55e">387+</text>
+    <text x="188" y="51" class="sans" font-size="25" font-weight="800" fill="#22c55e">388+</text>
     <text x="188" y="72" class="mono" font-size="10.2" fill="#94a3b8">GitHub Activity</text>
 
     <rect x="344" y="0" width="160" height="86" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
