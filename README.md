@@ -280,16 +280,16 @@
 <table>
   <tr>
     <td align="left" width="60%">
-      <b>🌙 Evening Pulse</b> • <code>Day 356/365</code> • <b>Edition 2/2</b><br/>
-      <sub><b>AI Agents Tip:</b> Put hard step budgets, tool allowlists, and human-in-the-loop approval gates around any agent action that mutates external state.</sub>
+      <b>☀️ Morning Pulse</b> • <code>Day 357/365</code> • <b>Edition 1/2</b><br/>
+      <sub><b>Linux Tip:</b> Check disk, inode, and socket limits (<code>df -hi</code>, <code>ulimit -n</code>) when a healthy server starts failing new writes or connections.</sub>
     </td>
     <td align="left" width="40%">
-      <b>🔦 Spotlight:</b> <a href="https://employees-dashboard-angular.vercel.app/"><b>Enterprise Angular + FastAPI</b></a><br/>
-      <sub>Internship Stack &amp; Cloud Microservices • <i>Angular · FastAPI · TypeScript</i></sub>
+      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706"><b>Bonalu Kitchen</b></a><br/>
+      <sub>Full-Stack &amp; Mobile • <i>React · Tailwind CSS · Framer Motion</i></sub>
     </td>
   </tr>
 </table>
-<sub>🕒 Last pulse: <code>2026-12-23 01:31 IST</code> (<code>20:01 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
+<sub>🕒 Last pulse: <code>2026-12-23 12:33 IST</code> (<code>07:03 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
 </div>
 <!-- DAILY-PULSE:END -->
 
