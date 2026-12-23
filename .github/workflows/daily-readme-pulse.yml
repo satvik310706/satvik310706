@@ -6,14 +6,22 @@ name: Daily README Pulse (2 Commits/Day)
 
 on:
   schedule:
-    # Off-peak minutes avoid GitHub's :00 queue spikes.
-    # Both primary slots and the safety-net land on the same calendar day in UTC and IST (+05:30).
-    # 03:17 UTC = 08:47 IST (Morning Pulse - Commit 1/2)
-    - cron: "17 3 * * *"
-    # 13:43 UTC = 19:13 IST (Evening Pulse - Commit 2/2)
-    - cron: "43 13 * * *"
-    # 17:29 UTC = 22:59 IST (Safety-net catch-up: no-ops if 2 daily-pulse commits already landed today UTC)
-    - cron: "29 17 * * *"
+    # GitHub Actions scheduled jobs on free public repos routinely lag 3-6+ hours.
+    # Four staggered early/off-peak UTC slots absorb heavy queue delays while the
+    # script strictly caps at 2 daily-pulse commits per UTC day (0 -> 1 -> 2 -> skip).
+    # 00:23 UTC = 05:53 IST (even +6h delay -> 06:23 UTC / 11:53 IST)
+    - cron: "23 0 * * *"
+    # 05:37 UTC = 11:07 IST (even +6h delay -> 11:37 UTC / 17:07 IST)
+    - cron: "37 5 * * *"
+    # 10:19 UTC = 15:49 IST (even +6h delay -> 16:19 UTC / 21:49 IST)
+    - cron: "19 10 * * *"
+    # 15:47 UTC = 21:17 IST (late safety net: even +6h delay -> 21:47 UTC, same UTC day)
+    - cron: "47 15 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/daily-readme-pulse.yml"
   workflow_dispatch:
     inputs:
       slot:
@@ -111,10 +119,10 @@ jobs:
             exit 0
           fi
 
-          # Primary Morning/Evening slots commit once per trigger.
-          # The late safety-net window (UTC hour >= 16) catches up any dropped earlier slot(s) to hit exactly 2/day.
+          # Early triggers commit once per run.
+          # From 11:00 UTC onward, catch up any dropped earlier slot(s) to guarantee 2/day before UTC midnight.
           TARGET_RUNS=1
-          if [[ "$EVENT_NAME" == "schedule" && "$UTC_HOUR" -ge 16 ]]; then
+          if [[ "$EVENT_NAME" == "schedule" && "$UTC_HOUR" -ge 11 ]]; then
             TARGET_RUNS=$(( MAX_PER_DAY - COUNT ))
           fi
 
