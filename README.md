@@ -280,16 +280,16 @@
 <table>
   <tr>
     <td align="left" width="60%">
-      <b>☀️ Morning Pulse</b> • <code>Day 358/365</code> • <b>Edition 1/2</b><br/>
-      <sub><b>Flutter Tip:</b> Isolate expensive JSON parsing with <code>compute()</code> or <code>Isolate.run()</code> so animations stay locked at 60/120 fps on mid-range devices.</sub>
+      <b>🌙 Evening Pulse</b> • <code>Day 358/365</code> • <b>Edition 2/2</b><br/>
+      <sub><b>Caching Tip:</b> Include schema or prompt version prefixes in Redis keys so rolling out a new format never breaks deserialization for live pods.</sub>
     </td>
     <td align="left" width="40%">
-      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706"><b>Distributed Banking gRPC</b></a><br/>
-      <sub>Systems &amp; Academic • <i>Python · gRPC · Protobuf</i></sub>
+      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706"><b>Campus Notice Board (Android)</b></a><br/>
+      <sub>Mobile &amp; Cloud • <i>Java · Android SDK · Firebase</i></sub>
     </td>
   </tr>
 </table>
-<sub>🕒 Last pulse: <code>2026-12-24 11:46 IST</code> (<code>06:16 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
+<sub>🕒 Last pulse: <code>2026-12-24 18:15 IST</code> (<code>12:45 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
 </div>
 <!-- DAILY-PULSE:END -->
 
