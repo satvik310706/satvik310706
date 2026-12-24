@@ -280,16 +280,16 @@
 <table>
   <tr>
     <td align="left" width="60%">
-      <b>🌙 Evening Pulse</b> • <code>Day 357/365</code> • <b>Edition 2/2</b><br/>
-      <sub><b>FastMCP Tip:</b> Keep tool docstrings concise and type-annotate every parameter with Pydantic so LLMs pick the right tool arguments on the first try.</sub>
+      <b>☀️ Morning Pulse</b> • <code>Day 358/365</code> • <b>Edition 1/2</b><br/>
+      <sub><b>Flutter Tip:</b> Isolate expensive JSON parsing with <code>compute()</code> or <code>Isolate.run()</code> so animations stay locked at 60/120 fps on mid-range devices.</sub>
     </td>
     <td align="left" width="40%">
-      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706"><b>AP EAPCET Extractor &amp; Predictor</b></a><br/>
-      <sub>Full-Stack &amp; Automation • <i>Node.js · Playwright · React</i></sub>
+      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706"><b>Distributed Banking gRPC</b></a><br/>
+      <sub>Systems &amp; Academic • <i>Python · gRPC · Protobuf</i></sub>
     </td>
   </tr>
 </table>
-<sub>🕒 Last pulse: <code>2026-12-23 22:51 IST</code> (<code>17:21 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
+<sub>🕒 Last pulse: <code>2026-12-24 11:46 IST</code> (<code>06:16 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
 </div>
 <!-- DAILY-PULSE:END -->
 
