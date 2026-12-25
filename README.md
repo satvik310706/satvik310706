@@ -280,16 +280,16 @@
 <table>
   <tr>
     <td align="left" width="60%">
-      <b>🌙 Evening Pulse</b> • <code>Day 358/365</code> • <b>Edition 2/2</b><br/>
-      <sub><b>Caching Tip:</b> Include schema or prompt version prefixes in Redis keys so rolling out a new format never breaks deserialization for live pods.</sub>
+      <b>☀️ Morning Pulse</b> • <code>Day 359/365</code> • <b>Edition 1/2</b><br/>
+      <sub><b>GitHub Actions Tip:</b> Set <code>permissions: contents: read</code> at the workflow root by default and grant <code>write</code> only to jobs that genuinely push commits.</sub>
     </td>
     <td align="left" width="40%">
-      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706"><b>Campus Notice Board (Android)</b></a><br/>
-      <sub>Mobile &amp; Cloud • <i>Java · Android SDK · Firebase</i></sub>
+      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706"><b>Multi-Model DB Engineering</b></a><br/>
+      <sub>Data &amp; Systems • <i>MongoDB · Neo4j · DynamoDB</i></sub>
     </td>
   </tr>
 </table>
-<sub>🕒 Last pulse: <code>2026-12-24 18:15 IST</code> (<code>12:45 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
+<sub>🕒 Last pulse: <code>2026-12-25 11:45 IST</code> (<code>06:15 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
 </div>
 <!-- DAILY-PULSE:END -->
 
