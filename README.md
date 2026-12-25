@@ -280,16 +280,16 @@
 <table>
   <tr>
     <td align="left" width="60%">
-      <b>☀️ Morning Pulse</b> • <code>Day 359/365</code> • <b>Edition 1/2</b><br/>
-      <sub><b>GitHub Actions Tip:</b> Set <code>permissions: contents: read</code> at the workflow root by default and grant <code>write</code> only to jobs that genuinely push commits.</sub>
+      <b>🌙 Evening Pulse</b> • <code>Day 359/365</code> • <b>Edition 2/2</b><br/>
+      <sub><b>Tailwind Tip:</b> Extract repeated UI patterns into reusable components rather than long duplicated utility strings or premature <code>@apply</code> rules.</sub>
     </td>
     <td align="left" width="40%">
-      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706"><b>Multi-Model DB Engineering</b></a><br/>
-      <sub>Data &amp; Systems • <i>MongoDB · Neo4j · DynamoDB</i></sub>
+      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706"><b>DFA Lexical Analyzer</b></a><br/>
+      <sub>CS Foundations • <i>Python · Compilers · DFA</i></sub>
     </td>
   </tr>
 </table>
-<sub>🕒 Last pulse: <code>2026-12-25 11:45 IST</code> (<code>06:15 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
+<sub>🕒 Last pulse: <code>2026-12-25 18:04 IST</code> (<code>12:34 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
 </div>
 <!-- DAILY-PULSE:END -->
 
