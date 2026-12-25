@@ -131,7 +131,7 @@
     </rect>
     <rect x="860" y="236" width="300" height="3" rx="1.5" fill="#2dd4bf" opacity="0.85"/>
     <text x="874" y="258" class="mono" font-size="10.5" font-weight="700" fill="#2dd4bf">2026-12 • NEW</text>
-    <text x="874" y="278" class="sans" font-size="14.5" font-weight="700" fill="#f8fafc">Prompt-wars</text>
+    <text x="874" y="278" class="sans" font-size="14.5" font-weight="700" fill="#f8fafc">Punnami-Hotels</text>
     <text x="874" y="296" class="mono" font-size="10.5" fill="#94a3b8">Auto-synced • TypeScript • Latest Ship</text>
   </g>
 </svg>
