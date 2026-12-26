@@ -280,16 +280,16 @@
 <table>
   <tr>
     <td align="left" width="60%">
-      <b>🌙 Evening Pulse</b> • <code>Day 359/365</code> • <b>Edition 2/2</b><br/>
-      <sub><b>Tailwind Tip:</b> Extract repeated UI patterns into reusable components rather than long duplicated utility strings or premature <code>@apply</code> rules.</sub>
+      <b>☀️ Morning Pulse</b> • <code>Day 360/365</code> • <b>Edition 1/2</b><br/>
+      <sub><b>Prompting Tip:</b> Ask LLMs for structured JSON outputs validated by Pydantic/Zod, and handle refusals or malformed fields with bounded retries.</sub>
     </td>
     <td align="left" width="40%">
-      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706"><b>DFA Lexical Analyzer</b></a><br/>
-      <sub>CS Foundations • <i>Python · Compilers · DFA</i></sub>
+      <b>🔦 Spotlight:</b> <a href="https://prompt-wars-jet.vercel.app"><b>AEGIS-Swarm</b></a><br/>
+      <sub>7-Agent Emergency Logistics Swarm • <i>TypeScript · React · Gemini AI</i></sub>
     </td>
   </tr>
 </table>
-<sub>🕒 Last pulse: <code>2026-12-25 18:04 IST</code> (<code>12:34 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
+<sub>🕒 Last pulse: <code>2026-12-26 11:33 IST</code> (<code>06:03 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
 </div>
 <!-- DAILY-PULSE:END -->
 
