@@ -280,16 +280,16 @@
 <table>
   <tr>
     <td align="left" width="60%">
-      <b>☀️ Morning Pulse</b> • <code>Day 360/365</code> • <b>Edition 1/2</b><br/>
-      <sub><b>Prompting Tip:</b> Ask LLMs for structured JSON outputs validated by Pydantic/Zod, and handle refusals or malformed fields with bounded retries.</sub>
+      <b>🌙 Evening Pulse</b> • <code>Day 360/365</code> • <b>Edition 2/2</b><br/>
+      <sub><b>Reliability Tip:</b> Add exponential backoff with full jitter on upstream API retries so recovering services are not knocked over again.</sub>
     </td>
     <td align="left" width="40%">
-      <b>🔦 Spotlight:</b> <a href="https://prompt-wars-jet.vercel.app"><b>AEGIS-Swarm</b></a><br/>
-      <sub>7-Agent Emergency Logistics Swarm • <i>TypeScript · React · Gemini AI</i></sub>
+      <b>🔦 Spotlight:</b> <a href="https://tsboattourism.org"><b>TSport Tourism</b></a><br/>
+      <sub>Papikondalu Boat &amp; Tour Commerce • <i>Next.js 16 · FastAPI · Neon Postgres</i></sub>
     </td>
   </tr>
 </table>
-<sub>🕒 Last pulse: <code>2026-12-26 11:33 IST</code> (<code>06:03 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
+<sub>🕒 Last pulse: <code>2026-12-26 17:24 IST</code> (<code>11:54 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
 </div>
 <!-- DAILY-PULSE:END -->
 
