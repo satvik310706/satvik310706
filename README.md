@@ -280,16 +280,16 @@
 <table>
   <tr>
     <td align="left" width="60%">
-      <b>🌙 Evening Pulse</b> • <code>Day 360/365</code> • <b>Edition 2/2</b><br/>
-      <sub><b>Reliability Tip:</b> Add exponential backoff with full jitter on upstream API retries so recovering services are not knocked over again.</sub>
+      <b>☀️ Morning Pulse</b> • <code>Day 361/365</code> • <b>Edition 1/2</b><br/>
+      <sub><b>Databases Tip:</b> Treat migrations as forward-only and additive (expand → migrate → contract) so zero-downtime deploys can roll back safely.</sub>
     </td>
     <td align="left" width="40%">
-      <b>🔦 Spotlight:</b> <a href="https://tsboattourism.org"><b>TSport Tourism</b></a><br/>
-      <sub>Papikondalu Boat &amp; Tour Commerce • <i>Next.js 16 · FastAPI · Neon Postgres</i></sub>
+      <b>🔦 Spotlight:</b> <a href="https://tstelanganatourism.com"><b>Telangana Boat Tourism</b></a><br/>
+      <sub>Statewide Multilingual Boat Platform • <i>Next.js 16 · FastAPI · PostgreSQL</i></sub>
     </td>
   </tr>
 </table>
-<sub>🕒 Last pulse: <code>2026-12-26 17:24 IST</code> (<code>11:54 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
+<sub>🕒 Last pulse: <code>2026-12-27 11:23 IST</code> (<code>05:53 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
 </div>
 <!-- DAILY-PULSE:END -->
 
