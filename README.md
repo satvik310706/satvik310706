@@ -280,16 +280,16 @@
 <table>
   <tr>
     <td align="left" width="60%">
-      <b>☀️ Morning Pulse</b> • <code>Day 361/365</code> • <b>Edition 1/2</b><br/>
-      <sub><b>Databases Tip:</b> Treat migrations as forward-only and additive (expand → migrate → contract) so zero-downtime deploys can roll back safely.</sub>
+      <b>🌙 Evening Pulse</b> • <code>Day 361/365</code> • <b>Edition 2/2</b><br/>
+      <sub><b>Web Perf Tip:</b> Defer non-critical scripts, size images explicitly to prevent layout shift, and measure real LCP/INP before micro-optimizing.</sub>
     </td>
     <td align="left" width="40%">
-      <b>🔦 Spotlight:</b> <a href="https://tstelanganatourism.com"><b>Telangana Boat Tourism</b></a><br/>
-      <sub>Statewide Multilingual Boat Platform • <i>Next.js 16 · FastAPI · PostgreSQL</i></sub>
+      <b>🔦 Spotlight:</b> <a href="https://punnami-hotels-seven.vercel.app"><b>Poornami Hotels</b></a><br/>
+      <sub>Hospitality &amp; PhonePe Booking Suite • <i>Next.js 16 · TypeScript · Prisma</i></sub>
     </td>
   </tr>
 </table>
-<sub>🕒 Last pulse: <code>2026-12-27 11:23 IST</code> (<code>05:53 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
+<sub>🕒 Last pulse: <code>2026-12-27 17:32 IST</code> (<code>12:02 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
 </div>
 <!-- DAILY-PULSE:END -->
 
