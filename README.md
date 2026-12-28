@@ -280,16 +280,16 @@
 <table>
   <tr>
     <td align="left" width="60%">
-      <b>🌙 Evening Pulse</b> • <code>Day 361/365</code> • <b>Edition 2/2</b><br/>
-      <sub><b>Web Perf Tip:</b> Defer non-critical scripts, size images explicitly to prevent layout shift, and measure real LCP/INP before micro-optimizing.</sub>
+      <b>☀️ Morning Pulse</b> • <code>Day 362/365</code> • <b>Edition 1/2</b><br/>
+      <sub><b>Neo4j Tip:</b> Anchor Cypher <code>MATCH</code> clauses on indexed node labels and unique properties to avoid full graph scans on multi-hop traversals.</sub>
     </td>
     <td align="left" width="40%">
-      <b>🔦 Spotlight:</b> <a href="https://punnami-hotels-seven.vercel.app"><b>Poornami Hotels</b></a><br/>
-      <sub>Hospitality &amp; PhonePe Booking Suite • <i>Next.js 16 · TypeScript · Prisma</i></sub>
+      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706"><b>MyHostel SaaS Suite</b></a><br/>
+      <sub>Angular + FastAPI + Flutter Ecosystem • <i>Angular 21 · FastAPI · Flutter</i></sub>
     </td>
   </tr>
 </table>
-<sub>🕒 Last pulse: <code>2026-12-27 17:32 IST</code> (<code>12:02 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
+<sub>🕒 Last pulse: <code>2026-12-28 12:19 IST</code> (<code>06:49 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
 </div>
 <!-- DAILY-PULSE:END -->
 
