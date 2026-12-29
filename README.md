@@ -280,16 +280,16 @@
 <table>
   <tr>
     <td align="left" width="60%">
-      <b>☀️ Morning Pulse</b> • <code>Day 363/365</code> • <b>Edition 1/2</b><br/>
-      <sub><b>Architecture Tip:</b> Push business logic into pure, framework-free service functions so the same core works from HTTP routes, CLI scripts, and workers.</sub>
+      <b>🌙 Evening Pulse</b> • <code>Day 363/365</code> • <b>Edition 2/2</b><br/>
+      <sub><b>Git Tip:</b> Use conventional commit prefixes (<code>feat:</code>, <code>fix:</code>, <code>docs:</code>, <code>chore:</code>) so git logs remain scannable for humans and release tools.</sub>
     </td>
     <td align="left" width="40%">
-      <b>🔦 Spotlight:</b> <a href="https://repo-blueprint-ai.vercel.app"><b>RepoBlueprint AI</b></a><br/>
-      <sub>Sketch &amp; Voice-to-Repo Co-Founder • <i>React 19 · JavaScript · Gemini AI</i></sub>
+      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706/E-commerce-Nune"><b>Om Naturals</b></a><br/>
+      <sub>Cold-Pressed Oil E-Commerce Store • <i>Next.js · TypeScript · Prisma</i></sub>
     </td>
   </tr>
 </table>
-<sub>🕒 Last pulse: <code>2026-12-29 05:48 IST</code> (<code>00:18 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
+<sub>🕒 Last pulse: <code>2026-12-29 12:47 IST</code> (<code>07:17 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
 </div>
 <!-- DAILY-PULSE:END -->
 
