@@ -280,16 +280,16 @@
 <table>
   <tr>
     <td align="left" width="60%">
-      <b>🌙 Evening Pulse</b> • <code>Day 363/365</code> • <b>Edition 2/2</b><br/>
-      <sub><b>Git Tip:</b> Use conventional commit prefixes (<code>feat:</code>, <code>fix:</code>, <code>docs:</code>, <code>chore:</code>) so git logs remain scannable for humans and release tools.</sub>
+      <b>☀️ Morning Pulse</b> • <code>Day 364/365</code> • <b>Edition 1/2</b><br/>
+      <sub><b>Accessibility Tip:</b> Ensure every icon-only button has an accessible label and preserve visible focus outlines for keyboard-first navigation.</sub>
     </td>
     <td align="left" width="40%">
-      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706/E-commerce-Nune"><b>Om Naturals</b></a><br/>
-      <sub>Cold-Pressed Oil E-Commerce Store • <i>Next.js · TypeScript · Prisma</i></sub>
+      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706/whatsapp-automation"><b>WhatsApp AI Assistant</b></a><br/>
+      <sub>Gemini + FAISS RAG Cloud Bot • <i>FastAPI · Gemini 1.5 · FAISS RAG</i></sub>
     </td>
   </tr>
 </table>
-<sub>🕒 Last pulse: <code>2026-12-29 12:47 IST</code> (<code>07:17 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
+<sub>🕒 Last pulse: <code>2026-12-30 12:10 IST</code> (<code>06:40 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
 </div>
 <!-- DAILY-PULSE:END -->
 
