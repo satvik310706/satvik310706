@@ -280,16 +280,16 @@
 <table>
   <tr>
     <td align="left" width="60%">
-      <b>☀️ Morning Pulse</b> • <code>Day 364/365</code> • <b>Edition 1/2</b><br/>
-      <sub><b>Accessibility Tip:</b> Ensure every icon-only button has an accessible label and preserve visible focus outlines for keyboard-first navigation.</sub>
+      <b>🌙 Evening Pulse</b> • <code>Day 364/365</code> • <b>Edition 2/2</b><br/>
+      <sub><b>Embeddings Tip:</b> Store the embedding model name and dimension alongside every vector collection so future model upgrades never mix incompatible spaces.</sub>
     </td>
     <td align="left" width="40%">
-      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706/whatsapp-automation"><b>WhatsApp AI Assistant</b></a><br/>
-      <sub>Gemini + FAISS RAG Cloud Bot • <i>FastAPI · Gemini 1.5 · FAISS RAG</i></sub>
+      <b>🔦 Spotlight:</b> <a href="https://employees-dashboard-angular.vercel.app/"><b>Enterprise Angular + FastAPI</b></a><br/>
+      <sub>Internship Stack &amp; Cloud Microservices • <i>Angular · FastAPI · TypeScript</i></sub>
     </td>
   </tr>
 </table>
-<sub>🕒 Last pulse: <code>2026-12-30 12:10 IST</code> (<code>06:40 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
+<sub>🕒 Last pulse: <code>2026-12-30 18:37 IST</code> (<code>13:07 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
 </div>
 <!-- DAILY-PULSE:END -->
 
