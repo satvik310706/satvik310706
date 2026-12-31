@@ -280,16 +280,16 @@
 <table>
   <tr>
     <td align="left" width="60%">
-      <b>🌙 Evening Pulse</b> • <code>Day 364/365</code> • <b>Edition 2/2</b><br/>
-      <sub><b>Embeddings Tip:</b> Store the embedding model name and dimension alongside every vector collection so future model upgrades never mix incompatible spaces.</sub>
+      <b>☀️ Morning Pulse</b> • <code>Day 365/365</code> • <b>Edition 1/2</b><br/>
+      <sub><b>Playwright Tip:</b> Wait on observable UI locators and assertions (<code>expect(locator).toBeVisible()</code>) instead of brittle fixed <code>sleep()</code> delays.</sub>
     </td>
     <td align="left" width="40%">
-      <b>🔦 Spotlight:</b> <a href="https://employees-dashboard-angular.vercel.app/"><b>Enterprise Angular + FastAPI</b></a><br/>
-      <sub>Internship Stack &amp; Cloud Microservices • <i>Angular · FastAPI · TypeScript</i></sub>
+      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706"><b>Bonalu Kitchen</b></a><br/>
+      <sub>Full-Stack &amp; Mobile • <i>React · Tailwind CSS · Framer Motion</i></sub>
     </td>
   </tr>
 </table>
-<sub>🕒 Last pulse: <code>2026-12-30 18:37 IST</code> (<code>13:07 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
+<sub>🕒 Last pulse: <code>2026-12-31 12:06 IST</code> (<code>06:36 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
 </div>
 <!-- DAILY-PULSE:END -->
 
