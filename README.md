@@ -280,16 +280,16 @@
 <table>
   <tr>
     <td align="left" width="60%">
-      <b>☀️ Morning Pulse</b> • <code>Day 365/365</code> • <b>Edition 1/2</b><br/>
-      <sub><b>Playwright Tip:</b> Wait on observable UI locators and assertions (<code>expect(locator).toBeVisible()</code>) instead of brittle fixed <code>sleep()</code> delays.</sub>
+      <b>🌙 Evening Pulse</b> • <code>Day 365/365</code> • <b>Edition 2/2</b><br/>
+      <sub><b>Rate Limiting Tip:</b> Apply per-user and per-IP token buckets on auth and LLM endpoints to protect both uptime and token budgets from spikes.</sub>
     </td>
     <td align="left" width="40%">
-      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706"><b>Bonalu Kitchen</b></a><br/>
-      <sub>Full-Stack &amp; Mobile • <i>React · Tailwind CSS · Framer Motion</i></sub>
+      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706"><b>AP EAPCET Extractor &amp; Predictor</b></a><br/>
+      <sub>Full-Stack &amp; Automation • <i>Node.js · Playwright · React</i></sub>
     </td>
   </tr>
 </table>
-<sub>🕒 Last pulse: <code>2026-12-31 12:06 IST</code> (<code>06:36 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
+<sub>🕒 Last pulse: <code>2026-12-31 18:57 IST</code> (<code>13:27 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
 </div>
 <!-- DAILY-PULSE:END -->
 
