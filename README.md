@@ -280,16 +280,16 @@
 <table>
   <tr>
     <td align="left" width="60%">
-      <b>🌙 Evening Pulse</b> • <code>Day 365/365</code> • <b>Edition 2/2</b><br/>
-      <sub><b>Rate Limiting Tip:</b> Apply per-user and per-IP token buckets on auth and LLM endpoints to protect both uptime and token budgets from spikes.</sub>
+      <b>☀️ Morning Pulse</b> • <code>Day 1/365</code> • <b>Edition 1/2</b><br/>
+      <sub><b>PostgreSQL Tip:</b> Always index foreign keys and columns used in <code>WHERE</code>/<code>ORDER BY</code> — Postgres does not auto-index referencing FK columns.</sub>
     </td>
     <td align="left" width="40%">
-      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706"><b>AP EAPCET Extractor &amp; Predictor</b></a><br/>
-      <sub>Full-Stack &amp; Automation • <i>Node.js · Playwright · React</i></sub>
+      <b>🔦 Spotlight:</b> <a href="https://tstelanganatourism.com"><b>Telangana Boat Tourism</b></a><br/>
+      <sub>Statewide Multilingual Boat Platform • <i>Next.js 16 · FastAPI · PostgreSQL</i></sub>
     </td>
   </tr>
 </table>
-<sub>🕒 Last pulse: <code>2026-12-31 18:57 IST</code> (<code>13:27 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
+<sub>🕒 Last pulse: <code>2027-01-01 12:34 IST</code> (<code>07:04 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
 </div>
 <!-- DAILY-PULSE:END -->
 
