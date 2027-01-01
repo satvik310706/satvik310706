@@ -280,16 +280,16 @@
 <table>
   <tr>
     <td align="left" width="60%">
-      <b>☀️ Morning Pulse</b> • <code>Day 1/365</code> • <b>Edition 1/2</b><br/>
-      <sub><b>PostgreSQL Tip:</b> Always index foreign keys and columns used in <code>WHERE</code>/<code>ORDER BY</code> — Postgres does not auto-index referencing FK columns.</sub>
+      <b>🌙 Evening Pulse</b> • <code>Day 1/365</code> • <b>Edition 2/2</b><br/>
+      <sub><b>Angular Tip:</b> Prefer Signals and <code>ChangeDetectionStrategy.OnPush</code> for dashboards so only affected subtrees re-render on live telemetry updates.</sub>
     </td>
     <td align="left" width="40%">
-      <b>🔦 Spotlight:</b> <a href="https://tstelanganatourism.com"><b>Telangana Boat Tourism</b></a><br/>
-      <sub>Statewide Multilingual Boat Platform • <i>Next.js 16 · FastAPI · PostgreSQL</i></sub>
+      <b>🔦 Spotlight:</b> <a href="https://punnami-hotels-seven.vercel.app"><b>Poornami Hotels</b></a><br/>
+      <sub>Hospitality &amp; PhonePe Booking Suite • <i>Next.js 16 · TypeScript · Prisma</i></sub>
     </td>
   </tr>
 </table>
-<sub>🕒 Last pulse: <code>2027-01-01 12:34 IST</code> (<code>07:04 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
+<sub>🕒 Last pulse: <code>2027-01-01 19:25 IST</code> (<code>13:55 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
 </div>
 <!-- DAILY-PULSE:END -->
 
