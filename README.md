@@ -280,16 +280,16 @@
 <table>
   <tr>
     <td align="left" width="60%">
-      <b>☀️ Morning Pulse</b> • <code>Day 2/365</code> • <b>Edition 1/2</b><br/>
-      <sub><b>RAG Tip:</b> Hybrid search (BM25 + dense vector embeddings) fused with Reciprocal Rank Fusion consistently beats pure vector search on exact IDs and acronyms.</sub>
+      <b>🌙 Evening Pulse</b> • <code>Day 2/365</code> • <b>Edition 2/2</b><br/>
+      <sub><b>Docker Tip:</b> Order Dockerfile layers from least-volatile (system deps, lockfile) to most-volatile (app code) to maximize build cache hits.</sub>
     </td>
     <td align="left" width="40%">
-      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706"><b>MyHostel SaaS Suite</b></a><br/>
-      <sub>Angular + FastAPI + Flutter Ecosystem • <i>Angular 21 · FastAPI · Flutter</i></sub>
+      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706/asterline-assistant"><b>Asterline Research AI</b></a><br/>
+      <sub>7-Agent LangGraph &amp; Verifier Engine • <i>Python · LangGraph · LangSmith</i></sub>
     </td>
   </tr>
 </table>
-<sub>🕒 Last pulse: <code>2027-01-02 12:05 IST</code> (<code>06:35 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
+<sub>🕒 Last pulse: <code>2027-01-02 18:06 IST</code> (<code>12:36 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
 </div>
 <!-- DAILY-PULSE:END -->
 
