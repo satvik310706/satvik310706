@@ -280,16 +280,16 @@
 <table>
   <tr>
     <td align="left" width="60%">
-      <b>🌙 Evening Pulse</b> • <code>Day 1/365</code> • <b>Edition 2/2</b><br/>
-      <sub><b>Angular Tip:</b> Prefer Signals and <code>ChangeDetectionStrategy.OnPush</code> for dashboards so only affected subtrees re-render on live telemetry updates.</sub>
+      <b>☀️ Morning Pulse</b> • <code>Day 2/365</code> • <b>Edition 1/2</b><br/>
+      <sub><b>RAG Tip:</b> Hybrid search (BM25 + dense vector embeddings) fused with Reciprocal Rank Fusion consistently beats pure vector search on exact IDs and acronyms.</sub>
     </td>
     <td align="left" width="40%">
-      <b>🔦 Spotlight:</b> <a href="https://punnami-hotels-seven.vercel.app"><b>Poornami Hotels</b></a><br/>
-      <sub>Hospitality &amp; PhonePe Booking Suite • <i>Next.js 16 · TypeScript · Prisma</i></sub>
+      <b>🔦 Spotlight:</b> <a href="https://github.com/satvik310706"><b>MyHostel SaaS Suite</b></a><br/>
+      <sub>Angular + FastAPI + Flutter Ecosystem • <i>Angular 21 · FastAPI · Flutter</i></sub>
     </td>
   </tr>
 </table>
-<sub>🕒 Last pulse: <code>2027-01-01 19:25 IST</code> (<code>13:55 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
+<sub>🕒 Last pulse: <code>2027-01-02 12:05 IST</code> (<code>06:35 UTC</code>) • Flow: <b>2 automated README commits/day</b> • <a href="./.github/workflows/daily-readme-pulse.yml">View workflow</a></sub>
 </div>
 <!-- DAILY-PULSE:END -->
 
